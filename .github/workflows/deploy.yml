@@ -37,8 +37,8 @@ jobs:
       - name: Validate schemas, governance rules & build static site
         env:
           PUBLIC_GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://alignmentmap.org
+          BASE_PATH: /
         run: npm run build
 
       - name: Identify assessments affected by evidence changes

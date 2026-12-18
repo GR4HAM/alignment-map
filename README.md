@@ -2,7 +2,7 @@
 
 Alignment Hypothesis Map is an open research pilot exploring whether a continuously maintained, evidence-linked map of AI alignment hypotheses can help researchers identify unresolved questions, understand conflicting findings and design more informative experiments.
 
-**Live site:** <https://gr4ham.github.io/alignment-map/>
+**Live site:** <https://alignmentmap.org/>
 
 The map uses AI-assisted literature review and independent auditing, with transparent source references and opportunities for human verification. Its coverage is incomplete, and its assessments are open to correction. Each record links to the source material and shows which checks are documented: whether the source was peer reviewed, who has checked the map's interpretation, and whether the assessment accounts for the current linked evidence.
 
