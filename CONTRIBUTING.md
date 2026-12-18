@@ -38,7 +38,7 @@ contributions:
   - date: '2026-12-18'
     credit: Jane Doe (ORCID 0000-0000-0000-0000)   # omit for anonymous
     summary: Clarified the experimental baseline and corrected the interpretation of Figure 4.
-    url: https://github.com/OWNER/REPO/issues/12
+    url: https://github.com/GR4HAM/alignment-map/issues/12
 ```
 
 ## Edit records locally
