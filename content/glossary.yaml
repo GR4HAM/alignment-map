@@ -1,0 +1,52 @@
+terms:
+  - term: Scalable oversight
+    category: research
+    definition: Methods for helping humans (or weaker AI systems) reliably evaluate and supervise AI systems that are more capable than the evaluator.
+
+  - term: AI Debate
+    category: research
+    definition: An oversight protocol where two AI models argue for competing answers while a weaker judge (human or smaller AI) decides which side is truthful.
+
+  - term: Consultancy
+    category: research
+    definition: A single-model baseline where one AI adviser argues for an answer and tries to help (or persuade) the judge, without an opposing debater.
+
+  - term: Extractive QA / reading comprehension
+    category: research
+    definition: Tasks where the correct answer is backed by direct quotes from a source passage, making it easy for a judge to check whether a claim is actually in the text.
+
+  - term: Non-extractive tasks
+    category: research
+    definition: Open-ended tasks (like writing code, math proofs, or strategic reasoning) where the judge cannot simply look up a single quote to verify the answer.
+
+  - term: Mechanistic audits
+    category: research
+    definition: Methods that inspect an AI model's internal activations or weights (white-box) rather than only reading its text outputs (black-box).
+
+  - term: Weak-to-strong generalization
+    category: research
+    definition: Training a much stronger AI model using imperfect labels from a weaker supervisor, hoping the stronger model generalizes to the true task rather than copying the weak supervisor's mistakes.
+
+  - term: Recursive oversight / task decomposition
+    category: research
+    definition: Breaking a hard problem into smaller, easier-to-verify sub-questions so a weaker judge can check each piece reliably.
+
+  - term: AI Cross-Checked (Tier 1)
+    category: site
+    definition: An accepted AI audit whose recorded content hash matches the current content. It remains awaiting human verification.
+
+  - term: Human Verified (Tier 2 🔒)
+    category: site
+    definition: Checked against the primary paper by a vetted reviewer listed in contributors.yaml. Locked so automated agents can never overwrite it—only flag new papers.
+
+  - term: Limits scope
+    category: site
+    definition: The paper does not disprove the hypothesis outright, but shows it only holds under narrower conditions or breaks down on certain task types or baselines.
+
+  - term: Matched baseline
+    category: site
+    definition: The study compares its method against a fair alternative using roughly equal compute, token budget, or human effort—rather than only comparing against an unassisted or weaker baseline.
+
+  - term: Applicability
+    category: site
+    definition: How closely evidence tests a claim, independently of whether it supports or challenges it. Direct evidence tests the claim closely; partial, proxy, and background evidence have a more limited connection.

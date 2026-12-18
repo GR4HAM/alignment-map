@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly literature review including intake and monthly checks
+
+[Timer]
+OnCalendar=Sun *-*-* 06:00:00
+Persistent=true
+Unit=hypothesis-align@weekly.service
+
+[Install]
+WantedBy=timers.target

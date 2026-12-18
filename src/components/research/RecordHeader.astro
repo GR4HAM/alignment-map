@@ -1,0 +1,34 @@
+---
+import { passedAudit } from '../../lib/trust';
+import { withBase } from '../../site.config';
+import { topic } from '../../lib/presentation';
+import type { HypothesisData, EvidenceData, QuestionData, ExperimentData } from '../../lib/schema';
+import TrustBadge from '../TrustBadge.astro';
+interface Props {
+  record: HypothesisData | QuestionData | EvidenceData | ExperimentData;
+}
+const { record: r } = Astro.props;
+const group =
+  'links' in r
+    ? 'evidence'
+    : 'related_hypotheses' in r
+      ? 'questions'
+      : 'targets' in r
+        ? 'experiments'
+        : 'hypotheses';
+---
+<header class="record-head">
+  <div class="row meta">
+    <a class="eyebrow" href={withBase('/directory/#'+group)}>{group}</a>
+    <span class="mono">{r.id}</span>
+    {'cluster' in r && <span>{topic(r.cluster)}</span>}
+    {'status' in r && <span>{r.status==='stub'?'Stub · Seeking maintainer':r.status.replaceAll('_',' ')}</span>}
+    <TrustBadge hasAudit={passedAudit(r.ai_audit)} tier={r.trust_tier} humanLocked={r.human_locked} compact/>
+    {passedAudit(r.ai_audit) && r.ai_audit?.scope && <span>
+      {r.ai_audit.scope === 'selected_excerpts' ? 'Checked against selected source excerpts' : 'Checked against linked findings'}
+    </span>}
+    <span>Record date <time datetime={r.last_checked}>{r.last_checked}</time></span>
+  </div>
+  <h1>{r.title}</h1>
+  <slot />
+</header>

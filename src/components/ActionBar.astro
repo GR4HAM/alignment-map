@@ -1,0 +1,32 @@
+---
+import { SITE_CONFIG, getEditPrUrl, getTalkUrl, getVerifyIssueUrl, reviewTemplate, withBase } from '../site.config';
+interface Props {
+  id: string;
+  title: string;
+  entityType: 'hypothesis' | 'evidence' | 'experiment' | 'question';
+  humanLocked: boolean;
+}
+const { id, title, entityType, humanLocked } = Astro.props;
+const folder = {
+  hypothesis: 'hypotheses',
+  question: 'questions',
+  experiment: 'experiments',
+  evidence: 'evidence',
+}[entityType];
+const review = { id, title, entityType };
+const relativeFilePath = 'content/' + folder + '/' + id + '.md';
+---
+<section class="block panel">
+  <strong>{humanLocked ? 'Have new evidence for this locked record?' : 'Help check this record'}</strong>
+  <p class="note">Include the primary source, exact section or figure, and what you would change.</p>
+  <p class="note"><a href={withBase('/about/#contribute')}>How to contribute</a></p>
+  {SITE_CONFIG.githubRepo ? <div class="row">
+    <a class="btn btn-primary btn-sm" href={getVerifyIssueUrl(review)}>Confirm or flag an error</a>
+    <a class="btn btn-sm" href={getEditPrUrl(relativeFilePath)}>Suggest an edit</a>
+    <a class="btn btn-sm" href={getTalkUrl(id,title)}>Discuss</a>
+  </div> : <details class="note">
+    <summary>Prepare a correction</summary>
+    <p>Reference <code>{relativeFilePath}</code> in a repository issue or proposed change. Locked assessments require human review.</p>
+    <a class="text-link" download={id+'-review.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(relativeFilePath + '\n\n' + reviewTemplate(review))}>Download review template ↓</a>
+  </details>}
+</section>

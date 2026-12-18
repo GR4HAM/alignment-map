@@ -1,0 +1,33 @@
+---
+import type { KnowledgeGraph } from '../../lib/graph';
+import type { QuestionData } from '../../lib/schema';
+import { questionContext } from '../../lib/graph';
+import { withBase } from '../../site.config';
+import { HelpCircle, FlaskConical, Lightbulb } from 'lucide-react';
+import { countLabel } from '../../lib/presentation';
+interface Props {
+  graph: KnowledgeGraph;
+  question: QuestionData;
+}
+const { graph, question: q } = Astro.props;
+const { hypotheses, experiments } = questionContext(graph, q);
+---
+<div class="branch-map">
+  <a class="map-node root" href={withBase('/questions/'+q.id)}>
+    <small><HelpCircle size={15}/> Question</small>{q.short_label}
+  </a>
+  <div class:list={['branches',{pair:hypotheses.length===2}]}>
+    {hypotheses.map(({data:h,rows}) =>
+      <div class="map-node claim">
+        <a href={withBase('/hypotheses/'+h.id)}><small><Lightbulb size={15}/> Hypothesis</small>{h.short_label}</a>
+        <a href={withBase('/hypotheses/'+h.id+'/#evidence')} class="map-count">
+          {countLabel(new Set(rows.map(r=>r.evidenceId)).size,'source')} →
+        </a>
+      </div>
+    )}
+  </div>
+  {experiments.map(({data:x})=>
+    <a class="map-node test" href={withBase('/experiments/'+x.id)}>
+      <small><FlaskConical size={15}/> Experiment</small>{x.short_label}
+    </a>)}
+</div>

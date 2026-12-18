@@ -1,0 +1,35 @@
+---
+import { passedAudit } from '../../lib/trust';
+import type { HypothesisData, EvidenceData, QuestionData, ExperimentData } from '../../lib/schema';
+import { getKnowledgeGraph } from '../../lib/graph';
+interface Props {
+  record: HypothesisData | QuestionData | EvidenceData | ExperimentData;
+}
+const { record: r } = Astro.props;
+const graph = await getKnowledgeGraph();
+const audit = 'ai_audit' in r && r.ai_audit;
+const contributions = r.contributions ?? [];
+---
+{(r.verified_by.length || audit || contributions.length) ? <details class="block panel meta">
+  <summary>Review history &amp; provenance</summary>
+  {r.verified_by.length>0 && <p>Reviewed by {r.verified_by.map(id=>graph.contributors.get(id)?.display_name).join(', ')} {'verified_date' in r && r.verified_date}</p>}
+  {audit && <>
+    {!passedAudit(audit) && <p class="note">This audit is historical or unresolved. The current record still needs review.</p>}
+    <dl>
+      <dt>Generator</dt><dd>{audit.generator}</dd>
+      <dt>Auditor</dt><dd>{audit.auditor}</dd>
+      <dt>Agreement</dt><dd>{audit.agreement.replaceAll('_',' ')}</dd>
+      <dt>Audit date</dt><dd>{audit.last_run}</dd>
+    </dl>
+    {audit.auditor_notes && <p>{audit.auditor_notes}</p>}
+  </>}
+  {contributions.length > 0 && <>
+    <h3>Contributions</h3>
+    <ul>
+      {contributions.map((c) => <li>
+        {c.credit ?? 'A contributor'} · <time datetime={c.date}>{c.date}</time>. {c.summary}
+        {c.url && <> <a href={c.url}>View correction ↗</a></>}
+      </li>)}
+    </ul>
+  </>}
+</details> : null}

@@ -1,0 +1,3 @@
+# Dismissed candidates that the fetcher should never re-propose.
+# Add entries with arxiv_id or source_url plus a short reason.
+rejected: []

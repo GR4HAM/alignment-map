@@ -1,0 +1,38 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local databases
+*.sqlite*
+
+# Local agent intake cache (keep README, inbox.txt, framing_inbox.txt, and rejected.yaml tracked)
+staging/intake/cache/
+staging/intake/proposed_hypotheses.jsonl
+staging/proposals/*
+!staging/proposals/.gitkeep
+staging/digests/*
+!staging/digests/.gitkeep
+
+# Local full texts, version history, work queue and search index
+staging/library/
+
+# Private planning notes
+notes/

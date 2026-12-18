@@ -1,0 +1,84 @@
+---
+import { Search, ArrowRight } from 'lucide-react';
+import type { KnowledgeGraph } from '../lib/graph';
+import { researchKeywords } from '../lib/search';
+import { withBase } from '../site.config';
+interface Props {
+  graph: KnowledgeGraph;
+}
+const { graph } = Astro.props;
+const keywords = researchKeywords(graph);
+const records = graph.nodes
+  .map((n) => ({
+    id: n.id,
+    type: n.entityType,
+    title: n.title,
+    url: withBase(n.url),
+    keywords: keywords.get(n.id) ?? '',
+  }))
+  .sort((a, b) => Number(b.type === 'question') - Number(a.type === 'question') || a.id.localeCompare(b.id));
+---
+<form class="search" role="search" action={withBase('/directory/')} data-records={JSON.stringify(records)} hidden>
+  <Search size={22} />
+  <input type="search" name="q" placeholder="Search questions, papers, authors…" aria-label="Search all research" autocomplete="off" />
+  <kbd>/</kbd>
+  <button aria-label="Search"><ArrowRight size={20}/></button>
+  <div class="suggestions" hidden></div>
+</form>
+<noscript><a class="btn btn-primary" href={withBase('/directory/')}>Browse all research →</a></noscript>
+<script>
+  import { matches } from '../lib/presentation';
+  const form = document.querySelector<HTMLFormElement>('form.search')!;
+  const input = form.querySelector('input')!;
+  const list = form.querySelector<HTMLElement>('.suggestions')!;
+  const records: { title: string; keywords: string; type: string; id: string; url: string }[] = JSON.parse(
+    form.dataset.records!,
+  );
+  const fullPlaceholder = input.placeholder;
+  const narrow = matchMedia('(max-width: 460px)');
+  const sizeHint = () => (input.placeholder = narrow.matches ? 'Search all research…' : fullPlaceholder);
+  narrow.addEventListener('change', sizeHint);
+  sizeHint();
+  form.hidden = false;
+  function showResults() {
+    const query = input.value.trim();
+    list.hidden = !query;
+    if (!query) return;
+    list.replaceChildren();
+    const results = records.filter((r) => matches(r.keywords, query));
+    for (const result of results.slice(0, 5)) {
+      const link = document.createElement('a');
+      link.href = result.url;
+      const label = document.createElement('small');
+      label.textContent = result.type;
+      link.append(label, result.title);
+      list.append(link);
+    }
+    const all = document.createElement('button');
+    all.textContent = results.length ? 'Search the directory →' : 'No matches here. Check the directory →';
+    list.append(all);
+  }
+  input.addEventListener('input', showResults);
+  input.addEventListener('focus', showResults);
+  form.addEventListener('focusout', (e) => {
+    if (!form.contains(e.relatedTarget as Node)) list.hidden = true;
+  });
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      input.focus();
+      list.hidden = true;
+    }
+    if (list.hidden || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const items = [input, ...list.querySelectorAll<HTMLElement>('a,button')];
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    items[(index + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+</script>

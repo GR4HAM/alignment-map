@@ -1,0 +1,17 @@
+---
+import type { GlossaryTerm } from '../lib/schema';
+interface Props {
+  terms: GlossaryTerm[];
+  defaultOpen?: boolean;
+}
+const { terms, defaultOpen = false } = Astro.props;
+---
+<details class="panel block" open={defaultOpen}>
+  <summary>Glossary · {terms.length} terms</summary>
+  <div class="columns">
+    {['research','site'].map(category=><div>
+      <h3>{category==='site'?'Review terms':'Research terms'}</h3>
+      <dl class="meta">{terms.filter(t=>t.category===category).map(t=><div><dt>{t.term}</dt><dd>{t.definition}</dd></div>)}</dl>
+    </div>)}
+  </div>
+</details>

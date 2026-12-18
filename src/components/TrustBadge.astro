@@ -1,0 +1,18 @@
+---
+import { type TrustTier } from '../lib/schema';
+import { reviewMeta, trustLabel } from '../lib/presentation';
+import { withBase } from '../site.config';
+import { LockKeyhole } from 'lucide-react';
+interface Props {
+  tier: TrustTier;
+  humanLocked?: boolean;
+  hasAudit?: boolean;
+  compact?: boolean;
+}
+const { tier, humanLocked, hasAudit = false, compact = false } = Astro.props;
+const meta = reviewMeta(tier, hasAudit);
+---
+<a href={withBase('/about/')} class={`badge badge-${meta.cssKey}`} title={meta.description}>
+  {humanLocked && <LockKeyhole size={12} aria-label="Human locked" />}
+  {trustLabel(tier, hasAudit, compact)}
+</a>

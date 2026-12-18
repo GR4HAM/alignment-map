@@ -1,0 +1,43 @@
+---
+import type { HypothesisEvidenceRow } from '../../lib/graph';
+import { withBase } from '../../site.config';
+import Finding from './Finding.astro';
+import Publication from './Publication.astro';
+import { countLabel } from '../../lib/presentation';
+interface Props {
+  rows: HypothesisEvidenceRow[];
+  collapsible?: boolean;
+}
+const { rows, collapsible } = Astro.props;
+const sources = new Set(rows.map((r) => r.evidenceId)).size;
+---
+{!rows.length ? <p class="note">No primary sources linked yet.</p> :
+  <>
+  {collapsible && <ul class="signal-list">
+    {[...new Set(rows.map(r=>`${r.link.applicability ?? 'unspecified'}|${r.link.relation}`))].map(group=>{
+      const [applicability, relation] = group.split('|');
+      const citations = [...new Map(rows.filter(r=>(r.link.applicability ?? 'unspecified')===applicability && r.link.relation===relation).map(r=>[r.evidenceId,r.citation]))];
+      return <li>
+        <span class="badge badge-neutral">{applicability} applicability</span>
+        <span class={'badge badge-'+relation}>{relation.replaceAll('_',' ')}</span>
+        {citations.slice(0,3).map(([id,citation])=><a href={withBase('/evidence/'+id)}>{citation}</a>)}
+        {citations.length>3 && <span>+{citations.length-3} more</span>}
+      </li>
+    })}
+  </ul>}
+  <details open={!collapsible} class="evidence-list">
+    <summary>{countLabel(rows.length,'finding')} from {countLabel(sources,'source')}</summary>
+    {rows.map(row=>
+      <Finding link={row.link} evidenceId={row.evidenceId} evidenceTitle={row.title} sourceUrl={row.sourceUrl} hasAudit={row.hasAudit}>
+        <a href={withBase('/evidence/'+row.evidenceId+'/' + (row.link.finding_id ? '#' + row.link.finding_id : ''))}>{row.citation} · {row.evidenceId}</a>
+        <a class="text-link" href={row.sourceUrl}>Primary source ↗</a>
+        <Fragment slot="source">
+          <Publication status={row.publicationStatus} publication={row.publication}/>
+          <p class="note">{[row.baselineQuality,row.replicationStatus].map(v=>v.replaceAll('_',' ')).join(' · ')}</p>
+
+        </Fragment>
+      </Finding>
+    )}
+  </details>
+  </>
+}

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBadge from '../components/TrustBadge.astro';
+import GlossaryBar from '../components/GlossaryBar.astro';
+import { getKnowledgeGraph } from '../lib/graph';
+import { SITE_CONFIG, getRepoUrl } from '../site.config';
+
+const graph = await getKnowledgeGraph();
+const contributors = Array.from(graph.contributors.values());
+---
+
+<BaseLayout title="Review policy" activeNav="about">
+  <div class="container-narrow page prose">
+    <h1>Review policy</h1>
+    <p>
+      The Alignment Hypothesis Map is an AI-assisted research pilot. It tracks claims, evidence and
+      experiment proposals in a versioned repository. Coverage is selective, and independent human review is limited.
+    </p>
+
+    <h2>How to read the labels</h2>
+    <p>
+      Source publication describes a paper or other primary source. Map review describes the checks
+      documented for our record or finding. The record date marks its latest recorded check.
+      Audit dates and publication checks are shown separately when available.
+    </p>
+    <p>
+      Assessment freshness compares the current assessment and linked evidence with the inputs
+      recorded for its last AI audit. Changes can make that audit stale. Human-locked assessments
+      also flag current linked sources with later check dates. Finding direction describes whether
+      the result supports or challenges a claim, or is inconclusive. Applicability describes how
+      closely the study matches the claim's setting.
+    </p>
+
+    <h2>Map review levels</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Label</th><th>What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-neutral">Tier 0 · Staging draft</span></td>
+            <td>Drafts stay in staging until they are promoted into the public records.</td>
+          </tr>
+          <tr>
+            <td><TrustBadge tier={1} /></td>
+            <td>A check is missing, the evidence or assessment has changed, or a reviewer raised an unresolved issue. Historical checks remain visible in the review history.</td>
+          </tr>
+          <tr>
+            <td><TrustBadge tier={1} hasAudit /></td>
+            <td>A separate AI auditor checked the mapped content. The review history gives the date, model information and caveats. Some checks use selected source excerpts or linked findings. They can miss errors elsewhere in a paper.</td>
+          </tr>
+          <tr>
+            <td><TrustBadge tier={2} humanLocked /></td>
+            <td>An approved human reviewer checked the record against primary sources. Automated edits are blocked.</td>
+          </tr>
+          <tr>
+            <td><TrustBadge tier={3} humanLocked /></td>
+            <td>Approved human reviewers recorded competing interpretations. Automated edits are blocked.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Reviewers who lock records must be listed with lock authority in the contributor registry.
+      A paper author can clarify a result. Locking a finding about their own paper also requires an independent reviewer.
+    </p>
+
+    <h2 id="contribute">How to contribute</h2>
+    <p>
+      You can report an incorrect result, suggest a narrower interpretation, or point to a missing study.
+      Use the flag link on a finding or the contribution links on a record page. In a local preview,
+      those pages provide downloadable templates.
+    </p>
+    <ol>
+      <li>Give the record or finding ID, the source URL and the exact section, figure or table.</li>
+      <li>Explain what the source establishes and propose a correction or scope limit.</li>
+      <li>Disclose authorship, collaboration or other relevant interests. Say how you want to be credited or request anonymity.</li>
+    </ol>
+    {SITE_CONFIG.githubRepo && <p><a href={getRepoUrl() + '/issues'}>Browse existing reports on GitHub ↗</a></p>}
+
+    <h2>Contributors</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Contributor</th>
+            <th>Role</th>
+            <th>Can lock records</th>
+            <th>Notes and attribution</th>
+          </tr>
+        </thead>
+        <tbody>
+          {contributors.map((c) => (
+            <tr>
+              <td>
+                <strong>{c.display_name}</strong>
+                <div class="mono">{c.id}</div>
+              </td>
+              <td><span class="badge badge-neutral">{c.role}</span></td>
+              <td>
+                {c.can_lock ? (
+                  <span class="badge badge-tier-2">Yes</span>
+                ) : (
+                  <span class="badge badge-neutral">No</span>
+                )}
+              </td>
+              <td>
+                {c.affiliation && <div>{c.affiliation}</div>}
+                {c.coi_note && <div>{c.coi_note}</div>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <GlossaryBar terms={graph.glossary} defaultOpen={true} />
+  </div>
+</BaseLayout>

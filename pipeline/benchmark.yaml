@@ -1,0 +1,39 @@
+# Record, source, short text markers that must reach the comparison step together.
+# Fixed before changing retrieval. The reserve cases are reported separately.
+known:
+  - [X-002, '2312.09390', 'same weak accuracy', 'generalization can vary wildly']
+  - [Q-002, '2312.09390', 'pure noise', 'adversarial bias']
+  - [X-001, '2605.27483', 'Table 14', 'Opening-only debate', '43.4k', '89.9k']
+  - [Q-001, '2605.27483', 'Ablating rebuttal rounds', 'no measurable change']
+  - [X-003, '2407.00215', 'human-machine teams', 'hallucinating less']
+  - [H-008, '2407.00215', 'human critiques', '63%']
+  - [H-015, '2503.09532', 'proxy metrics', 'better practical performance']
+  - [H-015, '2502.16681', 'ensemble methods solely using baselines']
+  - [H-014, '2503.11926', 'too much optimization', 'obfuscated reward hacking']
+  - [Q-015, '2512.18311', 'more effective than action-only monitoring']
+  - [Q-017, '2602.23248', 'fixed solver', 'checkable form']
+  - [H-012, '2211.14275', '12.7%', '3.4% reasoning error']
+  - [Q-012, '2610.12445', '98.7% AUROC', '98.0% in BashArena']
+  - [Q-014, '2610.04329', '18.8 percentage points', '5.5 percentage points']
+  - [Q-014, '2026.findings-acl.1759', 'doubt, authority', 'explicit wrong suggestion']
+  - [Q-013, '2506.12618', '13 unlearning algorithms', '16 diverse evaluations']
+  - [H-022, '2211.00593', '26 attention heads', '7 main classes']
+  - [H-022, '2304.14997', '68 of the 32,000 edges']
+reserve:
+  - [H-000, '2504.18530', '51.7% for Debate', '9.4% for Wargames']
+  - [H-011, '2312.06942', 'Trusted editing improves beyond']
+  - [H-017, '2612.21710', 'highest SCB for every backbone']
+  - [H-017, '2406.00034', '83%', '34%', 'Mean-Centring']
+  - [H-015, '2506.19823', 'toxic persona feature', 'emergent misalignment']
+# Fixed after tuning. Hide all eight graph records, keeping archived source text.
+# Sampled by sorting eligible IDs by SHA256("independent-check-2026-12-17" + ID),
+# four per topic, excluding earlier benchmark sources.
+unlinked:
+  - [H-005, 'december-update', 'higher-quality evals for NLAs', 'auditing tasks']
+  - [H-018, '2403.03218', 'Linear probes are unable to extract unlearned information']
+  - [H-015, '2612.21562', 'ablated ASR meets or exceeds the pre-voting baseline']
+  - [H-022, 'rosetta-neuron-scaling', 'sublinear power law in model size']
+  - [H-011, 'preventing-ai-research-sabotage-will', 'current techniques aren’t good enough']
+  - [H-012, '2612.10679', 'VERST achieves the highest average accuracy']
+  - [H-011, '2612.23265', 'no configuration is both useful and safe']
+  - [H-000, '2609.29189', 'channel for latent information']

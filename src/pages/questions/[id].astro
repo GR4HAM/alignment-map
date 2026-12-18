@@ -1,0 +1,84 @@
+---
+import { passedAudit } from '../../lib/trust';
+import PriorWork from '../../components/research/PriorWork.astro';
+import TrustBadge from '../../components/TrustBadge.astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordHeader from '../../components/research/RecordHeader.astro';
+import Provenance from '../../components/research/Provenance.astro';
+import QuestionMap from '../../components/research/QuestionMap.astro';
+import EvidenceList from '../../components/research/EvidenceList.astro';
+import Experiments from '../../components/research/Experiments.astro';
+import ReviewNote from '../../components/research/ReviewNote.astro';
+import ActionBar from '../../components/ActionBar.astro';
+import { getKnowledgeGraph, questionContext } from '../../lib/graph';
+import { withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  const graph = await getKnowledgeGraph();
+  return graph.questions.map((entry) => ({
+    params: { id: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const graph = await getKnowledgeGraph();
+const { Content } = await render(entry);
+const q = entry.data;
+const { hypotheses, experiments, rows } = questionContext(graph, q);
+const papers = new Map(graph.evidence.map(({ data }) => [data.id, data]));
+const coverage = q.search_coverage;
+const reviewed = q.reviewed_sources ?? [];
+---
+<BaseLayout title={q.short_label} description={q.summary}>
+  <div class="container page">
+    <RecordHeader record={q}>
+      <p>{q.summary}</p>
+    </RecordHeader>
+    <div class="detail-grid">
+      <div>
+        {q.human_locked && <ReviewNote checked={q.last_checked} rows={rows}/>}
+        <section class="block panel prose" aria-labelledby="reviewed-coverage">
+          <h2 id="reviewed-coverage">Reviewed coverage</h2>
+          {coverage ? <>
+            <p class="note">Search date <time datetime={coverage.checked}>{coverage.checked}</time> · {coverage.sources.join(' · ')}</p>
+            <p>{coverage.limits}</p>
+          </> : <p class="note">A question-wide search log is unavailable. Coverage is incomplete.</p>}
+          {reviewed.length > 0 && <ul>
+            {reviewed.map(({ evidence_id, applicability, reason }) => <li>
+              <a href={withBase('/evidence/' + evidence_id + '/')}>{papers.get(evidence_id)?.citation ?? evidence_id}</a>
+              {' · '}<strong>{applicability}</strong>{'. '}{reason}
+            </li>)}
+          </ul>}
+          <PriorWork work={q.prior_work} embedded/>
+        </section>
+        <section id="evidence">
+          <h2>Evidence on related hypotheses</h2>
+          <p class="note">Each finding describes how a source bears on its linked hypothesis.</p>
+          {hypotheses.map(({data:h,rows})=><article class="claim-section">
+            <div class="row meta">
+              <a class="mono" href={withBase('/hypotheses/'+h.id)}>{h.id}</a>
+              {h.status.replaceAll('_',' ')}
+              <TrustBadge hasAudit={passedAudit(h.ai_audit)} tier={h.trust_tier} humanLocked={h.human_locked} compact/>
+            </div>
+            <h3><a href={withBase('/hypotheses/'+h.id)}>{h.title} →</a></h3>
+            <EvidenceList rows={rows} collapsible/>
+          </article>)}
+        </section>
+        <article class="block prose"><Content/></article>
+        <Experiments experiments={experiments}/>
+        <Provenance record={q}/>
+        <ActionBar id={q.id} title={q.title} entityType="question" humanLocked={q.human_locked}/>
+      </div>
+      <aside>
+        <div class="spread section-head">
+          <h2>Question map</h2>
+          <a class="text-link" href={withBase('/map/?focus='+q.id)}>Full map ↗</a>
+        </div>
+        <div class="preview-box"><QuestionMap graph={graph} question={q}/></div>
+        <a class="btn browse" href={withBase('/directory/#questions')}>Browse all questions →</a>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

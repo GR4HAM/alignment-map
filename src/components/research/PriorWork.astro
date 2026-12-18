@@ -1,0 +1,24 @@
+---
+import type { QuestionData } from '../../lib/schema';
+import { withBase } from '../../site.config';
+interface Props { work?: QuestionData['prior_work']; embedded?: boolean }
+const { work, embedded = false } = Astro.props;
+const Heading = embedded ? 'h3' : 'h2';
+const labels = {direct:'Direct test', related:'Related study', background:'Background', theory:'Theory', scope_limit:'Scope limit'};
+---
+{work ? <section class={embedded ? undefined : "block panel prose"}>
+  <Heading>Closest prior work</Heading>
+  <div class="note">{labels[work.kind]} · Compared <time datetime={work.checked}>{work.checked}</time></div>
+  <p><a href={work.source}>{work.title} ↗</a> · {work.anchor}
+    {work.evidence_id && <> · <a href={withBase('/evidence/'+work.evidence_id)}>{work.evidence_id}</a></>}
+  </p>
+  <p>{work.overlap}</p>
+  <p><strong>What remains open</strong></p>
+  <p>{work.remaining}</p>
+  <details>
+    <summary>Recommendation and comparison details</summary>
+    <p>{work.recommendation}</p>
+    <p class="note">{work.limits}</p>
+    {work.auditor && <p class="note">Comparison by {work.generator} · Checked by {work.auditor}</p>}
+  </details>
+</section> : <p class="note">Prior-work comparison pending. Check for related studies before starting a new experiment.</p>}

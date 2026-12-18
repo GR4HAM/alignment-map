@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
+import { ShieldCheck, Menu, X } from 'lucide-react';
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'graph' | 'directory' | 'about' | 'experiments';
+}
+const { title, description = SITE_CONFIG.subtitle, activeNav } = Astro.props;
+const pages = [
+  ['home', '/', 'Explore'],
+  ['graph', '/map/', 'Research map'],
+  ['directory', '/directory/', 'Directory'],
+  ['experiments', '/experiments/', 'Experiments'],
+  ['about', '/about/', 'Review policy'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={withBase('/mark.svg')} />
+    <title>{title} · {SITE_CONFIG.title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')}><img src={withBase('/mark.svg')} alt="" width="34" height="34" />{SITE_CONFIG.title}</a>
+        <details class="mobile-menu"><summary aria-label="Navigation"><Menu size={23}/><X size={23}/></summary></details>
+        <nav class="site-nav" aria-label="Primary">
+          {pages.map(([key, url, label]) => (
+            <a href={withBase(url)} aria-current={activeNav === key ? 'page' : undefined}>
+              {key === 'about' && <ShieldCheck size={17} />}{label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container spread">
+        <span>AI-assisted research pilot · Independent human review is limited.</span>
+        <div class="row">
+          <a href={withBase('/about/')}>Review policy</a>
+          {SITE_CONFIG.githubRepo && <a href={getRepoUrl()}>Source on GitHub ↗</a>}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

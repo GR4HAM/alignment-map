@@ -1,0 +1,7 @@
+contributors:
+  - id: founder
+    display_name: Graham Spinks
+    role: founder
+    can_lock: false
+    affiliation: Independent
+    coi_note: Maintains infrastructure and Tier 1 batch PR triage; does not lock domain claims as Tier 2.

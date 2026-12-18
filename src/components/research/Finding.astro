@@ -1,0 +1,46 @@
+---
+import type { EvidenceLink } from '../../lib/schema';
+import { SITE_CONFIG, getVerifyIssueUrl, reviewTemplate } from '../../site.config';
+import TrustBadge from '../TrustBadge.astro';
+interface Props {
+  link: EvidenceLink;
+  evidenceId: string;
+  evidenceTitle: string;
+  sourceUrl: string;
+  hasAudit: boolean;
+  permalink?: boolean;
+}
+const { link, evidenceId, evidenceTitle, sourceUrl, hasAudit, permalink } = Astro.props;
+const id = link.finding_id ?? `${evidenceId}-${link.target}`;
+const review = {
+  id: evidenceId,
+  title: evidenceTitle,
+  entityType: 'evidence' as const,
+  finding: { id, target: link.target, anchor: link.section_anchor, source: sourceUrl },
+};
+const flagHref = SITE_CONFIG.githubRepo ? getVerifyIssueUrl(review)
+  : 'data:text/plain;charset=utf-8,' + encodeURIComponent(reviewTemplate(review));
+---
+<article class="finding" id={permalink ? link.finding_id : undefined}>
+  <div class="row">
+    <span class={'badge badge-'+link.relation}>{link.relation.replaceAll('_',' ')}</span>
+    {link.applicability && <span class="badge badge-neutral">{link.applicability} applicability</span>}
+    <slot/>
+    <TrustBadge tier={link.edge_tier} humanLocked={link.human_locked} hasAudit={hasAudit} compact/>
+  </div>
+  <p class="note">{link.section_anchor}</p>
+  <p>{link.reported_result}</p>
+  {link.scope_limit && <p><strong>Scope limit.</strong> {link.scope_limit}</p>}
+  <details>
+    <summary>Interpretation &amp; source details</summary>
+    <p>{link.implication}</p>
+    <p class="mono">{id}{link.section_id && ` · ${link.section_id}`}</p>
+    {link.design && <dl>{Object.entries(link.design).map(([field,value]) =>
+      <div><dt>{field}</dt><dd>{value}</dd></div>)}</dl>}
+    {link.verbatim_quote && <blockquote>“{link.verbatim_quote}”</blockquote>}
+    <slot name="source"/>
+  </details>
+  <a class="finding-flag note text-link" aria-label={(SITE_CONFIG.githubRepo ? 'Flag finding ' : 'Download review template for ') + id} href={flagHref} download={SITE_CONFIG.githubRepo ? undefined : id + '-review.txt'}>
+    {SITE_CONFIG.githubRepo ? 'Flag finding ↗' : 'Download finding review template ↓'}
+  </a>
+</article>

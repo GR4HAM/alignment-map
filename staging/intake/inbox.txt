@@ -1,0 +1,29 @@
+# Manual paper / post intake queue (one arXiv ID or URL per line).
+# Lines starting with '#' are ignored. Already-published papers in content/evidence/
+# and dismissed papers in staging/intake/rejected.yaml are automatically skipped.
+
+# --- Canonical Scalable Oversight anchors ---
+# Bowman et al., 2022 — Measuring Progress on Scalable Oversight for LLMs (sandwiching)
+2211.03540
+# Christiano et al., 2018 — Supervising strong learners by amplifying weak experts (IDA / decomposition, H-007)
+1810.08575
+# Lightman et al., 2023 — Let's Verify Step by Step (Process Supervision / PRM800K, H-012)
+2305.20050
+# Kirchner et al., 2024 — Prover-Verifier Games improve legibility of LLM outputs (H-013)
+2407.13692
+# Turpin et al., 2023 — Language Models Don't Always Say What They Think (CoT faithfulness, H-014)
+2305.04388
+# Lanham et al., 2023 — Measuring Faithfulness in Chain-of-Thought Reasoning (H-014)
+2307.13702
+
+# --- Canonical Mechanistic Interpretability & Representation anchors ---
+# Elhage et al., 2022 — Toy Models of Superposition (H-022)
+2209.10652
+# Cunningham et al., 2023 — Sparse Autoencoders Find Highly Interpretable Features in LLMs (H-015)
+2309.08600
+# Zou et al., 2023 — Representation Engineering: A Top-Down Approach to AI Transparency (H-016, H-017)
+2310.01405
+# Goldowsky-Dill et al. (Apollo), 2025 — Detecting Strategic Deception Using Linear Probes (H-016)
+2502.03407
+# Li et al., 2024 — The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning (RMU, H-018)
+2403.03218

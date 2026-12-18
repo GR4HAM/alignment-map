@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ExperimentFacts from './ExperimentFacts.astro';
+import { withBase } from '../../site.config';
+interface Props {
+  experiments: CollectionEntry<'experiments'>[];
+}
+const { experiments } = Astro.props;
+---
+<section class="block" id="experiments">
+  <h2>Related experiments</h2>
+  {!experiments.length && <p class="note">No experiment linked yet. <a href={withBase('/experiments/')}>Browse proposals →</a></p>}
+  {experiments.map(({data:x})=>
+    <article class="result">
+      <div class="eyebrow">{x.id} · {x.status.replaceAll('_',' ')}</div>
+      <h3><a href={withBase('/experiments/'+x.id)}>{x.short_label} →</a></h3>
+      <p>{x.summary}</p>
+      <ExperimentFacts experiment={x}/>
+    </article>
+  )}
+</section>

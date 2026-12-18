@@ -1,0 +1,17 @@
+# Framing & Interview Inbox (Podcast Transcripts, Research Agendas, Strategic Essays)
+#
+# Paste one URL (e.g., a Dwarkesh Patel transcript page on dwarkesh.com/p/...)
+# OR one local .txt/.md transcript path per line. Lines starting with '#' are ignored.
+#
+# IMPORTANT:
+# Sources listed here are NEVER turned into empirical Evidence (E-xxx) records.
+# Instead, running:
+#   python3 -m pipeline.run --provider cli --auditor-model gemini-4-hydrogen-medium --framing-inbox
+# extracts:
+#   1. Candidate Open Questions (Q-xxx) grounded in concrete bottlenecks raised in the interview
+#   2. Proposed New Hypotheses for major alignment themes missing from our current graph
+#
+# Example entries (uncomment or add your own episode URLs below):
+# https://www.dwarkesh.com/p/ajeya-cotra
+# https://www.dwarkesh.com/p/noam-brown
+# https://www.dwarkesh.com/p/paul-christiano-2

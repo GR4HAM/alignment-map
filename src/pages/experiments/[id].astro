@@ -1,0 +1,44 @@
+---
+import PriorWork from '../../components/research/PriorWork.astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordHeader from '../../components/research/RecordHeader.astro';
+import Provenance from '../../components/research/Provenance.astro';
+import ExperimentFacts from '../../components/research/ExperimentFacts.astro';
+import ActionBar from '../../components/ActionBar.astro';
+import { getKnowledgeGraph } from '../../lib/graph';
+import { withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  const graph = await getKnowledgeGraph();
+  return graph.experiments.map((entry) => ({
+    params: { id: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const graph = await getKnowledgeGraph();
+const { Content } = await render(entry);
+const x = entry.data;
+---
+<BaseLayout title={x.short_label} description={x.summary} activeNav="experiments">
+  <div class="container-narrow page">
+    <RecordHeader record={x}>
+      <p>{x.summary}</p>
+      <ExperimentFacts experiment={x}/>
+      {x.compute_detail && <p class="meta">{x.compute_detail}</p>}
+    </RecordHeader>
+    <PriorWork work={x.prior_work}/>
+    <section class="panel">
+      <h2>What this tests</h2>
+      {Object.entries(x.targets).map(([relation,ids])=>ids.map(id=>{
+        const target=graph.nodes.find(n=>n.id===id)!;
+        return <a class="related" href={withBase(target.url)}><span class="note">{relation} · {id} </span>{target.shortLabel}</a>
+      }))}
+    </section>
+    <article class="block prose"><Content/></article>
+    <Provenance record={x}/>
+    <ActionBar id={x.id} title={x.title} entityType="experiment" humanLocked={x.human_locked}/>
+  </div>
+</BaseLayout>

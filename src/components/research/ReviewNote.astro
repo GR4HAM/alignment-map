@@ -1,0 +1,16 @@
+---
+import type { HypothesisEvidenceRow } from '../../lib/graph';
+import { newerEvidence } from '../../lib/graph';
+import { withBase } from '../../site.config';
+interface Props {
+  rows: HypothesisEvidenceRow[];
+  checked: string;
+}
+const { rows, checked } = Astro.props;
+const ids = newerEvidence(rows, checked);
+---
+{ids.length>0 && <details class="review-note">
+  <summary>Review pending · {ids.length===1?'1 source was':ids.length+' sources were'} checked more recently than this assessment</summary>
+  <p>The interpretation may need updating. Compare these records with the assessment dated {checked}.</p>
+  <div class="row">{ids.map(id=><a href={withBase('/evidence/'+id)}>{id}</a>)}</div>
+</details>}

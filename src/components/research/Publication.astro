@@ -1,0 +1,23 @@
+---
+import type { EvidenceData } from '../../lib/schema';
+interface Props {
+  status: EvidenceData['publication_status'];
+  publication?: EvidenceData['publication'];
+}
+const { status, publication } = Astro.props;
+const labels: Record<EvidenceData['publication_status'], string> = {
+  peer_reviewed: 'Peer reviewed',
+  preprint: 'Preprint',
+  blog_post: 'Blog post',
+  unpublished: 'Unpublished',
+  unknown: 'Status unconfirmed',
+};
+---
+<p class="note">
+  <strong>Source publication.</strong> {labels[status]}
+  {publication && <>
+    · <a href={publication.url}>{publication.venue} ({publication.year}) ↗</a>
+    {publication.doi && <> · DOI {publication.doi}</>}
+    · Publication checked <time datetime={publication.checked}>{publication.checked}</time>
+  </>}
+</p>

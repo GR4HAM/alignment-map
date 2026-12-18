@@ -1,0 +1,16 @@
+---
+import type { ExperimentData } from '../../lib/schema';
+import { Clock, Cpu, KeyRound, GraduationCap } from 'lucide-react';
+interface Props {
+  experiment: ExperimentData;
+}
+const { experiment: x } = Astro.props;
+const readiness = { idea: 'Idea', designed: 'Designed', ready_to_run: 'Ready to run', piloted: 'Piloted' };
+---
+<div class="stats">
+  {x.readiness && <span>Readiness · {readiness[x.readiness]}</span>}
+  <span><Clock />{x.time_estimate}</span>
+  <span><Cpu />{x.compute_estimate} compute</span>
+  <span><KeyRound />{x.model_access.replaceAll('_',' ').replace('api','API')}</span>
+  <span><GraduationCap />{x.experience_level.replaceAll('_',' ')}</span>
+</div>

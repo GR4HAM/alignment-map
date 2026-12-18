@@ -1,0 +1,53 @@
+---
+import { passedAudit } from '../../lib/trust';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordHeader from '../../components/research/RecordHeader.astro';
+import Provenance from '../../components/research/Provenance.astro';
+import Finding from '../../components/research/Finding.astro';
+import Publication from '../../components/research/Publication.astro';
+import ActionBar from '../../components/ActionBar.astro';
+import { getKnowledgeGraph } from '../../lib/graph';
+import { withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  const graph = await getKnowledgeGraph();
+  return graph.evidence.map((entry) => ({
+    params: { id: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const graph = await getKnowledgeGraph();
+const { Content } = await render(entry);
+const e = entry.data;
+---
+<BaseLayout title={e.citation} description={e.summary ?? e.links[0].reported_result}>
+  <div class="container-narrow page">
+    <RecordHeader record={e}>
+      <p>{e.summary ?? e.links[0].reported_result}</p>
+      <p>{e.year} · {e.authors.join(', ')}</p>
+      <p class="meta">{[e.evidence_type,e.baseline_quality,e.replication_status].map(v=>v.replaceAll('_',' ')).join(' · ')}</p>
+      <Publication status={e.publication_status} publication={e.publication}/>
+      <a class="btn btn-primary" href={e.source_url}>Read primary source ↗</a>
+    </RecordHeader>
+    {e.coverage ? <details class="block panel">
+      <summary>Document coverage · {e.coverage.status.replaceAll('_', ' ')}</summary>
+      <p>{e.coverage.checked.length ? `${e.coverage.checked.length} of ${e.coverage.sections} sections checked` : `${e.coverage.sections} sections retrieved`} · <a href={e.coverage.source}>{e.coverage.method.toUpperCase()} {e.coverage.version}</a> · Retrieved {e.coverage.retrieved.slice(0,10)}</p>
+      {e.coverage.skipped.length > 0 && <p>Selective review left {e.coverage.skipped.length} sections unchecked. The selection step marked them lower priority. Skipped sections include {e.coverage.skipped.join(', ')}.</p>}
+      {e.coverage.visual_review && <p>Inspect the original figures before relying on visual results.</p>}
+      {e.coverage.warnings.map(w => <p>{w}</p>)}
+      <p class="note" style="overflow-wrap:anywhere">SHA-256 · {e.coverage.sha256}</p>
+    </details> : <p class="note">Document coverage was not recorded for this assessment.</p>}
+    <h2>How this evidence relates to the claims</h2>
+    {e.links.map(link=>
+      <Finding link={link} evidenceId={e.id} evidenceTitle={e.title} sourceUrl={e.source_url} hasAudit={passedAudit(e.ai_audit)} permalink>
+        <a href={withBase('/hypotheses/'+link.target)}>{link.target} · {graph.hypotheses.find(h=>h.data.id===link.target)?.data.short_label}</a>
+
+      </Finding>)}
+    <article class="block prose"><Content/></article>
+    <Provenance record={e}/>
+    <ActionBar id={e.id} title={e.title} entityType="evidence" humanLocked={e.human_locked}/>
+  </div>
+</BaseLayout>

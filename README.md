@@ -1,0 +1,53 @@
+# Alignment Hypothesis Map
+
+Alignment Hypothesis Map is an open research pilot exploring whether a continuously maintained, evidence-linked map of AI alignment hypotheses can help researchers identify unresolved questions, understand conflicting findings and design more informative experiments.
+
+**Live site:** <https://gr4ham.github.io/alignment-map/>
+
+The map uses AI-assisted literature review and independent auditing, with transparent source references and opportunities for human verification. Its coverage is incomplete, and its assessments are open to correction. Each record links to the source material and shows which checks are documented: whether the source was peer reviewed, who has checked the map's interpretation, and whether the assessment accounts for the current linked evidence.
+
+## Follow one question
+
+[Q-001](./content/questions/Q-001.md) asks whether replying to a critique helps an AI judge more than getting a second independent review. The closest study, [E-002](./content/evidence/E-002.md), compares opening arguments with full debate. The formats used different amounts of compute. [X-001](./content/experiments/X-001.md) proposes giving a reply and a second independent critique the same budget and comparing judging accuracy.
+
+Use the reviewed coverage on the question page to see how closely each study matches the question. On the evidence page, open the finding details for exact source anchors and use **Flag finding** to report a correction. See the [contribution guide](./CONTRIBUTING.md) for what to include and how to request credit.
+
+## Quick start (local preview)
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run review    # list claims, questions and experiments affected by local evidence changes
+npm run build     # validate, build dist/ and check generated links
+npm run preview   # preview the production static build
+```
+
+See [DESIGN.md](./DESIGN.md) for UI conventions, review flags and regression checks.
+
+For repeatable daily or weekly literature intake, see the [maintenance guide](./pipeline/README.md).
+Run `python3 -m pipeline.maintenance weekly --offline` to check the local index without model calls.
+
+## Repository structure
+
+- `content/` — Published records (the Git-backed database):
+  - `content/hypotheses/H-xxx.md`
+  - `content/evidence/E-xxx.md`
+  - `content/experiments/X-xxx.md`
+  - `content/questions/Q-xxx.md`
+  - `content/contributors.yaml` — Vetted reviewers (`can_lock: true`) and contributor attribution
+- `staging/` — Agent-writable zone (excluded from static site builds)
+- `src/lib/schema.ts` — Zod schemas for all entity types and epistemic trust tiers (`0–3`)
+- `src/lib/graph.ts` — Build-time relational graph builder and strict referential + governance validator (`human_locked`, `can_lock`, and author COI enforcement)
+- `src/site.config.ts` — Site title and GitHub `owner/repo`
+- `content/STYLE_GUIDE.md` — Shared writing rules for human contributors and the literature pipeline's drafting and auditing models
+- `content/glossary.yaml` — Plain-English definitions for research and site terms
+
+## Deployment and self-hosting
+
+Pushes to `main` automatically validate all records and deploy `dist/` to GitHub Pages via [.github/workflows/deploy.yml](./.github/workflows/deploy.yml). Pull requests run the same validation and report which claims, questions and experiments may need a fresh assessment after evidence changes.
+
+The workflow sets `PUBLIC_GITHUB_REPOSITORY` to the current GitHub owner/repository for contribution links. Set this variable for local builds to preview those links; without it, readers can download a correction template. To self-host a fork, enable **GitHub Pages → Source: GitHub Actions** in repository settings.
+
+## Licence
+
+The code is released under the [MIT licence](./LICENSE). The records in `content/` are released under [CC BY 4.0](./content/LICENSE.md); quoted passages from cited sources remain with their authors.

@@ -1,0 +1,83 @@
+// Smoke-test generated HTML. No browser, dev server or remote requests needed.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, sep } from 'node:path';
+import assert from 'node:assert/strict';
+import yaml from 'js-yaml';
+
+const base = (process.env.BASE_PATH || '/').replace(/\/$/, '');
+const paths = readdirSync('dist', { recursive: true }).filter((name) => name.endsWith('.html'));
+const pages = new Map(
+  paths.map((name) => [
+    '/' +
+      name
+        .split(sep)
+        .join('/')
+        .replace(/index\.html$/, ''),
+    readFileSync(join('dist', name), 'utf8'),
+  ]),
+);
+const directory = pages.get('/directory/');
+assert(directory, 'Missing directory');
+const review = [];
+for (const [path, html] of pages) {
+  assert.match(html, /<h1[ >]/, 'Missing title on ' + path);
+  for (const [, href] of html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
+    if (href.startsWith('//')) continue;
+    assert(href.startsWith(base + '/'), path + ' link misses project base ' + href);
+    const target = href.slice(base.length).split(/[?#]/)[0];
+    assert(existsSync(join('dist', target)), 'Broken link on ' + path + ' to ' + href);
+  }
+  if (/^\/[a-z]+\/[QHEX]-\d+\/$/.test(path)) {
+    assert(directory.includes('href="' + base + path + '"'), 'Missing static directory link for ' + path);
+    if (html.includes('class="review-note"')) review.push(path.split('/')[2]);
+  }
+}
+console.log('Checked internal links and directory coverage for ' + pages.size + ' pages.');
+if (review.length) console.log('Newer evidence to review for ' + review.sort().join(', ') + '.');
+
+// Compare published evidence with the graph and question summaries.
+const records = (kind) => readdirSync('content/' + kind).filter(n => n.endsWith('.md')).map(n => {
+  const source = readFileSync(join('content', kind, n), 'utf8');
+  return yaml.load(source.match(/^---\s*\n([\s\S]*?)\n---/)[1]);
+});
+const evidence = records('evidence').filter(e => pages.has('/evidence/' + e.id + '/'));
+const links = evidence.flatMap(e => (e.links || []).map(link => ({ ...link, evidenceId: e.id })));
+const map = pages.get('/map/');
+assert(map, 'Missing research map');
+for (const h of records('hypotheses').filter(h => pages.has('/hypotheses/' + h.id + '/'))) {
+  const escapedId = h.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const node = map.match(new RegExp('&quot;id&quot;:\\[0,&quot;' + escapedId + '&quot;\\][\\s\\S]*?&quot;counts&quot;:\\[0,\\{([\\s\\S]*?)\\}\\]'));
+  assert(node, 'Missing graph counts for ' + h.id);
+  for (const relation of ['supports', 'challenges']) {
+    const expected = links.filter(l => l.target === h.id && l.relation === relation && l.applicability === 'direct').length;
+    assert(node[1].includes('&quot;' + relation + '&quot;:[0,' + expected + ']'), h.id + ' incorrect direct ' + relation + ' count');
+  }
+}
+for (const [path, html] of pages) {
+  if (!/^\/questions\/Q-\d+\/$/.test(path)) continue;
+  const sections = html.split('<article class="claim-section">').slice(1);
+  for (const section of sections) {
+    const id = section.match(/href="[^"]*\/hypotheses\/(H-\d+)/)?.[1];
+    assert(id, 'Missing clickable hypothesis ID on ' + path);
+    const summary = section.match(/<ul class="signal-list">([\s\S]*?)<\/ul>/)?.[1];
+    const expected = links.filter(l => l.target === id);
+    if (!expected.length) continue;
+    assert(summary, 'Missing collapsed evidence for ' + id);
+    const groups = [...summary.matchAll(/<li[^>]*>\s*<span class="badge badge-neutral">([^<]+) applicability<\/span>\s*<span class="badge badge-([^" ]+)">[^<]+<\/span>([\s\S]*?)<\/li>/g)];
+    for (const link of expected) assert(groups.some(([, a, r]) => a === (link.applicability || 'unspecified') && r === link.relation), 'Missing applicability group for ' + id);
+    for (const [, a, r, citations] of groups) for (const [, eid] of citations.matchAll(/\/evidence\/(E-\d+)/g)) assert(expected.some(l => l.evidenceId === eid && (l.applicability || 'unspecified') === a && l.relation === r), 'Mislabelled collapsed citation ' + eid + ' on ' + id);
+  }
+}
+for (const q of records('questions').filter(q => pages.has('/questions/' + q.id + '/'))) {
+  const html = pages.get('/questions/' + q.id + '/');
+  assert(html.includes('id="reviewed-coverage"'), 'Missing reviewed coverage for ' + q.id);
+  for (const source of q.reviewed_sources || []) assert(html.includes('/evidence/' + source.evidence_id + '/'), 'Missing reviewed source ' + source.evidence_id);
+}
+for (const e of evidence) {
+  const html = pages.get('/evidence/' + e.id + '/');
+  for (const link of e.links || []) if (link.finding_id) {
+    assert(html.includes('id="' + link.finding_id + '"'), 'Missing finding anchor ' + link.finding_id);
+    assert(html.includes('aria-label="Flag finding ' + link.finding_id) || html.includes('aria-label="Download review template for ' + link.finding_id), 'Missing finding flag ' + link.finding_id);
+    assert(html.includes('/hypotheses/' + link.target), 'Missing clickable target ' + link.target);
+  }
+}

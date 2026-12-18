@@ -1,0 +1,173 @@
+---
+import { passedAudit } from '../../lib/trust';
+import { getKnowledgeGraph, questionContext } from '../../lib/graph';
+import { topic, countLabel, reviewKey } from '../../lib/presentation';
+import { researchKeywords } from '../../lib/search';
+import { withBase } from '../../site.config';
+import TrustBadge from '../TrustBadge.astro';
+import ExperimentFacts from './ExperimentFacts.astro';
+import Publication from './Publication.astro';
+import { Search } from 'lucide-react';
+interface Props {
+  experimentsOnly?: boolean;
+}
+const { experimentsOnly = false } = Astro.props;
+const graph = await getKnowledgeGraph();
+const keywords = researchKeywords(graph);
+const groups = [
+  { key: 'questions', label: 'Questions', items: graph.questions },
+  { key: 'hypotheses', label: 'Hypotheses', items: graph.hypotheses },
+  { key: 'evidence', label: 'Evidence', items: graph.evidence },
+  { key: 'experiments', label: 'Experiments', items: graph.experiments },
+].filter((group) => !experimentsOnly || group.key === 'experiments');
+const filters = [
+  ['compute_estimate', 'compute'],
+  ['time_estimate', 'time estimate'],
+  ['model_access', 'model access'],
+  ['experience_level', 'experience level'],
+] as const;
+---
+<div class="directory" data-default={experimentsOnly ? 'experiments':'all'}>
+  {!experimentsOnly && <nav class="tabs" aria-label="Record type">
+    <a href="#all" hidden>All records</a>
+    {groups.map(g=><a href={'#'+g.key}>{g.label} <small>{g.items.length}</small></a>)}
+  </nav>}
+  <form class="filters row" hidden role="search">
+    <label class="inline-search"><Search size={17}/><input aria-label="Search records" type="search" name="q" placeholder="Search by topic, title, author or ID…" /></label>
+    <select aria-label="Topic" name="cluster"><option value="">All topics</option>
+      {graph.clusters.map(c=><option value={c}>{topic(c)}</option>)}
+    </select>
+    <select aria-label="Review status" name="tier">
+      <option value="">All review levels</option>
+      <option value="unrecorded">Review pending</option><option value="1">AI cross-checked</option><option value="2">Human verified</option><option value="3">Disputed</option>
+    </select>
+    <label class="row" data-only="hypotheses"><input type="checkbox" name="open" value="true"/>Has open experiment</label>
+    <div class="row" data-only="experiments">
+      {filters.map(([key,label])=><select name={key} aria-label={label}>
+        <option value="">Any {label}</option>
+        {[...new Set(graph.experiments.map(x=>x.data[key]))].map(value=>
+          <option value={value}>{value.replaceAll('_',' ').replace('api','API')}</option>)}
+      </select>)}
+    </div>
+    <button type="reset" class="text-link">Reset filters</button>
+  </form>
+  <p role="status" class="note"></p>
+  {groups.map(g=>
+    <section id={g.key} class="result-group">
+      <h2>{g.label}</h2>
+      {g.items.map(({data:d})=>{
+        const isPaper='links' in d;
+        const clusters=isPaper ? [...new Set(d.links.map(l=>graph.hypotheses.find(h=>h.data.id===l.target)!.data.cluster))] : [d.cluster];
+        const q='related_hypotheses' in d ? questionContext(graph,d) : null;
+        const experiments=graph.experimentsByHypothesis.get(d.id)??[];
+        const rows=graph.evidenceByHypothesis.get(d.id)??[];
+        const info='decision_summary' in d ? d.decision_summary : isPaper ? d.citation : d.summary;
+        const criteria = {
+          tier:reviewKey(d.trust_tier, passedAudit(d.ai_audit)), cluster:clusters, open:String(experiments.some(x=>['planned','in_progress','suggested'].includes(x.data.status))),
+          ...('targets' in d ? Object.fromEntries(filters.map(([k])=>[k,d[k]])) : {})
+        };
+        return <article class="result" data-criteria={JSON.stringify(criteria)}
+          data-keywords={keywords.get(d.id)}>
+          <div class="row meta">
+            <span class="mono">{d.id}</span>{clusters.map(topic).join(' · ')}
+            {'status' in d && <span>{d.status.replaceAll('_',' ')}</span>}
+            <TrustBadge hasAudit={passedAudit(d.ai_audit)} tier={d.trust_tier} humanLocked={d.human_locked} compact/>
+          </div>
+          <h3><a href={withBase('/'+g.key+'/'+d.id+'/')}>{d.title}</a></h3>
+          {info && <p>{info}</p>}
+          {q && <div class="stats">
+            <span>{countLabel(q.evidenceCount,'related source')}</span>
+            {q.hypotheses.map(h=><a href={withBase('hypotheses/'+h.data.id)}>{h.data.id}</a>)}
+            {q.experiments.map(x=><a href={withBase('experiments/'+x.data.id)}>{x.data.short_label} →</a>)}
+          </div>}
+          {'decision_summary' in d && <div class="stats">
+            <a href={withBase('hypotheses/'+d.id+'/#evidence')}>{countLabel(new Set(rows.map(r=>r.evidenceId)).size,'source')}</a>
+            {experiments.map(x=><a href={withBase('experiments/'+x.data.id)}>{x.data.short_label} →</a>)}
+          </div>}
+          {'targets' in d && <ExperimentFacts experiment={d}/>}
+          {isPaper && <>
+            <Publication status={d.publication_status} publication={d.publication}/>
+            <a class="text-link" href={d.source_url}>Primary source ↗</a>
+          </>}
+        </article>
+      })}
+    </section>
+  )}
+</div>
+<script>
+  import { matches, countLabel } from '../../lib/presentation';
+  const root = document.querySelector<HTMLElement>('.directory')!;
+  const form = root.querySelector('form')!;
+  const tabs = [...root.querySelectorAll<HTMLAnchorElement>('.tabs a')];
+  const groups = [...root.querySelectorAll<HTMLElement>('.result-group')];
+  const records = [...root.querySelectorAll<HTMLElement>('.result')].map((row) => ({
+    row,
+    criteria: JSON.parse(row.dataset.criteria!),
+    group: row.parentElement!.id,
+  }));
+  function active() {
+    const key = location.hash.slice(1);
+    return groups.some((g) => g.id === key) ? key : root.dataset.default!;
+  }
+  function filter() {
+    const key = active();
+    tabs.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + key)));
+    form.querySelectorAll<HTMLElement>('[data-only]').forEach((el) => (el.hidden = el.dataset.only !== key));
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('select,input')];
+    const fields = controls.filter(
+      (el) =>
+        !el.closest('[hidden]') &&
+        el.value &&
+        (!(el instanceof HTMLInputElement) || el.type !== 'checkbox' || el.checked),
+    );
+    let total = 0;
+    for (const { row, criteria, group } of records) {
+      row.hidden =
+        (key !== 'all' && group !== key) ||
+        !fields.every(({ name, value }) =>
+          name === 'q'
+            ? matches(row.dataset.keywords!, value)
+            : name === 'cluster'
+              ? criteria.cluster.includes(value)
+              : criteria[name] === value,
+        );
+      if (!row.hidden) total++;
+    }
+    groups.forEach((g) => {
+      g.hidden = !g.querySelector('article:not([hidden])');
+      g.querySelector('h2')!.hidden = key !== 'all' || groups.length === 1;
+    });
+    root.querySelector('[role=status]')!.textContent = total
+      ? countLabel(total, 'result')
+      : 'No matches. Try another topic or reset the filters.';
+    const query = new URLSearchParams(fields.map((f) => [f.name, f.value])).toString();
+    history.replaceState(
+      null,
+      '',
+      location.pathname + (query ? '?' + query : '') + (tabs.length ? '#' + key : ''),
+    );
+  }
+  function restore() {
+    const query = new URLSearchParams(location.search);
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = query.has(el.name);
+      else el.value = query.get(el.name) ?? '';
+    }
+    filter();
+  }
+  form.hidden = false;
+  tabs.forEach((a) => {
+    a.hidden = false;
+    a.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.hash);
+      filter();
+    };
+  });
+  form.oninput = filter;
+  form.onsubmit = (e) => e.preventDefault();
+  form.onreset = () => queueMicrotask(filter);
+  window.addEventListener('popstate', restore);
+  restore();
+</script>
