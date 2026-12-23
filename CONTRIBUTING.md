@@ -15,7 +15,9 @@ You don't need to understand the repository, YAML or the maintenance pipeline, a
 
 Each gap and project on the site links to a short GitHub form: suggest a correction or study, say you are working on a project, report that one is already done or flawed, or propose something new. Forms are public. AI compares each suggestion with its source and drafts a change, and a maintainer decides.
 
-The content is in `content/gaps/`, one file per safety claim. `npm run build` checks its structure and links.
+The content is in `content/gaps/`, one file per safety claim. Each project's `tags` say who could lead it, what access the full study needs, and the same for a smaller version if the project describes one. `npm run build` checks its structure and links. It also fails if a factual sentence was added or edited without being checked against its source (`content/claims/`). A maintainer runs that check, so you don't need to edit those files.
+
+Rewording a gap is fine on its own. Changing its rating, sources, name or definition also needs a dated entry in `content/history/` that says why. A maintainer can add it.
 
 ## Report a finding or suggest a study
 

@@ -53,7 +53,7 @@
 .gap-small a {
   text-decoration: underline;
 }
-.strength {
+.rating {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -73,19 +73,19 @@
 .squares .on {
   background: currentColor;
 }
-.strength-mixed .squares {
+.rating-mixed .squares {
   color: var(--limits);
 }
-.strength-good .squares {
+.rating-holds .squares {
   color: var(--supports);
 }
 .gap-band .squares {
   color: #ff8d98;
 }
-.gap-band .strength-mixed .squares {
+.gap-band .rating-mixed .squares {
   color: #f2b563;
 }
-.gap-band .strength-good .squares {
+.gap-band .rating-holds .squares {
   color: #63d3b9;
 }
 .gap-invite {
@@ -153,10 +153,10 @@
 .gap-condition header .squares {
   color: #ff8d98;
 }
-.gap-condition header .strength-mixed .squares {
+.gap-condition header .rating-mixed .squares {
   color: #f2b563;
 }
-.gap-condition header .strength-good .squares {
+.gap-condition header .rating-holds .squares {
   color: #63d3b9;
 }
 .gap-kicker,
@@ -249,6 +249,21 @@
   border-top: 1px solid var(--border);
   font-size: 0.9rem;
 }
+.gap-history {
+  padding: var(--sm) var(--gap-pad);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.gap-history p {
+  margin: 0;
+}
+.gap-history ul {
+  padding-left: 1.2rem;
+}
+.gap-history li {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
 .gap-sources {
   padding-left: 1.2rem;
   font-size: 0.92rem;
@@ -291,4 +306,57 @@
   .gap-topic .count {
     display: none;
   }
+}
+.rating .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gap-browse {
+  display: inline-block;
+  margin-top: var(--md);
+  text-decoration: underline;
+}
+.projects .filters {
+  align-items: end;
+}
+.projects .filters label {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 4px;
+  font-weight: 600;
+}
+.projects .filters select {
+  width: 100%;
+}
+.projects .result h2 {
+  margin: 4px 0;
+  font-size: 1.26rem;
+}
+.projects .result dl {
+  margin: var(--sm) 0 0;
+  font-size: 0.9rem;
+}
+.projects .result dl > div {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 0 var(--sm);
+  margin-top: 6px;
+}
+.projects .result dt {
+  margin: 0;
+  font-weight: 600;
+}
+.projects .result dd {
+  margin: 0;
+}
+.projects .result dd span {
+  color: var(--ink-muted);
+}
+.projects .result .match {
+  color: var(--limits);
+  font-weight: 600;
 }

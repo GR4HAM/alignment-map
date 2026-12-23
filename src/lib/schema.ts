@@ -405,6 +405,13 @@ export type QuestionData = z.infer<typeof questionSchema>;
 
 // Critical gaps: one file per safety claim.
 const gapSource = z.object({ title: z.string().min(1), url: sourceUrl, found: z.string() }).strict();
+// Which way the evidence points, and how much of it there is. With almost no evidence there is no direction to give.
+const gapRating = z.object({ direction: z.enum(['holds', 'mixed', 'fails']).optional(), amount: z.enum(['almost none', 'little', 'some', 'a lot']) }).strict()
+  .refine((r) => (r.amount === 'almost none') === !r.direction, 'Give a direction, unless the amount is "almost none"');
+export type GapRating = z.infer<typeof gapRating>;
+// Who could run a project and what access it takes, for browsing. A smaller version is listed only if the project describes one.
+const projectWho = z.array(z.enum(['independent', 'university', 'government', 'lab', 'company'])).min(1);
+const projectAccess = z.array(z.enum(['public', 'paid', 'company', 'lab'])).min(1);
 export const gapTopicSchema = z.object({
   order: z.number().int(),
   title: z.string(),
@@ -416,7 +423,7 @@ export const gapTopicSchema = z.object({
     name: z.string(),
     plain: z.string(),
     if_false: z.string(),
-    strength: z.enum(['good', 'mixed', 'weak', 'almost none']),
+    rating: gapRating,
     known: z.string(),
     gap: z.string(),
     sources: z.array(gapSource).min(2),
@@ -433,6 +440,7 @@ export const gapTopicSchema = z.object({
     change: z.string(),
     watch: z.string(),
     who: z.string(),
+    tags: z.object({ lead: projectWho, access: projectAccess, smaller: z.object({ who: projectWho, access: projectAccess }).strict().optional(), also_needs: z.string().optional() }).strict(),
     full: z.object({ question: z.string(), background: z.string(), design: z.string(), outcomes: z.string(), decision: z.string(), risk: z.string() }).strict(),
     sources: z.array(gapSource).min(1),
   }).strict()),

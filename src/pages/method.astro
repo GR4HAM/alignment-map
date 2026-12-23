@@ -13,12 +13,21 @@ import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
       <li>For each condition, an AI reads at least two sources, rates the evidence and names the most important unknown.</li>
     </ol>
     <h2>What the ratings mean</h2>
+    <p>Each condition has two ratings. The first is <strong>which way the evidence points</strong>:</p>
     <ul>
-      <li><strong>Good:</strong> several direct tests in realistic settings support it.</li>
-      <li><strong>Mixed:</strong> direct tests disagree, or it holds only in narrow settings.</li>
-      <li><strong>Weak:</strong> the evidence is mostly indirect, or direct tests found failures.</li>
-      <li><strong>Almost none:</strong> we found no direct test.</li>
+      <li><strong>Holds:</strong> direct evidence mostly shows the condition is true.</li>
+      <li><strong>Mixed:</strong> direct evidence disagrees, or the answer depends on the setting.</li>
+      <li><strong>Fails:</strong> direct evidence mostly shows the condition is not true.</li>
     </ul>
+    <p>The second is <strong>how much good evidence there is</strong>. Direct evidence means a test or a documented real case.</p>
+    <ul>
+      <li><strong>A lot:</strong> several direct findings from different groups, including real use.</li>
+      <li><strong>Some:</strong> several direct findings, but mostly artificial, from one group or from few companies.</li>
+      <li><strong>A little:</strong> one or two direct findings, or ones that leave the main question open.</li>
+      <li><strong>No direct evidence:</strong> we found no direct test or documented case, so we give no direction.</li>
+    </ul>
+    <h2>How ratings change</h2>
+    <p>We record every change to a condition's ratings, sources, name or definition, with the date and the reason. New evidence is kept apart from corrections of our own mistakes. Tracking started on 23 December 2026, and the changes are listed under each condition.</p>
     <h2>How projects are chosen</h2>
     <ol>
       <li>An AI proposes projects aimed at the conditions. Size and cost are not limits.</li>
@@ -27,6 +36,7 @@ import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
       <li>Another AI checks the factual claims against the sources and corrects them. A script confirms that most quoted passages really appear there.</li>
       <li>Two models from different companies separately check what we say about named organisations. A person checked 15 of the most sensitive claims.</li>
       <li>The short versions are written last and compared with the full designs.</li>
+      <li>An AI tags who could run each project and what access it needs, from the project's own text. The tags are for browsing. Read the project before relying on them.</li>
     </ol>
     <h2>What this cannot tell you</h2>
     <p>This site covers a few safety claims, not all of AI safety. Even within a claim, the list of conditions may be incomplete. AI models can share blind spots, miss studies and misjudge what matters. The ratings and the choice of projects are judgements, not measurements. A few sources were read only in part or as an abstract. We have not run these projects, and being listed here does not mean one will work.</p>

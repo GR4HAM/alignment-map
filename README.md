@@ -26,13 +26,15 @@ npm run preview   # preview the production static build
 
 See [DESIGN.md](./DESIGN.md) for UI conventions, review flags and regression checks.
 
-For repeatable daily or weekly literature intake, see the [maintenance guide](./pipeline/README.md).
+The hypothesis map is paused while the project focuses on critical gaps. For its literature intake, see the [maintenance guide](./pipeline/README.md).
 Run `python3 -m pipeline.maintenance weekly --offline` to check the local index without model calls.
 
 ## Repository structure
 
 - `content/` — Published records (the Git-backed database):
   - `content/gaps/<topic>.json` — One safety claim per file: what must be true, the evidence, the critical gaps and proposed projects. These make up the front page.
+  - `content/claims/<topic>.json` — What each factual sentence on a gap page was checked against: the source, its version, an exact quote and the date. The build fails if a sentence is added or edited without a new check.
+  - `content/history/<topic>.json` — Dated reasons for every change to a condition's rating, sources, name or definition. Published entries are only added to, never edited. The build fails if a change has no entry. The format is explained in `scripts/history.mjs`.
   - `content/hypotheses/H-xxx.md`
   - `content/evidence/E-xxx.md`
   - `content/experiments/X-xxx.md`

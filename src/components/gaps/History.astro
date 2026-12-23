@@ -1,0 +1,29 @@
+---
+// Dated reasons for each change to a condition. scripts/history.mjs checks the entries.
+import type { GapRating, GapTopic } from '../../lib/schema';
+import { countLabel, ratingLabel } from '../../lib/presentation';
+interface Entry { date: string; condition: string; kind: string; from?: GapRating; to?: GapRating; why?: string; added?: string[]; removed?: string[]; updated?: string[] }
+interface Props { topicId: string; condition: GapTopic['conditions'][number] }
+const { topicId, condition } = Astro.props;
+const files = import.meta.glob<Entry[]>('../../../content/history/*.json', { eager: true, import: 'default' });
+const entries = (files[`../../../content/history/${topicId}.json`] ?? []).filter((e) => e.condition === condition.id);
+const start = entries.find((e) => e.kind === 'start');
+const changes = entries.filter((e) => e.kind !== 'start').reverse();
+const KINDS: Record<string, string> = { 'new evidence': 'New evidence', correction: 'We corrected a mistake', 'new meaning': 'The condition changed', 'same meaning': 'Reworded, same meaning' };
+const day = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const title = (url: string) => condition.sources.find((s) => s.url === url)?.title ?? url;
+---
+{start && <div class="gap-history">
+  {changes.length === 0 ? <p>Rating tracked since {day(start.date)}. No changes yet.</p> : <details>
+    <summary>What changed ({countLabel(changes.length, 'update')})</summary>
+    <ul>
+      {changes.map((e) => <li>
+        <strong>{day(e.date)} · {KINDS[e.kind]}</strong><br />
+        {e.from && e.to && <>Rating: {ratingLabel(e.from)} → {ratingLabel(e.to)}.<br /></>}
+        {e.why}
+        {([['Added', e.added], ['Updated', e.updated], ['Removed', e.removed]] as const).map(([word, list]) => list?.map((u) => <><br />{word}: <a href={u}>{title(u)}</a></>))}
+      </li>)}
+      <li><strong>{day(start.date)} · Tracking started</strong>{start.to && <><br />Rating: {ratingLabel(start.to)}.</>}</li>
+    </ul>
+  </details>}
+</div>}

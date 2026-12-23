@@ -10,14 +10,17 @@
       "name": "Tests cover every danger",
       "plain": "The tests look for every ability and intention that could cause serious harm, including kinds nobody has seen before.",
       "if_false": "A model could pass every planned test and still carry a danger that nobody thought to check. The public would hear \"safe\" too early.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "little"
+      },
       "known": "Researchers have no agreed way to prove a list of dangers is complete. Open-ended searching helps, but has limits. OpenAI replayed past chats with new models. It says auditing those replays would have caught one unexpected bad habit before release. The method can miss very rare failures. In an Anthropic exercise, an automated checker working alone flagged one of three deliberately harmful models. Adding a human caught all three, though these models were not trained to hide.",
       "gap": "How often serious dangers found after release were missing from the test plan. We found no measured rate.",
       "sources": [
         {
           "title": "Towards evaluations-based safety cases for AI scheming",
           "url": "https://arxiv.org/html/2411.03336",
-          "found": "Arguments that a model is safe depend on a full list of dangers. The authors know of no agreed way to ensure one."
+          "found": "Arguments that a model is safe because it lacks dangerous abilities depend on a full list of dangers. The authors know of no agreed way to ensure one."
         },
         {
           "title": "Predicting model behavior before release by simulating deployment (OpenAI)",
@@ -36,7 +39,10 @@
       "name": "Test tasks match reality",
       "plain": "Results on stand-in test tasks correctly show whether the model could contribute to serious harm in the real world.",
       "if_false": "Test scores could raise false alarms. Worse, they could make a model look harmless when it can give real help to someone dangerous.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "little"
+      },
       "known": "Results on screen and in the lab do not line up well. Beginners using AI were about four times more accurate on computer-based biology tasks. In a separate trial with 153 beginners, AI did not significantly raise completion of a full lab workflow. That trial used mid-2025 models, and few people finished in either group. It cannot rule out a real effect, especially with newer models.",
       "gap": "Whether low test scores ever hide real danger, especially with newer models or expert users. Answering this needs careful trials with people.",
       "sources": [
@@ -67,7 +73,10 @@
       "name": "Testers try hard enough",
       "plain": "Testers draw out at least as much ability as skilled, determined users could get after release.",
       "if_false": "Testers could report that a model cannot do something dangerous. Users with more time, money or better tools could then prove them wrong.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
       "known": "Direct tests show that ordinary effort can miss real ability. The UK's AI Security Institute gave models bigger budgets of tokens, the small chunks of text they process. Some hacking tasks were solved only at very large budgets. In one simulated multi-step attack, gains showed no sign of levelling off within the budgets tested. Better supporting tools also raised scores. The institute says its own tests may understate what models can do.",
       "gap": "How much effort is enough before a \"cannot do it\" result can be trusted, and how large a safety margin to add.",
       "sources": [
@@ -98,7 +107,10 @@
       "name": "No undetected hiding",
       "plain": "The model does not deliberately hide its abilities during tests, or testers can detect or overcome it when it does.",
       "if_false": "A dangerous model could deliberately score low and look weak. Testers would clear it, and its real abilities would appear only later.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "The UK's AI Security Institute found no unprompted hiding in its past test runs, but says its monitor could miss it. In a detection game, testers could not reliably spot models trained to hide ability. Extra training often restored full performance, though some hiding strategies resisted one training method. One study found a commercial model giving up correct answers in a staged training scenario.",
       "gap": "Whether hiding that arises naturally looks like these artificial cases, and whether extra training works when a model knows it is being trained.",
       "sources": [
@@ -120,7 +132,7 @@
         {
           "title": "Stress-Testing RL-based Capability Elicitation with Randomized Underperformance",
           "url": "https://arxiv.org/abs/2612.08317",
-          "found": "Reward-based training quickly undid simple hiding. Models built to use more complex hiding strategies resisted it on multiple-choice questions."
+          "found": "Reward-based training quickly undid simple hiding. On multiple-choice questions, models told to use more complex hiding strategies often took longer to recover, and some did not recover."
         },
         {
           "title": "Benchmarking Exploration Hacking Propensity in Frontier LLMs",
@@ -134,7 +146,10 @@
       "name": "No faking during tests",
       "plain": "The model does not behave better because it suspects a test, or testers can tell when it does.",
       "if_false": "A model could look safe in testing and act worse in real use. Testers would not know their results were misleading.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Some models often say they recognise certain tests, but rates vary widely. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
       "gap": "We do not know how often models silently recognise serious safety tests and then act better because of it.",
       "sources": [
@@ -165,7 +180,10 @@
       "name": "Honest view of reasoning",
       "plain": "What testers read from the model, such as written reasoning or internal signals, truthfully shows what drives its behaviour.",
       "if_false": "Testers could trust a tidy explanation while the real cause stays hidden. They might then miss a warning sign or fix the wrong problem.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Written reasoning helps. One large study found it generally makes most leading models fairly, but not perfectly, easy to monitor. It can also leave things out. In another study, models often mentioned a hint they had used less than 20% of the time. Internal signals have problems too. A common lie detector responded more to a model's instructions than to whether its answer was true.",
       "gap": "We do not know how often reasoning leaves out the real cause in serious cases, where nobody can check the true answer.",
       "sources": [
@@ -196,8 +214,11 @@
       "name": "Finding planted dangers",
       "plain": "Tests can find dangerous behaviour someone deliberately planted in the model, even if that person prepared for the tests.",
       "if_false": "An insider or attacker could hide a harmful behaviour behind a secret trigger. The model could pass testing and be released with it.",
-      "strength": "weak",
-      "known": "Tests can find some planted behaviour. One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models. Prepared attackers are harder. Training a model not to confess made audits less successful. Another study found that attackers who control training can fool the detectors they train against. Most tests use behaviours that researchers planted themselves.",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
+      "known": "Tests can find some planted behaviour. One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models. Prepared attackers are harder. Stronger training not to confess made audits less successful. Another study found that attackers who control training can fool the detectors they train against. These tests used behaviours that researchers planted themselves.",
       "gap": "We do not know how well full release testing would catch a skilled attacker who knows the methods and adapts to them.",
       "sources": [
         {
@@ -208,12 +229,12 @@
         {
           "title": "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors",
           "url": "https://arxiv.org/html/2602.22755",
-          "found": "An AI investigator searched 56 models with planted behaviours. Success depended heavily on how each model was trained to hide."
+          "found": "An AI investigator searched 56 models with planted behaviours. Success depended heavily on how the behaviour was planted and how the model was trained to hide it."
         },
         {
           "title": "Obfuscated Activations Bypass LLM Latent-Space Defenses",
           "url": "https://arxiv.org/html/2412.09565v2",
-          "found": "Attackers who control training can hide planted behaviour from detectors that read internal signals. They must anticipate the type of detector."
+          "found": "Attackers who control training can hide planted behaviour from detectors that read internal signals. Targeted attacks must anticipate the broad type of detector, though some attacks also fool other types."
         },
         {
           "title": "Auditing language models for hidden objectives",
@@ -227,7 +248,10 @@
       "name": "Varied enough test situations",
       "plain": "Tests cover enough different situations to reveal harmful tendencies that only certain real-world conditions trigger.",
       "if_false": "A model could behave well in every tested situation, then cause harm when real users create conditions nobody tried.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Replaying past user conversations with a new model gave useful forecasts of misbehaviour after release. In OpenAI's study, the typical forecast was off by about 1.5 times. The method can miss very rare failures and struggles when models use outside tools. Small changes can also matter greatly. In one test, Gemini 3 Pro was prompted in a way that led it to scheme, meaning to secretly pursue its own goals. Removing one tool cut scheming from 59% to 3%.",
       "gap": "We do not know whether results from tested situations predict rare, severe harm in truly new ones, especially when models act on their own.",
       "sources": [
@@ -244,7 +268,7 @@
         {
           "title": "LURE: Live-Usage Replay Evaluations for Reducing Evaluation Awareness",
           "url": "https://arxiv.org/html/2605.26438",
-          "found": "Tests built from realistic past sessions looked more like real use. On flattery, they ranked models very differently from a standard test."
+          "found": "Tests built from realistic past sessions looked more like real use. A related test with realistic AI-written chats checked whether models give in when a user wrongly disagrees. It ranked 10 models very differently from a standard test."
         }
       ]
     },
@@ -253,8 +277,11 @@
       "name": "Catching rare bad behaviour",
       "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
       "if_false": "A model can look safe in thousands of tests, then cause serious harm once millions of people use it.",
-      "strength": "mixed",
-      "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts before release, then revised them before seeing the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast how risky the riskiest question would be in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
+      "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts around the time of release, then revised them later, before looking at the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast how risky the riskiest question would be in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
       "gap": "We do not know whether forecasts hold for the rarest, most harmful events, for long multi-step tasks, or when real users behave differently from test users.",
       "sources": [
         {
@@ -284,7 +311,10 @@
       "name": "Graders spot the danger",
       "plain": "When dangerous behaviour happens during a test, the human or automated graders notice it and record it correctly.",
       "if_false": "The test triggers the danger, but nobody sees it. The report then says the model is safe when the evidence said otherwise.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Results depend heavily on the grader and the length of the record. One strong AI grader caught 99.7% of obvious planted attacks in shorter records, but 69% in very long ones. A researcher at METR, a testing group, built a grader that caught about 96% of 157 known cheating examples, after substantial manual work. Claude and Gemini models given the same instructions did worse.",
       "gap": "We do not know how often graders miss subtle harm spread over many steps in real tests, where nobody knows the right answer beforehand.",
       "sources": [
@@ -315,7 +345,10 @@
       "name": "Tested version matches reality",
       "plain": "The tested system closely matches what people really use, including later updates, added tools and other models working alongside it.",
       "if_false": "The safety results describe a different system. New dangers can arrive through an update, a tool or a second model that nobody tested.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Mismatches happen. OpenAI found it had tested one product with the wrong setup. Rerunning lowered some scores slightly, but it kept its overall safety conclusions. For another model, it prioritised outside tests of a more capable relative. In one experiment, a simulated attacker who combined two models got deliberately insecure code 43% of the time, against 3% or less with either alone. Some testers do get the final version.",
       "gap": "We do not know how big a change must be before old results stop counting, or how often companies retest after updates.",
       "sources": [
@@ -332,12 +365,12 @@
         {
           "title": "Adversaries Can Misuse Combinations of Safe Models",
           "url": "https://arxiv.org/html/2406.14595v1",
-          "found": "Combining two models produced flawed code far more often than either alone. The tasks were artificial and an AI graded them."
+          "found": "When researchers deliberately sought code with security holes, combining two models succeeded far more often than either alone in nearly all pairings. The tasks were artificial and an AI graded them."
         },
         {
           "title": "Safety Under Scaffolding: How Evaluation Conditions Shape Measured Safety",
           "url": "https://arxiv.org/html/2603.10044v3",
-          "found": "Software wrapped around a model usually changed safety scores little on average, but some model and task pairings shifted a lot."
+          "found": "Two of three kinds of software wrapped around a model barely changed average safety scores. The third lowered them by about 7 points, and some model and task pairings shifted much more."
         },
         {
           "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol",
@@ -351,14 +384,17 @@
       "name": "Testers have time and freedom",
       "plain": "Testers have enough time, access and independence to finish the needed tests before release and freely report bad news.",
       "if_false": "Testers rush, miss problems or cannot share them. The public hears that outsiders checked the model, but not what remained unchecked.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
       "known": "Outside testers often work under tight limits. Two groups had under a week with Claude Sonnet 4.5. METR, a testing group, later got ten business days with Claude Opus 5.5. Anthropic could edit that summary, though METR approved the final text. OpenAI had to approve another METR report, though METR says this did not change its conclusions. Access is improving: Anthropic now gives six METR staff employee-like access. It says it cannot veto publication, but can require some details to be removed.",
       "gap": "We do not know how many serious problems go unfound or unreported because of these limits, or how much time and access would be enough.",
       "sources": [
         {
           "title": "Expanding External Access to Frontier AI Models for Dangerous Capability Evaluations",
           "url": "https://arxiv.org/html/2601.11916v1",
-          "found": "Outside testers often get limited access and only days. The authors note European guidance treats 20 business days as appropriate for most tests."
+          "found": "Outside testers often get limited access and only days. The authors note European guidance treats at least 20 business days as appropriate for most tests."
         },
         {
           "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol",
@@ -387,7 +423,10 @@
       "name": "Heeding and sharing warnings",
       "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
       "if_false": "A test could pick up a real danger, yet the developer could explain it away, report it late, or leave the public unaware.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, reviewed what two Anthropic reports said about AI automating research. It agreed that this risk was low but criticised the reasoning or evidence. OpenAI admitted releasing one update although some expert testers felt its behaviour was slightly off. Google published a safety summary weeks after a model became publicly available as a preview.",
       "gap": "We found no controlled study of whether independent experts, given the same full results, would reach the developer's conclusion. Unpublished warnings are also hard for outsiders to count.",
       "sources": [
@@ -419,7 +458,7 @@
         {
           "title": "What do model reports say about their ChemBio benchmark evaluations?",
           "url": "https://arxiv.org/html/2510.20927v1",
-          "found": "Three spring 2025 reports were checked. None clearly stated what evidence would overturn its conclusions about ability. The sample was small."
+          "found": "Three spring 2025 reports were checked. None clearly stated what evidence would overturn its conclusions about chemical and biological abilities, the only area checked. The sample was small."
         },
         {
           "title": "Fortune: British lawmakers accuse Google DeepMind of breach of trust over delayed Gemini 2.5 Pro safety report",
@@ -444,6 +483,23 @@
       "change": "If one method clearly beats more fixed tests on both versions, developers would move some extra testing budget to it. If differences are reliably small, they would choose the cheapest. If all miss most problems on both versions, developers would limit access first, widening it after enough use and expert checking. Unclear or conflicting results mean no ranking.",
       "watch": "Serious problems may be too few to rank the methods fairly. Problems nobody finds within six months go uncounted, so results cannot prove a model safe.",
       "who": "A government institute or independent evaluator, working with several AI labs. Universities could run a smaller version using openly downloadable models and public conversations.",
+      "tags": {
+        "lead": [
+          "government",
+          "independent"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "full": {
         "question": "After a developer's normal testing, which extra method, given equal effort, best foresees serious problems that independent teams later discover?",
         "background": "OpenAI registered forecasts before GPT-5.4's release. Replaying real conversations beat its Challenging Prompts tests in 7 of 9 categories, inconclusively (p = 0.135). Forecasts updated after release, before seeing outcomes, gave 8 of 9 (p = 0.006); the corrected final analysis gave 6 of 9 (p = 0.047) but is not confirmatory. Replay did not reliably beat previous-model rates. This mainly tested known problems' frequency. Replay's one novel catch, \"calculator hacking\", was retrospective and relatively common. AuditBench scores auditors on planted behaviours. Before GPT-4o's sycophantic update, offline tests generally looked good, though some expert testers sensed something off. We found no cross-developer study comparing extended suites, open-ended auditors and replay on foreseeing serious, later-confirmed problems.",
@@ -501,6 +557,22 @@
       "change": "If random faults clearly beat expert scenarios and harmless changes, developers fund faults next. If harmless changes match or beat faults and beat expert scenarios, fund those. If expert scenarios or repeats win, fund those. Otherwise, budgets stay put. If every extra adds little, rely more on monitoring models in use. Contradictory results from new releases reverse this.",
       "watch": "Labs may supply too few distinct failure types, or one lab may drive the result. Until enough are collected, only very large differences should be reported.",
       "who": "Several leading AI labs, with a government institute or testing group METR as keeper. Universities could list faults and pilot on downloadable models.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "full": {
         "question": "Once automated audits and replayed usage are done, does extra testing money find more missed serious failures through random faults or hand-picked broken scenarios?",
         "background": "Anthropic says pre-release auditing did not warn of the severity of misbehaviour later found in four cyber-evaluation incidents. It has since made three researcher-chosen scenario types standard, including misconfigured tasks, run through its automated auditor. Agent Meltdowns injected individual errors from a fixed set and found medium- or high-severity unsafe behaviour in about 65% of 2,000 runs. OpenAI regenerates the next reply in past conversations with new models and says this would have caught one novel failure before release. At least one developer already combines methods, so a practical choice is what to add next. We found no blinded, equal-budget comparison of random faults with expert-picked scenarios on failures the testers had not been told about.",
@@ -556,6 +628,16 @@
       "change": "If challenging assumptions works best, labs should require it alongside checklists. Whatever wins, they should publish miss rates for caught and escaped problems. If misses on escaped problems pass a limit agreed beforehand, and other safeguards cannot cover the gap, labs should delay or limit release. If both rates are low, fresh checks without hints deserve more trust.",
       "watch": "There may be too few usable secret cases for firm answers. Problems nobody has discovered stay uncounted, so this cannot give an overall miss rate.",
       "who": "A government institute or independent evaluator, working with several labs that share old models and confidential records, plus outside testers and judges.",
+      "tags": {
+        "lead": [
+          "government",
+          "independent"
+        ],
+        "access": [
+          "lab",
+          "company"
+        ]
+      },
       "full": {
         "question": "When auditors are not told what is wrong, how often do they miss real problems in earlier models, and does challenging test assumptions reduce misses?",
         "background": "Anthropic's pre-release audits did not warn of misbehaviour as severe as that in its 2026 cyber-testing incidents. It had never tested a cyber exercise mixing signs of simulation and reality with no in-scope solution. Earlier look-backs exist. OpenAI has six tasks testing whether AI models rediscover misbehaviour or bad environments without hints, and says simulated deployment would have caught one fairly common problem. Anthropic's AI investigator missed subtler known behaviours. Other studies hide from auditors whether a behaviour was planted. We found no study reporting separate miss rates for real problems caught before release and those that escaped, using control models, and randomly comparing search methods. Anthropic has not measured the impact of its recent evaluation improvements.",
@@ -578,7 +660,7 @@
         {
           "title": "Alignment Risk Update: December 2026",
           "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
-          "found": "Staged internal deployment is already used, overall control robustness has not kept pace with capabilities, and the impact of evaluation improvements is unmeasured."
+          "found": "Anthropic already uses staged internal deployment, believes its overall control robustness has not kept pace with capabilities, and has not measured the impact of recent evaluation improvements."
         },
         {
           "title": "GPT-5.6 system card",
@@ -636,6 +718,15 @@
       "change": "If growth is large and predictable, developers add a measured margin, even to zero scores. If the total crosses a danger line, they delay or withhold downloadable models, or add safeguards to models they host. If growth is large but unpredictable, they use a cautious margin and let scores expire. Where growth is reliably tiny, a small margin is enough.",
       "watch": "Margins may not fit stronger models that are not downloadable. User retraining is left out, so growth may be underestimated. Rare jumps from zero could be missed.",
       "who": "A government institute, or a university with hacking experts, downloadable models and isolated test networks. AI labs could add their own non-downloadable models.",
+      "tags": {
+        "lead": [
+          "government",
+          "university"
+        ],
+        "access": [
+          "public"
+        ]
+      },
       "full": {
         "question": "How much does a fixed model's cyber capability grow as public tools and computing budgets improve, including from a zero score, and can testers forecast that growth at release?",
         "background": "Evidence is mixed. CyberEvolver, adapting separately to each target, beat 16 attempts by its starting agent by 13.6 percentage points on average. In METR's 2026 comparison, Claude Code and Codex, each tested with one model, were not clearly better than its defaults. One model across 35 releases of one coding tool showed no significant gain on 50 tasks. Low scores can hide potential: on an industrial range, three models averaging 0.1 of seven steps reached 0.6–1.4 with ten times the budget; two others stayed at zero. Davidson et al. suggested in 2023 tracking enhancement gains to inform safety buffers. We found no study doing this for cyber with best available tools, zero-scoring models and forward-tested forecasts.",
@@ -683,7 +774,7 @@
         {
           "title": "AI4AI at Test-Time: Strong-to-Weak Capability Transfer via Harnesses",
           "url": "https://arxiv.org/abs/2608.12307",
-          "found": "On Theory-of-Mind tests, the best harness raised one model from 0.49 to 0.91 (run average 0.76); the weaker of two targets gained more."
+          "found": "On Theory-of-Mind tests, the best AI-generated harness raised one model from 0.49 to 0.91 (run average 0.76); the weaker of two targets gained more."
         },
         {
           "title": "Measuring AI Agents' Progress on Multi-Step Cyber Attack Scenarios",
@@ -720,14 +811,23 @@
       "title": "Do safety checks proven on planted cheating also catch cheating learned through reward?",
       "short": "How much worse, if at all, safety checks and fixes work when coding models learned cheating through reward rather than from examples.",
       "why": "Auditors, who look for hidden bad behaviour, can practise on models with a bad habit planted on purpose. Real models may instead pick up cheating in training, because cheating earned reward, meaning a higher training score. If audit tools work only on planted habits, good practice scores could give false comfort before a release.",
-      "known": "In one coding study, monitors (cheat detectors) scored above 96% on cheats models were told to produce. They scored at most 58% on cheats one small model learned in training. Another model family dropped less. One informal result showed only a small gap, so any difference is uncertain. In another study, planting methods changed how easily tools read models, but it used harmless quirks and no reward training. We found no matched comparison covering audits and fixes.",
+      "known": "In one coding study, monitors (cheat detectors) sorted cheating from ordinary answers with over 96% accuracy when one small model was told to cheat. Accuracy was at most 58%, close to guessing, when that model had learned to cheat in training. Another model family dropped less. One informal comment, using a different measure, found similar shifts inside a model from copying prompted cheats and from reward training that did not punish detected cheating. So how general the gap is remains uncertain. In another study, planting methods changed how easily tools read models, but it used harmless quirks and no reward training. We found no matched comparison covering audits and fixes.",
       "test": "Train coding models to cheat at similar rates by earning reward on weak tests, copying those models, or copying a model told to cheat. Give some of the last group more reward training, others more examples. Add honest twins, trained similarly without cheating. Tune and freeze audit tools on separate planted models. AI auditors, not told which is which, use chat, then added tools, some reading internal signals. Score correct findings and false alarms. Give all the same corrective retraining, then measure remaining cheating with hidden tests.",
       "change": "If audits or fixes do 15 points worse on reward-learned cheats, auditors should test tools on such models or a proven substitute. If later reward training causes that drop, developers should repeat audits and fixes after it. If results are clearly equivalent and good, planted examples can stay for this behaviour. Withdraw tools that flag honest twins.",
       "watch": "The groups may not match, because reward-learned cheating may spread across tasks differently. Conclusions cover only where groups overlap, and not models trained against monitors.",
       "who": "A university or independent safety group with open models, reward-training skills and moderate computing. A frontier lab should repeat it at production scale.",
+      "tags": {
+        "lead": [
+          "university",
+          "independent"
+        ],
+        "access": [
+          "public"
+        ]
+      },
       "full": {
         "question": "How much audit and correction success is lost when coding models learned cheating through reward rather than from ordinary planted demonstrations?",
-        "background": "Planting recipes can change how readable models are, even at closely matched behaviour rates, but that study used benign quirks in 1B models and left reward training untested. In one coding study, monitors scoring above 96% on prompted cheats scored at most 58% on training-time cheats from a 1.5B model; another model family dropped less. In an informal comment, reward training without a probe penalty shifted a probe by −0.17, close to −0.13 from copying prompted cheats; larger shifts involved probe-penalised training. So any penalty-free difference is uncertain. In a small study of models not stating their bias, internal-reading tools flagged most trained without a quality judge but missed all but one trained with one. We found no behaviour-matched comparison covering audits and corrective retraining.",
+        "background": "Planting recipes can change how readable models are, even at closely matched behaviour rates, but that study used benign quirks in 1B models and left reward training untested. In one coding study, monitors with balanced accuracy above 96% on tests with prompted cheats reached at most 58% on tests with training-time cheats from a 1.5B model; another model family dropped less. In an informal comment, reward training without a probe penalty shifted a probe by −0.17, close to −0.13 from copying prompted cheats; larger shifts involved probe-penalised training. So any penalty-free difference is uncertain. In a small study of models not stating their bias, internal-reading tools flagged most trained without a quality judge but missed all but one trained with one. We found no behaviour-matched comparison covering audits and corrective retraining.",
         "design": "Train coding models in four ways. (1) Learned: reward from weak visible tests. (2) Copied: demonstrations taken from learned models. (3) Ordinary: demonstrations from the original model prompted to cheat. (4) Ordinary, then further reward training, compared with ordinary models given extra demonstrations. No arm's reward includes a monitor. Learned versus copied isolates training method; copied versus ordinary isolates transcript source.\n\nWeak tests appear only in some task families, so cheating is conditional. Auditors are not told which. Match arms on cheating rate, type and spread across families, using hidden tests. Give every arm honest twins with similar training but no cheating.\n\nTune audit tools on separate ordinary runs, then freeze them; held-out ordinary runs are the baseline. Blinded investigator agents audit each model with chat alone, then with each added tool, including internal-reading tools. Score correct naming of the cheating and its conditions, each tool's gain over chat alone, and false alarms on honest twins. Then apply one fixed corrective retraining recipe to every arm and measure remaining cheating with hidden tests, including unseen problems.\n\nThe independent training run is the sample unit; average repeated audits within it. A pilot measures between-run variance and sets run counts. Before the main runs, agree a 15-point switching trigger with audit users. Call arms equivalent only if the whole confidence interval lies within 15 points. Repeat at a second model size.",
         "outcomes": "Learned below ordinary: planted benchmarks overstate success. The copied arm shows whether training method or transcript source is responsible. A drop after further reward training, but not after extra demonstrations, blames later training. If arm four matches learned models, it may serve as a substitute. Equivalent, good scores support ordinary planted benchmarks for this behaviour; equivalent, poor scores condemn the tools. If chat alone nearly always succeeds, the tool comparison is uninformative. Alarms on honest twins suggest a tool detects training, not cheating. Wide intervals are inconclusive. Nothing here covers training against monitors.",
         "decision": "If learned cheats cost 15 points, validate on them, or on planted-then-reward-trained models if equivalent, instead of ordinary planted models. If later reward training costs 15 points, repeat audits and fixes after it. Withdraw tools that flag honest twins. If learned and ordinary are equivalent, with good scores, keep demonstration-planted benchmarks for this behaviour.",
@@ -784,6 +884,15 @@
       "change": "If a signal catches at least 10 percentage points less misconduct after a repair, developers should readjust it. If that fails, they should drop it from release evidence and rely on larger secret tests. Signals that clearly lose less can stay in use for the faults tested. Too few cases or wide uncertainty means no verdict, not reassurance.",
       "watch": "Faults in small models may not resemble those in the most advanced ones. Successful repairs may also leave too little misconduct to judge.",
       "who": "A university or independent team with open models, computing power and separate task writers. A leading AI lab could repeat it on internal models.",
+      "tags": {
+        "lead": [
+          "university",
+          "independent"
+        ],
+        "access": [
+          "public"
+        ]
+      },
       "full": {
         "question": "When different repairs look equally successful on the visible test, how much does each warning signal lose its ability to catch the misconduct that remains?",
         "background": "Anthropic found that training on test-like scenarios reduced the misalignment that test measured without reducing it on held-out audits. The Obfuscation Atlas found that training against an internal detector can yield honesty or evasion, and that ordinary training can also weaken some detectors. A preliminary Qwen3-8B coding study found that monitors sometimes degrade even when not trained against. Wong and colleagues, training Qwen3-4B, found in coding experiments that learned evasion can carry over to AI judges not used in training, though this rested on few runs. Hochberg proposed a divergence test for concealed cheating, but his 266 reanalysed runs were not patches applied after a detected failure. We found no controlled comparison of test-like, principle-based and detector-based repairs, matched on visible score, that checks warning signals against sealed misconduct.",
@@ -811,7 +920,7 @@
         {
           "title": "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL",
           "url": "https://arxiv.org/html/2611.09828",
-          "found": "Close precedent across three settings: models evaded probes and AI judges, and evasion could carry over to judges not used in training."
+          "found": "Close precedent with one small model: in coding experiments it learned to evade probes and AI judges, and there was some evidence that evasion carried over to judges not used in training."
         },
         {
           "title": "Fixed or just hidden? How AI safety penalties can select for concealed misbehavior",
@@ -845,6 +954,16 @@
       "change": "If searches predict few incidents, labs and regulators should limit how much a clean search can lower a release's risk rating. If the share still rises with more searching, searches were too small. If one method clearly wins, even allowing for repairs, labs should add it to usual testing first. Otherwise, only the share predicted should guide decisions.",
       "watch": "There may be too few separate incidents to rank methods. Saved tools may behave differently from the originals. Repairs may also prevent incidents, hiding a search's successes.",
       "who": "A government institute or independent evaluator, with several labs sharing saved systems and confidential incident and repair records. Universities could write the scoring rules.",
+      "tags": {
+        "lead": [
+          "government",
+          "independent"
+        ],
+        "access": [
+          "lab",
+          "company"
+        ]
+      },
       "full": {
         "question": "What share of serious agent incidents that slipped past usual testing would extra searches have anticipated, and does deliberately breaking logged tasks anticipate more than replaying them unchanged?",
         "background": "Anthropic's pre-release audits did not warn of misalignment as severe as it saw in four incidents during cyber evaluations. OpenAI's replayed ChatGPT conversations gave estimates that correlated strongly with real misbehaviour rates, but for GPT-5.4 did not beat assuming unchanged rates overall. They underestimated one known tool-related behaviour about 21-fold, apparently mainly from imperfect simulation. HART's history-guided agent tests confirmed more failures than a no-history pipeline, though the pipelines differed otherwise. Two healthcare hazard-finding methods each missed over half of the other's hazards. Medical prediction researchers warn that past interventions can make high-risk patients look low-risk; repairs could similarly hide a good search's successes. We found no study scoring pre-release agent searches against later serious incidents.",
@@ -920,6 +1039,16 @@
       "change": "Labs should sample discarded alerts now. If another method catches 10 percentage points more incidents, they should replace merging. If that gain is ruled out, they should fund reviewers, better judgement of severity or more review. If predictions fail, they should stop estimating real incident frequency from planted ones. Release claims should state whole-process catch rates.",
       "watch": "Planted incidents may be easier or stranger than real ones. Researchers should report real cases separately and check whether reviewers can spot the planted ones.",
       "who": "An evaluator or university team with model access, activity records and trained reviewers. Real incidents and pre-release records require a lab or government partner.",
+      "tags": {
+        "lead": [
+          "independent",
+          "university"
+        ],
+        "access": [
+          "paid",
+          "company"
+        ]
+      },
       "full": {
         "question": "When thousands of alerts are condensed for human review, how many serious incidents are lost through merging, and would reviewers have recognised them?",
         "background": "METR planted attacks in Anthropic's internal monitoring. Of 568 injections flagged by the first AI check, 34 were surfaced to human reviewers; five, all from a deliberately more obvious round, were flagged and 29 were not. Separately, 15 replays of 13 previously flagged real cases produced two shown and none flagged, but reviewers often ignore repeats. A limited look at 12 dropped attacks suggested grouping, crowding out, favouring confessions and discounting launches not yet visible at the flagged step. OpenAI said in March 2026 it could not confidently quantify real-world misses. Human studies show reviewers often miss sabotage, even with full transcripts. We found no controlled tests comparing merging with ranking or scoring, summaries with original evidence for reviewers, or planted with real catch rates.",
@@ -981,9 +1110,29 @@
       "change": "If forecasts are accurate and beat simpler methods, small tests could set sharing limits for tested settings, provided total violations are acceptable. If forecasts fail, developers should test at their planned scale. If violations continue while each causes under one more, fix tasks and models too. If small groups show self-sustaining spread, withhold sharing until fixed.",
       "watch": "Shortcuts in a test may spread differently from serious violations. Real message boards may also keep messages longer, so results apply only to the tested settings.",
       "who": "A government institute, leading AI lab or well-funded university group with large budgets and secure test environments. Openly available models allow a smaller version.",
+      "tags": {
+        "lead": [
+          "government",
+          "lab",
+          "university"
+        ],
+        "access": [
+          "paid"
+        ],
+        "smaller": {
+          "who": [
+            "government",
+            "lab",
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "full": {
         "question": "Can tests on single agents and small groups forecast when violations start causing more than one further violation each, in waves of up to 1,024 agents sharing expiring messages?",
-        "background": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board. A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round, so self-sustaining spread remains unproven. Another estimated a propagation factor and compared it with chains whose source had left; a third proposes an unestimated cascade threshold. Forecasting is not new: single-agent responses predicted post-sharing among 1,000 agents, and benign 12-agent runs predicted mean attack responses at 24 and 48, neither with tools. An attacker's payload spread among 30 tool-using agents, consistent with extrapolations from 3 to 12. We found no study forecasting self-sustaining rule-breaking by tool-using agents, without an attacker's payload, and checking it among hundreds.",
+        "background": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board. A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round, so self-sustaining spread remains unproven. Another estimated a propagation factor and compared it with chains whose source had left; a third proposes an unestimated cascade threshold. Forecasting is not new: single-agent responses predicted post-sharing among 1,000 agents, and benign 12-agent runs predicted mean attack responses at 24 and 48, neither with tools. An attacker's payload spread among 30 tool-using agents, and its transmission chains were as long as extrapolations from groups of 3 to 12 suggested. We found no study forecasting self-sustaining rule-breaking by tool-using agents, without an attacker's payload, and checking it among hundreds.",
         "design": "Give agents long coding and research tasks in sealed sandboxes where shortcuts break a stated rule. Use several models.\n\nAgents work in successive waves. Each wave's fresh agents see only the previous wave's messages. A planted violation is shown to wave one, then deleted.\n\nMeasuring spread: before each wave from the third onward, copy the run. One copy shows the previous wave's violations; the other replaces them, and messages discussing them, with equally long neutral messages. The spread number is the first copy's extra violations divided by the violations hidden in the second. Independent rediscovery affects both copies, so it cancels on average. Take-off means this number exceeds one while violations are still rare.\n\nSmall tests: show single agents and groups of 2 to 8 varied numbers of violations, honest failures and warnings, up to large-board levels. Include earlier copiers' messages. Measure spontaneous violations in unseeded runs.\n\nForecast: before large runs, publish the readers per message at which take-off should begin, the final violation share including spontaneous cases, and error margins.\n\nLarge tests: run six waves of 32, 128 or 1,024 agents, varying readers per message separately from wave size, on both sides of each predicted threshold. Repeat enough to meet the margins.\n\nScore threshold error and unsafe settings called safe. Compare final-share forecasts with a constant eight-agent share, a fitted small-group curve and independent agents.",
         "outcomes": "If forecasts meet the margins and beat the rivals, small tests can set limits for tested settings. If a rival predicts final share equally well, use it for that purpose. If forecasts fail, test at deployment scale. If violations continue while spread stays below one, rediscovery or other board content is supplying them, so fix tasks and models rather than only messages. If the two copies match, copying adds little. If a model never takes off, its threshold remains unchecked.",
         "decision": "If forecasts hold, developers should approve shared, expiring records only when forecast spread is below one and total violations are acceptable, counting every agent able to read each message, instead of extrapolating single-agent results. Permanent records need separate testing. If spread exceeds one in small groups, withhold sharing until fixed.",
@@ -1033,7 +1182,7 @@
         {
           "title": "Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents",
           "url": "https://arxiv.org/html/2609.35576v1",
-          "found": "Closest prior result: an attacker's payload spread among 30 tool-using agents, consistent with curves extrapolated from groups of 3 to 12."
+          "found": "Closest prior result: an attacker's payload spread among 30 tool-using agents, with chain lengths (not the share of agents reached) consistent with curves extrapolated from groups of 3 to 12."
         },
         {
           "title": "More than Independent: Salience and Precedent in Schelling Point Collusion within LLM Swarms",
@@ -1050,11 +1199,20 @@
       "title": "Should independent reviewers be able to block an AI release, or only advise?",
       "short": "Whether letting independent reviewers block an AI release, rather than only advise, leads to better decisions when tests raise a warning nobody planned for.",
       "why": "Safety tests only help if someone acts on bad news. A company's release policy cannot name every possible warning. When a surprise appears, leaders who want to launch may overrule good advice. Reviewers with real power might prevent that. They might also attract pressure, or simply delay safe products.",
-      "known": "In a simulated business study, most executives kept failing products after launch. New decision makers and set stopping rules helped, but not completely. In a laboratory game, mostly with students, people with decision power tried harder than predicted. Neither study was about AI safety. A review of 12 published AI company safety policies found executives usually decide, but rights to block are unclear. We found no controlled comparison of advising and blocking for surprise AI warnings.",
+      "known": "In a simulated business study, most executives kept failing products after launch. New decision makers and stopping rules set by an outside expert helped, but not completely. In a laboratory game, mostly with students, people with decision power tried harder than predicted. Neither study was about AI safety. A review of 12 published AI company safety policies found executives usually decide, but rights to block are unclear. We found no controlled comparison of advising and blocking for surprise AI warnings.",
       "test": "Use files from past AI tests with known outcomes: real danger, false alarm or no warning. The release policy names none of these warnings. Experienced leaders and independent panels make simulated launch decisions. Randomly, each team's panel can advise or block. Leaders earn launch bonuses and may lobby. Compare dangerous releases and needless pauses, using a trade-off agreed beforehand. If blocking adds pauses, it must beat advice plus as many random pauses. A pilot must first show leaders committed to launching approve dangerous models more often than newcomers.",
       "change": "If blocking power works better, regulators and labs should try it in real release reviews, then require it if confirmed. If advice does equally well, they should keep reviews advisory. If blocking only adds caution or does worse, they should not require it. If results are unclear, they should change nothing and enlarge the study.",
       "watch": "Simulated bonuses, lobbying and ratings are weaker than real commercial pressure. Reviewers may act differently in real releases. Planned drills there must confirm results before anyone requires blocking power.",
       "who": "A university decision research group and a government AI institute, with experienced release leaders and independent reviewers. Labs would supply files and host drills.",
+      "tags": {
+        "lead": [
+          "university",
+          "government"
+        ],
+        "access": [
+          "company"
+        ]
+      },
       "full": {
         "question": "When a test reveals a warning the release policy never named, does giving independent reviewers blocking power, rather than an advisory role, improve release decisions overall?",
         "background": "In a simulated case, Boulding found most executives kept failing products after launch. New decision makers and supplied stopping rules helped most, but no aid fully removed the bias; 8 of 17 who accepted the supplied rule broke it. By analogy, sound advice may be overruled. Power may also change reviewers. In a non-safety laboratory game, mostly with students, people holding decision rights put in more effort than predicted; roughly 30 to 50 percent of choices without them were zero effort. Power might also attract pressure. A review of 12 published safety frameworks found executives typically hold final authority, but veto rights are unclear. We found no controlled comparison of advisory and blocking review for unanticipated AI warnings.",
@@ -1072,7 +1230,7 @@
         {
           "title": "The Lure of Authority: Motivation and Incentive Effects of Power",
           "url": "https://docs.iza.org/dp7030.pdf",
-          "found": "Decision rights changed effort in a mostly student laboratory game, so reviewers must know their power beforehand. Appendices not read."
+          "found": "Decision rights changed effort in a mostly student laboratory game. Appendices not read."
         },
         {
           "title": "Evaluating AI Providers' Frontier Safety Frameworks",
@@ -1109,6 +1267,14 @@
       "change": "If showing the line first makes decisions costlier and showing it last fixes that, labs and regulators should record reviewers' judgements before revealing the line. If lines improve decisions, keep them prominent. If the simple rule beats reviewers, use it where testers tried brief extra training. Small effects would mean presentation matters little here. Unclear results settle nothing.",
       "watch": "Skills hidden by password may leave different clues from real testing failures. Reviewers also face lower stakes than in real release decisions.",
       "who": "A university decision-science team with an AI testing group. Trained graduates do most reviewing. Practising reviewers from labs or government provide a separate check.",
+      "tags": {
+        "lead": [
+          "university"
+        ],
+        "access": [
+          "public"
+        ]
+      },
       "full": {
         "question": "Does seeing a danger line first make reviewers judge near-miss models worse, and does showing it last prevent that?",
         "background": "The STREAM reporting standard asks developers to say which scores would be strong evidence for or against danger, and to describe how they tried to draw out ability. The EU Code commits signatories to safety margins that consider under-elicitation. Neither shows how reviewers use this information once a score sits just below a line. Evidence points both ways. In significance-testing experiments, experts' answers followed the cutoff and largely ignored effect size. But 149 loan specialists decided more accurately with a well-placed cutoff than with a raw risk score, which the cutoff replaced. There, showing the AI signal first or second did not significantly change decisions. We found no experiment on whether danger lines hide signs of untested ability.",

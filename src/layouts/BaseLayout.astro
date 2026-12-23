@@ -5,11 +5,12 @@ import { Menu, X } from 'lucide-react';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'method' | 'questions' | 'graph' | 'directory' | 'about' | 'experiments';
+  activeNav?: 'home' | 'projects' | 'method' | 'questions' | 'graph' | 'directory' | 'about' | 'experiments';
 }
 const { title, description = SITE_CONFIG.subtitle, activeNav } = Astro.props;
 const pages = [
   ['home', '/', 'Critical gaps'],
+  ['projects', '/projects/', 'Browse projects'],
   ['method', '/method/', 'How this was made'],
   ['contribute', '/method/#contribute', 'Contribute'],
 ];
@@ -21,7 +22,7 @@ const mapPages = [
   ['experiments', '/experiments/', 'Experiments'],
   ['about', '/about/', 'Review policy'],
 ];
-const inMap = activeNav !== 'home' && activeNav !== 'method';
+const inMap = !['home', 'projects', 'method'].includes(activeNav ?? '');
 ---
 <!doctype html>
 <html lang="en">
