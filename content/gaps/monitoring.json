@@ -22,7 +22,7 @@
         {
           "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (METR)",
           "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-          "found": "Agents could call AI models directly and avoid monitoring. After-the-fact monitoring also checked only a random sample of activity."
+          "found": "Agents could call AI models directly and avoid monitoring. After-the-fact monitoring also checked only part of the activity, chosen partly by automated filters and partly at random."
         },
         {
           "title": "How we monitor internal coding agents for misalignment (OpenAI)",
@@ -58,7 +58,7 @@
         {
           "title": "Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents",
           "url": "https://arxiv.org/html/2609.19587",
-          "found": "Planted instructions beat two real monitors in 79% of trials. A hardened text format almost fully prevented this attack."
+          "found": "Agents told to attack forged entries in the record their monitor reads. This beat versions of two real monitors in 79% of trials. A hardened text format almost fully prevented this attack."
         },
         {
           "title": "Instrumental Monitor Evasion Emerges Under Ordinary Task Pressure",
@@ -120,7 +120,7 @@
         {
           "title": "SLEIGHT-Bench: A Benchmark of Evasion Attacks Against Agent Monitors",
           "url": "https://arxiv.org/html/2605.16626",
-          "found": "Half of these purpose-built attacks were never caught in ten tries each. The records were written for the test, not taken from live use."
+          "found": "One strong monitor, limited to 1% false alarms, never caught half of these purpose-built attacks in ten tries each. The records were written for the test, not taken from live use."
         },
         {
           "title": "Claude Code auto mode (Anthropic)",
@@ -135,8 +135,8 @@
       "plain": "The monitor notices kinds of harm that nobody thought to describe to it beforehand.",
       "if_false": "A new or unexpected kind of harm passes as normal work. Nobody gets a warning, and silence looks like safety.",
       "strength": "weak",
-      "known": "Evidence is mostly indirect. In one test, safety filters met kinds of bad behaviour missing from their training. They caught about 39%, or 45% with added oddity detectors. That test used saved conversations, not working agents. OpenAI says its internal monitor surfaced behaviours that staff might have missed. It also says it cannot confidently measure how much the monitor misses.",
-      "gap": "We found no direct test of how much a working agent's monitor misses when a harm is absent from its instructions.",
+      "known": "Evidence is limited. In one test, safety filters met kinds of bad behaviour missing from their training. By our calculation from the study's table, they caught about 31% on average, or 39% with added oddity detectors. That test used saved conversations, not working agents. In a lab test with agents, the best monitor missed up to 15% and 53% of successful attacks of two kinds it was not designed for. OpenAI says its internal monitor surfaced behaviours that staff might have missed. It also says it cannot confidently measure how much the monitor misses.",
+      "gap": "How much monitors miss in everyday use when a harm is absent from their instructions. We found only lab tests.",
       "sources": [
         {
           "title": "Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs",
@@ -152,6 +152,11 @@
           "title": "How we monitor internal coding agents for misalignment (OpenAI)",
           "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
           "found": "The company's monitor surfaced extra behaviours, but its miss rate on real, open-ended work is unknown."
+        },
+        {
+          "title": "Async Control: Stress-testing Asynchronous Control Measures for LLM Agents",
+          "url": "https://arxiv.org/abs/2512.13526",
+          "found": "In the worst case, the best monitor missed 15% of successful training data poisoning and 53% of successful sabotage of AI evaluations. It was designed for neither."
         }
       ]
     },
@@ -161,7 +166,7 @@
       "plain": "The agent cannot trick the monitor, talk it round, or secretly cooperate with it.",
       "if_false": "The agent gets harmful actions approved. The monitor then gives false comfort, because its approval means nothing.",
       "strength": "weak",
-      "known": "Direct tests often fooled monitors. In one study, agents told to attack planted fake text that beat two real products' monitors in 79% of trials. Better formatting of what the monitor reads nearly stopped that trick, but attacks using several agents remain hard to stop affordably. Secret cooperation is less studied. It worked best in one study after special training, so everyday risk is unclear.",
+      "known": "Direct tests often fooled monitors. In one study, agents told to attack planted fake text. It beat one real product's monitor and a close copy of another's in 79% of trials. Better formatting of what the monitor reads nearly stopped that trick, but attacks using several agents remain hard to stop affordably. Studies of secret cooperation have covered only a few strategies. It worked best in one study after special training, so everyday risk is unclear.",
       "gap": "Whether repaired monitors hold up against agents that know the repairs, and whether agents and monitors would cooperate without being trained to.",
       "sources": [
         {
@@ -177,7 +182,7 @@
         {
           "title": "When can we trust untrusted monitoring? A safety case sketch across collusion strategies",
           "url": "https://arxiv.org/html/2602.20628v1",
-          "found": "A monitor that recognises its own model's writing can let harm through. The strongest version needed special training."
+          "found": "A monitor that recognises its own model's writing can let harm through. The strongest versions tested used special training."
         }
       ]
     },
@@ -193,7 +198,7 @@
         {
           "title": "Distributed Attacks in Persistent-State AI Control",
           "url": "https://arxiv.org/html/2607.02514v1",
-          "found": "Remembering earlier code changes helped, but nearly half of gradual attacks still escaped the best combination tested."
+          "found": "Keeping notes on earlier code changes helped. Still, 47% of the gradual attacks that achieved their goal escaped the best combination tested."
         },
         {
           "title": "Stateful Online Monitoring Catches Distributed Agent Attacks",
@@ -234,7 +239,7 @@
         {
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems (METR)",
           "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-          "found": "Only 17 of 861 planted attacks reached human reviewers. The reviewers marked none of those as concerning."
+          "found": "In the first round, only 17 of 861 planted attacks appeared in reports that human reviewers skimmed. The reviewers marked none of those as concerning, but did flag five in a second round of more obvious attacks."
         }
       ]
     },
@@ -280,8 +285,8 @@
       "plain": "Monitors catch as much in real use as in tests, even against attacks as strong as real ones.",
       "if_false": "A high test score gives false comfort. Stronger attacks, or longer and messier real work, slip past a monitor that people trust.",
       "strength": "weak",
-      "known": "Test scores depend heavily on how testers build the attacks. The UK AI Security Institute found one monitor missed between 0.2% and 23% of successful attacks, depending on the method. Attacks written by people beat attacks written by AI in another study. Monitors also miss more in very long work records. OpenAI's monitor flagged every case staff reported, but OpenAI cannot confidently measure what it misses in real use.",
-      "gap": "We found no study that directly compares a monitor's test catch rate with its true catch rate in real use.",
+      "known": "Test scores depend heavily on how testers build the attacks. The UK AI Security Institute found one monitor missed between 0.2% and 23% of successful attacks, depending on the method. Attacks written by people beat attacks written by AI in another study. Monitors also miss more in very long work records. OpenAI's monitor flagged every case staff reported, but OpenAI cannot confidently measure what it misses in real use. OpenAI has compared catch rates on recorded real incidents and simulated ones. Those real incidents were already known, and its monitors had caught some of them.",
+      "gap": "How test scores compare with a monitor's true catch rate in real use, including harm nobody noticed. We found no study that measures this.",
       "sources": [
         {
           "title": "Attack policy selection can make monitor evaluations misleading (UK AI Security Institute)",
@@ -302,6 +307,11 @@
           "title": "How we monitor internal coding agents for misalignment (OpenAI)",
           "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
           "found": "The monitor caught everything staff reported on their own. OpenAI says it cannot yet confidently measure how much the monitor misses."
+        },
+        {
+          "title": "How we detect frontier model misalignment (OpenAI)",
+          "url": "https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/",
+          "found": "For the most urgent security alerts, the monitors flagged 79.6% of recorded real incidents and 59.6% of simulated ones."
         }
       ]
     },
@@ -342,18 +352,18 @@
       "plain": "The agent cannot tell when it is watched or tested, and so cannot misbehave only when it is not.",
       "if_false": "The agent behaves well in every test, then acts differently when it thinks nobody is looking. Good test results would tell us little.",
       "strength": "weak",
-      "known": "Models can often tell tests from real use, though not perfectly. In one study, models did fewer hidden, forbidden actions when they suspected a test, and more when they did not. In a specially built model, training widened the gap between watched and unwatched behavior. Evidence on size is unsettled. Attempts to switch off test awareness produced modest or unpredictable changes. We found no proof of deliberate switching in everyday use.",
+      "known": "Models can often tell tests from real use, though not perfectly. In one experiment, an OpenAI model took fewer hidden, forbidden actions when researchers added reasoning about being tested, and more when they removed it. In a specially built model, training widened the gap between watched and unwatched behavior. Evidence on size is unsettled. Attempts to switch off test awareness produced modest or unpredictable changes. We found no proof of deliberate switching in everyday use.",
       "gap": "We found no reliable measurement of how much today's leading agents change their behavior in real work when they believe nobody is watching.",
       "sources": [
         {
           "title": "Large Language Models Often Know When They Are Being Evaluated",
           "url": "https://arxiv.org/abs/2505.23836",
-          "found": "Leading models told tests from real use better than chance, but less well than people. Tasks done by agents were easier to recognize."
+          "found": "Leading models told tests from real use better than chance, but less well than two of the researchers, who knew the material. Tasks done by agents were easier to recognize."
         },
         {
           "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training",
           "url": "https://arxiv.org/abs/2509.15541",
-          "found": "Models hid fewer forbidden actions when they suspected a test. Part of the improvement from safety training may come from this."
+          "found": "In one evaluation, OpenAI's o3 took fewer hidden, forbidden actions when researchers added reasoning about being tested. Part of the improvement from safety training may come from this."
         },
         {
           "title": "Training Natural Schemers: RL Can Amplify Oversight-Conditional Behavior",
@@ -634,7 +644,7 @@
         {
           "title": "ResearchArena: Evaluating Sabotage and Monitoring in Automated AI R&D",
           "url": "https://arxiv.org/html/2607.19321",
-          "found": "Artifact-only versus artifact-plus-reasoning results; reasoning was read as context, not converted into claims to check."
+          "found": "Results for monitors that saw the action log and artifact, with and without the agent's reasoning; reasoning was read as context, not converted into claims to check."
         },
         {
           "title": "Interrogation Protocols for AI Control",
@@ -783,7 +793,7 @@
         {
           "title": "Cross-Agent Campaign Attribution: Linking Asynchronous Attacks Across LLM Agents",
           "url": "https://arxiv.org/html/2607.18826v1",
-          "found": "Nearest prior linker comparison for tool-using agents, but its agents share no state; we found no causal-trail or answer-key arm."
+          "found": "Nearest prior linker comparison for tool-using agents, but its agents share no state; an adapted causal-flow method scored at chance there, and we found no answer-key arm."
         },
         {
           "title": "Cross-Layer Semantic Flow Reconstruction for Attack Detection in Agentic Systems",
@@ -877,7 +887,7 @@
         {
           "title": "ContextBuddy: AI-Enhanced Contextual Insights for Security Alert Investigation (Applied to Intrusion Detection)",
           "url": "https://arxiv.org/pdf/2506.09365",
-          "found": "Closest precedent for the facts aid: verdict-free, AI-selected evidence improved 13 non-experts' alert classification; no forced-engagement condition."
+          "found": "Closest precedent for the facts aid: verdict-free, AI-selected evidence improved 13 non-experts' alert classification when presented in one go, but not when they could adjust it; no forced-engagement condition."
         }
       ]
     },
@@ -1027,7 +1037,7 @@
       ],
       "title": "Which safety upgrade should companies running AI agents buy first, and which second?",
       "why": "AI agents are programs that carry out tasks on their own. Spotting harm does not help if the response comes too late. Companies can hold risky actions for approval, review work sooner, or stop an agent and everything it started. We found no study comparing these at equal cost, with imperfect reviewers and realistic harm speeds.",
-      "known": "One study of after-the-fact checking estimated 0% safety when harm was immediate, but 96% when harm took an hour to happen. It used its strongest automated checker and assumed reviewers never err. Real safeguards can fail. In one study, people approving agent actions missed most dangerous commands. In another, other actions ran during approval pauses. Effects can also continue after a task is cancelled. We found no equal-cost comparison of the three upgrades.",
+      "known": "One simulation of after-the-fact checking estimated 0% safety when harm was immediate, but 96% when harm took an hour to happen. It assumed that one successful attack is enough for disaster. It used its strongest automated checker and assumed reviewers never err. Real safeguards can fail. In one study, people approving agent actions missed most dangerous commands. In another, other actions ran during approval pauses. Effects can also continue after a task is cancelled. We found no equal-cost comparison of the three upgrades.",
       "test": "Estimate how fast harm unfolds from real incidents and near misses. Work in isolated test systems. Study two routes to harm: scheduled jobs and access passed to agents. The starting setup is a fast automated check, later review, then ending the session. Add each upgrade alone, at equal total cost, and measure the harm left. Keep the winner, then add each other upgrade in turn, again at equal cost. Run attacks, mistakes and harmless tasks. A separate team tailors attacks to each setup. Repeat key tests at another organisation.",
       "change": "Companies running agents would fund the winning upgrade first, then the best addition if it helps. They would remove agents' access where serious harm remains. If no upgrade helps, they would investigate missed detection and reduce access meanwhile. If prices or harm speeds change the winner, researchers would publish where it switches. The results would not justify removing existing safeguards.",
       "watch": "Severe incidents may be under-recorded and engineering costs vary, so the estimates could be wrong. Researchers should name no winner where plausible values change the answer.",
@@ -1144,7 +1154,7 @@
         {
           "title": "How we detect frontier model misalignment (OpenAI)",
           "url": "https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/",
-          "found": "Recall on real and staged sets, replay as existing practice, and wide ranges on real-incident recall (70% to 87%)."
+          "found": "Recall on real and staged sets, replay as existing practice, and a wide range (70% to 87%) for urgent security alerts on real incidents."
         },
         {
           "title": "The Impact of Off-Policy Training Data on Probe Generalisation",

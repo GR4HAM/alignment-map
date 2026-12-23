@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/check-site.mjs",
+    "claims": "node scripts/claims.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "build": "npm test && npm run claims && astro check && astro build && node scripts/check-site.mjs",
     "review": "node scripts/review-changes.mjs",
     "preview": "astro preview",
     "astro": "astro"
