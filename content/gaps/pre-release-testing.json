@@ -254,7 +254,7 @@
       "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
       "if_false": "A model can look safe in thousands of tests, then cause serious harm once millions of people use it.",
       "strength": "mixed",
-      "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts before release, then revised them before seeing the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast the riskiest question in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
+      "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts before release, then revised them before seeing the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast how risky the riskiest question would be in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
       "gap": "We do not know whether forecasts hold for the rarest, most harmful events, for long multi-step tasks, or when real users behave differently from test users.",
       "sources": [
         {
@@ -388,7 +388,7 @@
       "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
       "if_false": "A test could pick up a real danger, yet the developer could explain it away, report it late, or leave the public unaware.",
       "strength": "weak",
-      "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, reviewed what two Anthropic reports said about AI automating research. It agreed that this risk was low but criticised the reasoning or evidence. OpenAI admitted releasing one update despite testers' unease. Google published a safety summary weeks after a model became publicly available as a preview.",
+      "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, reviewed what two Anthropic reports said about AI automating research. It agreed that this risk was low but criticised the reasoning or evidence. OpenAI admitted releasing one update although some expert testers felt its behaviour was slightly off. Google published a safety summary weeks after a model became publicly available as a preview.",
       "gap": "We found no controlled study of whether independent experts, given the same full results, would reach the developer's conclusion. Unpublished warnings are also hard for outsiders to count.",
       "sources": [
         {
