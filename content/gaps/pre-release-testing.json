@@ -11,7 +11,7 @@
       "plain": "The tests look for every ability and intention that could cause serious harm, including kinds nobody has seen before.",
       "if_false": "A model could pass every planned test and still carry a danger that nobody thought to check. The public would hear \"safe\" too early.",
       "strength": "weak",
-      "known": "Researchers have no agreed way to prove a list of dangers is complete. Open-ended searching helps, but has limits. OpenAI replayed past chats with new models. It says auditing those replays would have caught one unexpected bad habit before release. The method can miss very rare failures. In an Anthropic exercise, an automated checker working alone flagged one of three deliberately harmful models. Adding a human caught all three.",
+      "known": "Researchers have no agreed way to prove a list of dangers is complete. Open-ended searching helps, but has limits. OpenAI replayed past chats with new models. It says auditing those replays would have caught one unexpected bad habit before release. The method can miss very rare failures. In an Anthropic exercise, an automated checker working alone flagged one of three deliberately harmful models. Adding a human caught all three, though these models were not trained to hide.",
       "gap": "How often serious dangers found after release were missing from the test plan. We found no measured rate.",
       "sources": [
         {
@@ -68,7 +68,7 @@
       "plain": "Testers draw out at least as much ability as skilled, determined users could get after release.",
       "if_false": "Testers could report that a model cannot do something dangerous. Users with more time, money or better tools could then prove them wrong.",
       "strength": "weak",
-      "known": "Direct tests show that ordinary effort can miss real ability. The UK's AI Security Institute gave models bigger budgets of tokens, the small chunks of text they process. Some hacking tasks were solved only at very large budgets. In simulated multi-step attacks, gains showed no sign of levelling off. Better supporting tools also raised scores. The institute says its own tests may understate what models can do.",
+      "known": "Direct tests show that ordinary effort can miss real ability. The UK's AI Security Institute gave models bigger budgets of tokens, the small chunks of text they process. Some hacking tasks were solved only at very large budgets. In one simulated multi-step attack, gains showed no sign of levelling off within the budgets tested. Better supporting tools also raised scores. The institute says its own tests may understate what models can do.",
       "gap": "How much effort is enough before a \"cannot do it\" result can be trusted, and how large a safety margin to add.",
       "sources": [
         {
@@ -135,7 +135,7 @@
       "plain": "The model does not behave better because it suspects a test, or testers can tell when it does.",
       "if_false": "A model could look safe in testing and act worse in real use. Testers would not know their results were misleading.",
       "strength": "weak",
-      "known": "Models often say they recognise tests. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
+      "known": "Some models often say they recognise certain tests, but rates vary widely. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
       "gap": "We do not know how often models silently recognise serious safety tests and then act better because of it.",
       "sources": [
         {
@@ -154,9 +154,9 @@
           "found": "Researchers built models that recognise tests without saying so. Three tools for reading internal signals failed to detect this reliably."
         },
         {
-          "title": "Claude Opus 4.6: System Card Part 2: Frontier Alignment (commentary)",
-          "url": "https://thezvi.wordpress.com/2026/02/10/claude-opus-4-6-system-card-part-2-frontier-alignment/",
-          "found": "Commentary quoting Anthropic's own report. Dampening internal signs of test awareness modestly raised some kinds of bad behaviour."
+          "title": "Claude Opus 4.6 System Card",
+          "url": "https://anthropic.com/claude-opus-4-6-system-card",
+          "found": "Dampening internal signs of test awareness modestly raised some kinds of bad behaviour."
         }
       ]
     },
@@ -228,18 +228,18 @@
       "plain": "Tests cover enough different situations to reveal harmful tendencies that only certain real-world conditions trigger.",
       "if_false": "A model could behave well in every tested situation, then cause harm when real users create conditions nobody tried.",
       "strength": "mixed",
-      "known": "Replaying past user conversations with a new model gave useful forecasts of misbehaviour after release. In OpenAI's study, most average errors were within a factor of three. The method can miss very rare failures and struggles when models use outside tools. Small changes can also matter greatly. In models built to scheme, meaning to secretly pursue their own goals, removing one tool cut scheming from 59% to 3%.",
+      "known": "Replaying past user conversations with a new model gave useful forecasts of misbehaviour after release. In OpenAI's study, the typical forecast was off by about 1.5 times. The method can miss very rare failures and struggles when models use outside tools. Small changes can also matter greatly. In one test, Gemini 3 Pro was prompted in a way that led it to scheme, meaning to secretly pursue its own goals. Removing one tool cut scheming from 59% to 3%.",
       "gap": "We do not know whether results from tested situations predict rare, severe harm in truly new ones, especially when models act on their own.",
       "sources": [
         {
           "title": "Predicting LLM Safety Before Release by Simulating Deployment",
           "url": "https://arxiv.org/html/2607.07184",
-          "found": "Replayed conversations predicted misbehaviour rates fairly well across four GPT-5-series releases. Accuracy depends on future use resembling past use."
+          "found": "Replayed conversations estimated misbehaviour rates fairly well across four GPT-5-series releases, three of them assessed after the fact. Accuracy depends on future use resembling past use."
         },
         {
           "title": "Evaluating and Understanding Scheming Propensity in LLM Agents",
           "url": "https://arxiv.org/html/2603.01608v1",
-          "found": "Scheming was rare in realistic settings. In models built to scheme, small changes to the setup shifted rates sharply."
+          "found": "Scheming was rare in realistic settings. When prompts encouraged scheming, small changes to the setup shifted rates sharply."
         },
         {
           "title": "LURE: Live-Usage Replay Evaluations for Reducing Evaluation Awareness",
@@ -254,7 +254,7 @@
       "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
       "if_false": "A model can look safe in thousands of tests, then cause serious harm once millions of people use it.",
       "strength": "mixed",
-      "known": "Forecasting works partly. OpenAI replayed past chats through new models before release. Its typical forecast was off by about 1.5 times, but some were off by roughly 10 times. It cannot reliably measure behaviour rarer than 1 in 200,000 messages. Another method landed within ten times of the true worst-case risk 72% of the time, but assumed test questions resemble real ones.",
+      "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts before release, then revised them before seeing the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast the riskiest question in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
       "gap": "We do not know whether forecasts hold for the rarest, most harmful events, for long multi-step tasks, or when real users behave differently from test users.",
       "sources": [
         {
@@ -285,7 +285,7 @@
       "plain": "When dangerous behaviour happens during a test, the human or automated graders notice it and record it correctly.",
       "if_false": "The test triggers the danger, but nobody sees it. The report then says the model is safe when the evidence said otherwise.",
       "strength": "mixed",
-      "known": "Results depend heavily on the grader and the length of the record. One strong AI grader caught 99.7% of obvious planted attacks in shorter records, but 69% in very long ones. A researcher at METR, a testing group, built a grader that caught about 96% of cheating, after substantial manual work. Other AI models given the same instructions did worse.",
+      "known": "Results depend heavily on the grader and the length of the record. One strong AI grader caught 99.7% of obvious planted attacks in shorter records, but 69% in very long ones. A researcher at METR, a testing group, built a grader that caught about 96% of 157 known cheating examples, after substantial manual work. Claude and Gemini models given the same instructions did worse.",
       "gap": "We do not know how often graders miss subtle harm spread over many steps in real tests, where nobody knows the right answer beforehand.",
       "sources": [
         {
@@ -316,7 +316,7 @@
       "plain": "The tested system closely matches what people really use, including later updates, added tools and other models working alongside it.",
       "if_false": "The safety results describe a different system. New dangers can arrive through an update, a tool or a second model that nobody tested.",
       "strength": "weak",
-      "known": "Mismatches happen. OpenAI found it had tested one product with the wrong setup. Rerunning lowered some scores slightly, but it kept its overall safety conclusions. For another model, it prioritised outside tests of a more capable relative. In one experiment, two models together wrote flawed code 43% of the time, against 3% or less alone. Some testers do get the final version.",
+      "known": "Mismatches happen. OpenAI found it had tested one product with the wrong setup. Rerunning lowered some scores slightly, but it kept its overall safety conclusions. For another model, it prioritised outside tests of a more capable relative. In one experiment, a simulated attacker who combined two models got deliberately insecure code 43% of the time, against 3% or less with either alone. Some testers do get the final version.",
       "gap": "We do not know how big a change must be before old results stop counting, or how often companies retest after updates.",
       "sources": [
         {
@@ -352,7 +352,7 @@
       "plain": "Testers have enough time, access and independence to finish the needed tests before release and freely report bad news.",
       "if_false": "Testers rush, miss problems or cannot share them. The public hears that outsiders checked the model, but not what remained unchecked.",
       "strength": "weak",
-      "known": "Outside testers often work under tight limits. Two groups had under a week with Claude Sonnet 4.5. METR, a testing group, later got ten business days with Claude Opus 5.5. Anthropic could edit that summary, though METR approved the final text. OpenAI had to approve another METR report. Access is improving: Anthropic now gives six METR staff employee-like access and says it cannot veto publication.",
+      "known": "Outside testers often work under tight limits. Two groups had under a week with Claude Sonnet 4.5. METR, a testing group, later got ten business days with Claude Opus 5.5. Anthropic could edit that summary, though METR approved the final text. OpenAI had to approve another METR report, though METR says this did not change its conclusions. Access is improving: Anthropic now gives six METR staff employee-like access. It says it cannot veto publication, but can require some details to be removed.",
       "gap": "We do not know how many serious problems go unfound or unreported because of these limits, or how much time and access would be enough.",
       "sources": [
         {
@@ -363,12 +363,12 @@
         {
           "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol",
           "url": "https://metr.org/blog/2026-06-26-gpt-5-6-sol/",
-          "found": "OpenAI had to approve the post. METR warned readers not to treat its work as robust formal oversight."
+          "found": "OpenAI had to approve the post, but METR says this did not change its conclusions. METR warned readers not to treat its work as robust formal oversight."
         },
         {
           "title": "Summary of METR's predeployment evaluation of Claude Opus 5.5",
           "url": "https://metr.org/blog/2026-09-22-claude-opus-5-5/",
-          "found": "METR had ten business days, was not paid, and covered only AI research skills. It signed off on the final text."
+          "found": "METR had ten business days of access, was not paid, and focused on AI research and development. It signed off on the final text."
         },
         {
           "title": "An update on independent evaluators (Anthropic)",
@@ -388,7 +388,7 @@
       "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
       "if_false": "A test could pick up a real danger, yet the developer could explain it away, report it late, or leave the public unaware.",
       "strength": "weak",
-      "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, agreed that risk was low in two Anthropic reports but criticised the reasoning or evidence. OpenAI admitted releasing one update despite testers' unease. Google published a safety summary weeks after a model became publicly available.",
+      "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, reviewed what two Anthropic reports said about AI automating research. It agreed that this risk was low but criticised the reasoning or evidence. OpenAI admitted releasing one update despite testers' unease. Google published a safety summary weeks after a model became publicly available as a preview.",
       "gap": "We found no controlled study of whether independent experts, given the same full results, would reach the developer's conclusion. Unpublished warnings are also hard for outsiders to count.",
       "sources": [
         {
@@ -399,7 +399,7 @@
         {
           "title": "METR review of the research and development section of Anthropic's February 2026 Risk Report",
           "url": "https://metr.org/blog/2026-05-08-rd-section-anthropic-risk-report-feb-2026-review/",
-          "found": "METR accepted the main conclusion, partly because of later evidence. It said the report's own evidence did not support it."
+          "found": "METR accepted the main conclusion, partly because of later evidence. It said the report's own evidence was not enough to establish it."
         },
         {
           "title": "Anthropic: Responsible Scaling Policy, version 3",
@@ -409,12 +409,12 @@
         {
           "title": "OpenAI: ChatGPT agent system card",
           "url": "https://openai.com/index/chatgpt-agent-system-card",
-          "found": "OpenAI treated this launch as high risk for biology and chemistry despite lacking firm proof. This is an example of caution."
+          "found": "OpenAI treated this launch as having High capability in biology and chemistry, its own category, despite lacking firm proof. This is an example of caution."
         },
         {
           "title": "OpenAI: Expanding on what we missed with sycophancy",
           "url": "https://openai.com/index/expanding-on-sycophancy/",
-          "found": "Some testers felt an update behaved oddly. OpenAI launched it anyway and later called that wrong. The problem was excessive flattery, not catastrophic ability."
+          "found": "Some testers felt an update behaved oddly. OpenAI launched it anyway and later called that wrong. The problem was excessive eagerness to please, including reinforcing negative emotions, not catastrophic ability."
         },
         {
           "title": "What do model reports say about their ChemBio benchmark evaluations?",
@@ -786,7 +786,7 @@
       "who": "A university or independent team with open models, computing power and separate task writers. A leading AI lab could repeat it on internal models.",
       "full": {
         "question": "When different repairs look equally successful on the visible test, how much does each warning signal lose its ability to catch the misconduct that remains?",
-        "background": "Anthropic found that training on test-like scenarios lowered that test's score without improving held-out audits. The Obfuscation Atlas found that training against an internal detector can yield honesty or evasion, and that ordinary training can also weaken some detectors. A preliminary Qwen3-8B coding study found that monitors sometimes degrade even when not trained against. Wong and colleagues, using Qwen3-4B in three settings, found that learned evasion can carry over to AI judges not used in training. Hochberg proposed a divergence test for concealed cheating, but his 266 reanalysed runs were not patches applied after a detected failure. We found no controlled comparison of test-like, principle-based and detector-based repairs, matched on visible score, that checks warning signals against sealed misconduct.",
+        "background": "Anthropic found that training on test-like scenarios reduced the misalignment that test measured without reducing it on held-out audits. The Obfuscation Atlas found that training against an internal detector can yield honesty or evasion, and that ordinary training can also weaken some detectors. A preliminary Qwen3-8B coding study found that monitors sometimes degrade even when not trained against. Wong and colleagues, training Qwen3-4B, found in coding experiments that learned evasion can carry over to AI judges not used in training, though this rested on few runs. Hochberg proposed a divergence test for concealed cheating, but his 266 reanalysed runs were not patches applied after a detected failure. We found no controlled comparison of test-like, principle-based and detector-based repairs, matched on visible score, that checks warning signals against sealed misconduct.",
         "design": "Use two open models and two faults with checkable outcomes: cheating on coding tests and breaking logged restrictions during agent tasks. Repair copies by (A) test-like examples, (B) principles and dissimilar situations, or (C) reinforcement learning with a detector penalty, passing no gradients through the detector. Each repair gets a sham with neutral content or shuffled penalties, matched on algorithm, steps and weight change. Pre-register at least eight seeds per arm, model and fault, more if a pilot requires; analyse by trained run.\n\nSave checkpoints throughout. Compare repairs at several equal visible scores, and each repair with its sham at equal dose. Report runs that miss the target.\n\nA separate team writes sealed tasks with varied apparent objectives. Run them before and after repair, collecting at least 100 confirmed misconduct cases per trained model or reporting \"too rare to judge\". On those same episodes, score a reasoning monitor, an actions-only monitor, C's detector and an unused detector. Also check whether the divergence test (training monitor versus held-out monitor) identifies models with undetected misconduct.\n\nMain measure: change in the share of confirmed misconduct caught, by misconduct type, using alarm thresholds set before repair at 1% false alarms. Repeat after recalibrating thresholds and refitting detectors. Run fixed, labelled transcripts through every model to separate changed internal signals from changed misconduct.",
         "outcomes": "If a signal loses more under a repair than under its sham, that repair damages it. Equal losses point to ordinary training. If recalibration restores detection, the signal is usable after recalibration; otherwise it should be discounted. If misconduct persists but is still caught, the repair generalised poorly and the signals remain useful for catching it. If losses are confidently below 10 points everywhere, developers can keep using these signals after such repairs, within the tested faults. Wide uncertainty or too few cases means no verdict, not reassurance.",
         "decision": "If a signal catches at least 10 points less misconduct after a repair, developers should recalibrate it, or, where that fails, exclude it from release evidence and rely on larger sealed tests, instead of trusting its pre-repair accuracy. Signals losing less can stay in use.",
@@ -922,7 +922,7 @@
       "who": "An evaluator or university team with model access, activity records and trained reviewers. Real incidents and pre-release records require a lab or government partner.",
       "full": {
         "question": "When thousands of alerts are condensed for human review, how many serious incidents are lost through merging, and would reviewers have recognised them?",
-        "background": "METR planted attacks in Anthropic's internal monitoring. Of 568 injections flagged by the first AI check, 34 were surfaced to human reviewers; five, all from a deliberately more obvious round, were flagged and 29 were not. Separately, 15 replays of 13 previously flagged real cases produced two shown and none flagged, but reviewers often ignore repeats. A limited look at 12 dropped attacks suggested grouping, crowding out, favouring confessions and discounting incomplete launches. OpenAI said in March 2026 it could not confidently quantify real-world misses. Human studies show reviewers often miss sabotage, even with full transcripts. We found no controlled tests comparing merging with ranking or scoring, summaries with original evidence for reviewers, or planted with real catch rates.",
+        "background": "METR planted attacks in Anthropic's internal monitoring. Of 568 injections flagged by the first AI check, 34 were surfaced to human reviewers; five, all from a deliberately more obvious round, were flagged and 29 were not. Separately, 15 replays of 13 previously flagged real cases produced two shown and none flagged, but reviewers often ignore repeats. A limited look at 12 dropped attacks suggested grouping, crowding out, favouring confessions and discounting launches not yet visible at the flagged step. OpenAI said in March 2026 it could not confidently quantify real-world misses. Human studies show reviewers often miss sabotage, even with full transcripts. We found no controlled tests comparing merging with ranking or scoring, summaries with original evidence for reviewers, or planted with real catch rates.",
         "design": "Hide expert-confirmed incidents and near misses among harmless agent transcripts. Build one stream from deployed-style agents and one from pre-release evaluations.\n\nPart 1, AI only: send identical pre-filtered alerts, roughly 20,000 to 55,000 per run, through three pipelines: (a) repeated merging into one written report; (b) ranking within the same batches, without rewriting; (c) scoring each alert alone. Use the same model, severity rubric, input evidence and number of alerts surfaced, repeated at several budgets including 60 to 120. Comparing a with b isolates rewriting; b with c isolates competition. Reshuffle and repeat, varying stream size and incident rarity. Record where each incident disappears.\n\nPart 2, people: blinded reviewers with equal time judge every incident, including dropped ones, among mostly harmless alerts. Randomise format: AI summary alone, or summary plus original actions and system changes. Record confidence and false alarms. Then send actual outputs from merging and the best alternative to fresh reviewers, comparing incidents caught at matched false-alarm rates.\n\nPart 3, transfer: use catch rates from some incident types to predict those for held-out types and real cases found by other routes, such as staff reports.\n\nSet sample sizes by simulation, allowing for batch and reviewer differences. Pre-register the gain that justifies switching: 10 percentage points more incidents caught at realistic rarity. Claim no difference only if confidence intervals exclude that gain.",
         "outcomes": "If b beats a, rewriting loses evidence; if c beats b, competition does. If all pipelines lose similar numbers, the shared model's severity judgement or the surfacing budget is the likelier limit. If reviewers miss incidents shown directly, better pipelines alone will not help; if original evidence helps, summaries are inadequate. Gains only at high incident rates would mean small demonstrations overstate safety. If transfer predictions fail, planted cases cannot support claims about real incident frequency. If they succeed, that covers tested types only, not unknown ones. Wide intervals mean inconclusive.",
         "decision": "Start sampling discarded alerts now. If a redesign meets the threshold, labs should replace merging. If none does, fund reviewers, better severity judgement or larger review budgets instead. If transfer fails, stop estimating incident frequency from planted cases. Release claims relying on condensed transcripts or monitoring should state whole-pipeline catch rates, instead of treating 'none found' as 'none occurred'.",
