@@ -1,0 +1,42 @@
+name: Propose a gap or project
+description: Suggest something that has to be true for AI to be safe, or research that would test it.
+title: "[New gap or project] "
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public. Leave out anything private or confidential.
+  - type: textarea
+    id: question
+    attributes:
+      label: What is the question?
+      description: One plain sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: matters
+    attributes:
+      label: Why does it matter?
+      description: Who would do something differently depending on the answer?
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could someone test it?
+      description: A rough idea is fine.
+    validations:
+      required: false
+  - type: textarea
+    id: known
+    attributes:
+      label: What is already known?
+      description: Links to related work, if you have them.
+    validations:
+      required: false
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: A name, handle or ORCID. Leave empty to stay uncredited.
+    validations:
+      required: false

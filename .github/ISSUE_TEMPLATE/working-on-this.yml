@@ -1,0 +1,35 @@
+name: I'm working on this
+description: Tell others you are working on one of the projects.
+title: "[Working on this] "
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public. Leave out anything private or confidential.
+  - type: input
+    id: item
+    attributes:
+      label: Which project?
+      description: Filled in for you when you come from the site.
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: What are you doing?
+      description: Say how your work differs from the proposal, if it does.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A page, preprint or repository, if you have one.
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: How can people reach you?
+      description: Optional and public. They can also reply here.
+    validations:
+      required: false

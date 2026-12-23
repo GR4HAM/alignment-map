@@ -402,3 +402,46 @@ export type EvidenceData = z.infer<typeof evidenceSchema>;
 export type EvidenceLink = z.infer<typeof evidenceLinkSchema>;
 export type ExperimentData = z.infer<typeof experimentSchema>;
 export type QuestionData = z.infer<typeof questionSchema>;
+
+// Critical gaps: one file per safety claim.
+const gapSource = z.object({ title: z.string().min(1), url: sourceUrl, found: z.string() }).strict();
+export const gapTopicSchema = z.object({
+  order: z.number().int(),
+  title: z.string(),
+  who: z.string(),
+  claim: z.string(),
+  updated: z.string().date(),
+  conditions: z.array(z.object({
+    id: z.string().regex(/^[a-z-]+$/),
+    name: z.string(),
+    plain: z.string(),
+    if_false: z.string(),
+    strength: z.enum(['good', 'mixed', 'weak', 'almost none']),
+    known: z.string(),
+    gap: z.string(),
+    sources: z.array(gapSource).min(2),
+  }).strict()).min(1),
+  // The first condition is the one a project is listed under.
+  projects: z.array(z.object({
+    id: z.string().regex(/^[a-z-]+$/),
+    conditions: z.array(z.string()).min(1),
+    title: z.string(),
+    short: z.string(),
+    why: z.string(),
+    known: z.string(),
+    test: z.string(),
+    change: z.string(),
+    watch: z.string(),
+    who: z.string(),
+    full: z.object({ question: z.string(), background: z.string(), design: z.string(), outcomes: z.string(), decision: z.string(), risk: z.string() }).strict(),
+    sources: z.array(gapSource).min(1),
+  }).strict()),
+}).strict().superRefine((topic, ctx) => {
+  const conditions = topic.conditions.map((c) => c.id);
+  const ids = [...conditions, ...topic.projects.map((p) => p.id)];
+  if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'Condition and project ids must be unique' });
+  for (const p of topic.projects) for (const c of p.conditions)
+    if (!conditions.includes(c)) ctx.addIssue({ code: 'custom', message: `${p.id} names unknown condition ${c}` });
+});
+export type GapTopic = z.infer<typeof gapTopicSchema>;
+export type GapProject = GapTopic['projects'][number];

@@ -1,0 +1,31 @@
+---
+import type { GapProject, GapTopic } from '../../lib/schema';
+import { SITE_CONFIG, getGapFormUrl } from '../../site.config';
+interface Props { project: GapProject; topic: GapTopic; topicId: string }
+const { project: p, topic, topicId } = Astro.props;
+const also = p.conditions.slice(1).map((id) => topic.conditions.find((c) => c.id === id)!);
+const item = { id: `${topicId}/${p.id}`, name: p.title };
+const short = [['What we know', p.known], ['How to test it', p.test], ['What could change', p.change], ['How it could mislead', p.watch], ['Who could run it', p.who]];
+const full = [['Question', p.full.question], ['Background', p.full.background], ['Design', p.full.design], ['What each result would mean', p.full.outcomes], ['Decision', p.full.decision], ['Main risk', p.full.risk]];
+---
+<article class="gap-project" id={p.id}>
+  <h3>{p.title}</h3>
+  <p class="gap-lead"><strong>Would find out:</strong> {p.short}</p>
+  <h4>Why it matters</h4>
+  <p>{p.why}</p>
+  <details>
+    <summary>Read the half-page version</summary>
+    {short.map(([h, t]) => <><h4>{h}</h4><p>{t}</p></>)}
+    {also.length > 0 && <p class="note">Also bears on: {also.map((c, i) => <>{i > 0 && ', '}<a href={'#' + c.id}>{c.name.toLowerCase()}</a></>)}.</p>}
+  </details>
+  <details>
+    <summary>Full design and {p.sources.length} sources</summary>
+    {full.map(([h, t]) => <><h4>{h}</h4>{t.split('\n\n').map((x) => <p>{x}</p>)}</>)}
+    <h4>Sources</h4>
+    <ul class="gap-sources">{p.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul>
+  </details>
+  {SITE_CONFIG.githubRepo && <p class="gap-actions">
+    <a class="btn btn-sm" href={getGapFormUrl('working-on-this', `[Working on this] ${p.title}`, item)}>I'm working on this</a>
+    <a class="btn btn-sm" href={getGapFormUrl('project-problem', `[Already done or flawed] ${p.title}`, item)}>Already done, or flawed</a>
+  </p>}
+</article>

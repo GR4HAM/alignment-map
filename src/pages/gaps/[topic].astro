@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Project from '../../components/gaps/Project.astro';
+import Strength from '../../components/gaps/Strength.astro';
+import { SITE_CONFIG, getGapFormUrl, withBase } from '../../site.config';
+export async function getStaticPaths() {
+  return (await getCollection('gaps')).map(({ id, data }) => ({ params: { topic: id }, props: { t: data } }));
+}
+const { t } = Astro.props;
+const topicId = Astro.params.topic;
+---
+<BaseLayout title={t.title} description={t.claim} activeNav="home">
+  <div class="container page gap-page">
+    <header>
+      <p><a href={withBase('/')}>Critical gaps</a></p>
+      <h1>{t.title}</h1>
+      <p>{t.who} <strong>{t.claim}</strong></p>
+      <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
+    </header>
+    {t.conditions.map((c) => {
+      const projects = t.projects.filter((p) => p.conditions[0] === c.id);
+      const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
+      return <section class="gap-condition" id={c.id}>
+        <div class="spread"><h2>{c.name}</h2><span class="gap-evidence">Evidence that this holds: <Strength level={c.strength} /></span></div>
+        <p class="gap-lead">{c.plain}</p>
+        <div class="gap-columns">
+          <div><h4>If it is not true</h4><p>{c.if_false}</p><h4>What we know</h4><p>{c.known}</p></div>
+          <div class="gap-box"><h4>The critical gap</h4><p>{c.gap}</p></div>
+        </div>
+        <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
+        {SITE_CONFIG.githubRepo && <p class="gap-actions"><a class="btn btn-sm" href={getGapFormUrl('gap-correction', `[Correction or study] ${c.name}`, { id: `${topicId}/${c.id}`, name: c.name })}>Suggest a correction or study</a></p>}
+        {projects.length > 0
+          ? <><p class="gap-label">{projects.length === 1 ? 'Project' : 'Projects'} that would help</p>{projects.map((project) => <Project project={project} topic={t} topicId={topicId} />)}</>
+          : <p class="note">No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={'#' + p.id}>{p.title}</a></>)}</>}</p>}
+      </section>;
+    })}
+  </div>
+</BaseLayout>

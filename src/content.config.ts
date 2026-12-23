@@ -5,6 +5,7 @@ import {
   evidenceSchema,
   experimentSchema,
   questionSchema,
+  gapTopicSchema,
 } from './lib/schema';
 
 const hypotheses = defineCollection({
@@ -27,7 +28,13 @@ const questions = defineCollection({
   schema: questionSchema,
 });
 
+const gaps = defineCollection({
+  loader: glob({ pattern: '*.json', base: './content/gaps' }),
+  schema: gapTopicSchema,
+});
+
 export const collections = {
+  gaps,
   hypotheses,
   evidence,
   experiments,

@@ -1,0 +1,6 @@
+---
+interface Props { level: 'good' | 'mixed' | 'weak' | 'almost none' }
+const { level } = Astro.props;
+const filled = { 'almost none': 1, weak: 2, mixed: 3, good: 4 }[level];
+---
+<span class={`strength strength-${level.replace(' ', '-')}`}><span class="squares" aria-hidden="true">{[1, 2, 3, 4].map((n) => <i class:list={{ on: n <= filled }}></i>)}</span>{level[0].toUpperCase() + level.slice(1)}</span>

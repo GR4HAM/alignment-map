@@ -1,117 +1,41 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Landscape from '../components/Landscape.astro';
-import Search from '../components/Search.astro';
-import QuestionMap from '../components/research/QuestionMap.astro';
-import GlossaryBar from '../components/GlossaryBar.astro';
-import { getKnowledgeGraph, questionContext } from '../lib/graph';
-import { countLabel, topic } from '../lib/presentation';
-import { withBase } from '../site.config';
-import {
-  ChevronRight,
-  ChevronLeft,
-  ArrowUpRight,
-  Files,
-  FlaskConical,
-  Lightbulb,
-  SlidersHorizontal,
-  Network,
-} from 'lucide-react';
-const graph = await getKnowledgeGraph();
-const open = graph.questions
-  .filter((q) => q.data.status !== 'resolved')
-  .map(({ data: q }) => ({ q, ...questionContext(graph, q) }));
-const topics = [...new Set(open.map(({ q }) => q.cluster))];
-const metrics = [
-  [graph.hypotheses.length, 'hypotheses', 'hypotheses'],
-  [graph.evidence.length, 'evidence records', 'evidence'],
-  [graph.experiments.length, 'experiments', 'experiments'],
-];
+import Strength from '../components/gaps/Strength.astro';
+import { countLabel } from '../lib/presentation';
+import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
+const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Explore AI alignment research" activeNav="home">
-  <section class="hero">
+<BaseLayout title="Critical gaps" activeNav="home">
+  <div class="gap-band">
     <div class="container">
-      <Landscape/>
-      <div class="hero-copy">
-        <h1>What does the <em>evidence</em> say?</h1>
-        <p>An AI-assisted research pilot for comparing open questions in AI alignment, checking the underlying evidence, and finding experiments to try.</p>
-        <Search graph={graph}/>
-        <div class="metrics">
-          {metrics.map(([n,label,key])=><a href={withBase('/directory/#'+key)}><strong>{n}</strong> {label}</a>)}
+      <header>
+        <h1>Some things that have to be true for AI to be safe</h1>
+        <p>People rely on claims about AI safety, and each claim depends on other things being true. We show how strong the public evidence is for each one, and research that could close the gaps.</p>
+        <p><strong>This is a partial list.</strong> It covers {topics.length === 2 ? 'two' : topics.length} claims so far. Many other questions matter too, and closing every gap here would not make AI safe on its own.</p>
+      </header>
+      {topics.map(({ id, data: t }) => <section class="gap-topic">
+        <div>
+          <p>{t.who}</p>
+          <h2><a href={withBase(`/gaps/${id}/`)}>{t.claim}</a></h2>
+          <p>It depends on at least these {t.conditions.length} things. {countLabel(t.projects.length, 'research project')} could help close the gaps.</p>
         </div>
-      </div>
+        <ul>
+          {t.conditions.map((c) => {
+            const n = t.projects.filter((p) => p.conditions[0] === c.id).length;
+            return <li><a href={withBase(`/gaps/${id}/#${c.id}`)}>{c.name}</a><Strength level={c.strength} /><span class="count">{n ? countLabel(n, 'project') : 'No projects'}</span></li>;
+          })}
+        </ul>
+      </section>)}
+      <p class="gap-small">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     </div>
-  </section>
-  <div class="container">
-    <div class="discovery">
-      <section>
-        <div class="spread section-head">
-          <h2>Open questions <span id="open-count">{open.length}</span></h2>
-          <label class="topic-filter" hidden>
-            <SlidersHorizontal size={15}/>
-            <select id="topic" aria-label="Filter by topic">
-              <option value="">All topics</option>
-              {topics.map(c=><option value={c}>{topic(c)}</option>)}
-            </select>
-          </label>
-        </div>
-        {open.map(({q,hypotheses,evidenceCount,experiments}) =>
-          <a class="question-row" data-topic={q.cluster} href={withBase('/questions/'+q.id)}>
-            <div class="eyebrow">{topic(q.cluster)}</div>
-            <h3>{q.short_label}</h3>
-            <div class="stats">
-              <span><Lightbulb/>{countLabel(hypotheses.length,'hypothesis','hypotheses')}</span>
-              <span><Files/>{countLabel(evidenceCount,'related source')}</span>
-              {experiments.length>0 && <span><FlaskConical/>{countLabel(experiments.length,'experiment')}</span>}
-            </div>
-            <ChevronRight className="go" size={19}/>
-          </a>
-        )}
-        <a class="btn browse" href={withBase('/directory/')}>Browse the directory →</a>
-      </section>
-      <aside class="preview">
-        <div class="spread section-head">
-          <h2>Research map</h2>
-          <a class="row text-link" id="map-link" href={withBase('/map/')}>Full map <ArrowUpRight size={16}/></a>
-        </div>
-        {open.length ? <div class="preview-box">
-          {open.map(({q},i)=><div data-preview={q.cluster} data-id={q.id} hidden={i!==0}><QuestionMap graph={graph} question={q}/></div>)}
-          <div class="spread pager" hidden>
-            <button aria-label="Previous question"><ChevronLeft size={17}/></button>
-            <span aria-live="polite"></span>
-            <button aria-label="Next question"><ChevronRight size={17}/></button>
-          </div>
-        </div> : <a class="btn" href={withBase('/map/')}><Network size={18}/> Explore the network</a>}
-        <p class="note">Review labels describe checks of map records. Evidence pages show source publication status separately. <a href={withBase('/about/')}>How review works</a></p>
-      </aside>
-    </div>
-    <GlossaryBar terms={graph.glossary}/>
+  </div>
+  <div class="container gap-invite">
+    <h2>What are we missing?</h2>
+    <p>A lot, probably. If you know of a claim, a gap or a project that belongs here, suggest it. We check every suggestion before adding it, and credit you if you like.</p>
+    <p class="gap-actions">
+      {SITE_CONFIG.githubRepo && <a class="btn btn-primary" href={getGapFormUrl('propose-gap', '[New gap or project] ')}>Propose a gap or project</a>}
+      <a class="btn" href={withBase('/method/#contribute')}>How contributing works</a>
+    </p>
   </div>
 </BaseLayout>
-<script>
-  const topic = document.querySelector<HTMLSelectElement>('#topic')!;
-  const rows = [...document.querySelectorAll<HTMLElement>('.question-row')];
-  const previews = [...document.querySelectorAll<HTMLElement>('[data-preview]')];
-  const pager = document.querySelector<HTMLElement>('.pager');
-  let current = 0;
-  function update(step: number) {
-    const visible = previews.filter((p) => !topic.value || p.dataset.preview === topic.value);
-    current = (current + step + visible.length) % visible.length;
-    previews.forEach((p) => (p.hidden = p !== visible[current]));
-    const mapLink = document.querySelector<HTMLAnchorElement>('#map-link')!;
-    mapLink.search = '?question=' + visible[current].dataset.id;
-    rows.forEach((r) => (r.hidden = !!topic.value && r.dataset.topic !== topic.value));
-    document.querySelector('#open-count')!.textContent = String(visible.length);
-    pager!.hidden = visible.length <= 1;
-    pager!.querySelector('span')!.textContent = `Question ${current + 1} of ${visible.length}`;
-  }
-  if (pager) {
-    topic.closest('label')!.hidden = false;
-    topic.addEventListener('change', () => {
-      current = 0;
-      update(0);
-    });
-    pager.querySelectorAll('button').forEach((b, i) => (b.onclick = () => update(i === 0 ? -1 : 1)));
-    update(0);
-  }
-</script>
