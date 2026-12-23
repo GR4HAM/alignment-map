@@ -1,0 +1,243 @@
+[
+ {
+  "date": "2026-12-23",
+  "condition": "coverage",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Every harm is covered",
+  "plain": "Safeguards protect against every serious route to biological, chemical, cyber and fraud harm, not just the best-studied ones.",
+  "sources": [
+   "https://aisi.gov.uk/frontier-ai-trends-report",
+   "https://arxiv.org/html/2606.02644v1",
+   "https://arxiv.org/abs/2602.21831",
+   "https://arxiv.org/html/2601.04603v1"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "industry",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "No weak company",
+  "plain": "Every company running a highly capable model has strong enough safeguards, so attackers cannot simply pick the weakest.",
+  "sources": [
+   "https://arxiv.org/html/2607.14479",
+   "https://arxiv.org/html/2511.11759",
+   "https://aisi.gov.uk/frontier-ai-trends-report",
+   "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "deployment",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Switched on everywhere",
+  "plain": "The safeguards are switched on and working in every product, language and access route, including partners and resellers.",
+  "sources": [
+   "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+   "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review",
+   "https://www.jmir.org/2026/1/e97968",
+   "https://arxiv.org/abs/2603.19273",
+   "https://arxiv.org/abs/2605.17173"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "intent",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "a lot"
+  },
+  "name": "Spotting hidden bad intent",
+  "plain": "Safeguards can tell harmful requests from legitimate ones, even when they look alike and people hide their purpose.",
+  "sources": [
+   "https://www.vals.ai/community/cyberdualeval",
+   "https://arxiv.org/html/2603.01246",
+   "https://www.anthropic.com/news/disrupting-AI-espionage",
+   "https://blog.latch.bio/p/open-source-classifiers-do-not-stop"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "resistance",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "a lot"
+  },
+  "name": "Blocks withstand skilled attackers",
+  "plain": "Refusals and filters hold against skilled, persistent attackers who adapt their methods and share what works.",
+  "sources": [
+   "https://aisi.gov.uk/frontier-ai-trends-report",
+   "https://www.aisi.gov.uk/blog/boundary-point-jailbreaking-a-new-way-to-break-the-strongest-ai-defences",
+   "https://deploymentsafety.openai.com/gpt-5-6/external-testing-of-safeguards-uk-aisi",
+   "https://arxiv.org/html/2601.04603v1"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "splitting",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Spotting split-up projects",
+  "plain": "Monitoring recognises a harmful project even when it is split into innocent-looking requests across conversations or accounts.",
+  "sources": [
+   "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "https://www.anthropic.com/news/disrupting-AI-espionage",
+   "https://arxiv.org/html/2608.02518",
+   "https://arxiv.org/html/2506.06414v2"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "identity",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "a lot"
+  },
+  "name": "Keeping dangerous users out",
+  "plain": "Account checks and bans keep dangerous people out, even if they use false, new, stolen, shared or resold accounts.",
+  "sources": [
+   "https://www.koreatimes.co.kr/world/20260227/openai-says-canada-mass-shooter-evaded-ban-with-second-chatgpt-account",
+   "https://lawfaremedia.org/article/inside-the-black-market-for-america-s-artificial-intelligence",
+   "https://www.okta.com/newsroom/articles/inside-the-underground-market-for-ai-access/",
+   "https://www.anthropic.com/threat-intelligence-report-september-2026"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "exemptions",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "little"
+  },
+  "name": "Trusted users stay trustworthy",
+  "plain": "People given looser safeguards, including staff, are who they claim to be, use that access properly and keep accounts secure.",
+  "sources": [
+   "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+   "https://www.hacktron.ai/blog/hacking-openai",
+   "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "retraining",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Retraining cannot strip safeguards",
+  "plain": "Customers cannot use a company's retraining service to remove a model's safeguards or teach it harmful tasks.",
+  "sources": [
+   "https://arxiv.org/abs/2507.11630v2",
+   "https://arxiv.org/abs/2603.29038",
+   "https://www.arxiv.org/abs/2510.16255",
+   "https://developers.openai.com/api/docs/deprecations"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "copying",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Models cannot be copied",
+  "plain": "Attackers cannot steal a company's model, or copy its abilities into another model that lacks its safeguards.",
+  "sources": [
+   "https://anthropic.com/news/detecting-and-preventing-distillation-attacks",
+   "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/",
+   "https://arxiv.org/abs/2601.13528",
+   "https://ai2027-tracker.com/predictions/model-theft/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "speed",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Companies step in quickly",
+  "plain": "When prevention fails, the company notices and steps in before the person has enough help to cause serious harm.",
+  "sources": [
+   "https://www.anthropic.com/news/disrupting-AI-espionage",
+   "https://gambit.security/blog-post/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report",
+   "https://www.insurancejournal.com/news/international/2026/02/27/859786.htm",
+   "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "leftovers",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Remaining help stays harmless",
+  "plain": "The help a model still gives cannot enable serious harm, even combined with other models, tools or expertise.",
+  "sources": [
+   "https://arxiv.org/html/2602.23329v2",
+   "https://arxiv.org/abs/2602.16703",
+   "https://arxiv.org/abs/2406.14595",
+   "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "durability",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Safeguards stay strong over time",
+  "plain": "Safeguards stay at least as strong after release, despite updates, new features, business pressure, faults and new attacks.",
+  "sources": [
+   "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
+   "https://aisi.gov.uk/frontier-ai-trends-report",
+   "https://arxiv.org/abs/2602.04739",
+   "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "evidence",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Tests reveal real failures",
+  "plain": "Safeguard tests and misuse reports reflect real attackers and would reveal serious failures, including misuse nobody noticed.",
+  "sources": [
+   "https://deploymentsafety.openai.com/gpt-6-3-astra",
+   "https://labs.cloudsecurityalliance.org/research/csa-research-note-gpt62-astra-jailbreak-regression-20261126/",
+   "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review",
+   "https://deploymentsafety.openai.com/gpt-5-5/external-evaluations-for-cyber-capabilities---us-caisi",
+   "https://safeguards.anthropic.com/2026/self-assessment/"
+  ]
+ }
+]

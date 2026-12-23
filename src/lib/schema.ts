@@ -417,6 +417,7 @@ export const gapTopicSchema = z.object({
   title: z.string(),
   who: z.string(),
   claim: z.string(),
+  scope: z.string().optional(),
   updated: z.string().date(),
   conditions: z.array(z.object({
     id: z.string().regex(/^[a-z-]+$/),
