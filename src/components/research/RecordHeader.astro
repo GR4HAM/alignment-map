@@ -4,6 +4,7 @@ import { withBase } from '../../site.config';
 import { topic } from '../../lib/presentation';
 import type { HypothesisData, EvidenceData, QuestionData, ExperimentData } from '../../lib/schema';
 import TrustBadge from '../TrustBadge.astro';
+import Paused from '../Paused.astro';
 interface Props {
   record: HypothesisData | QuestionData | EvidenceData | ExperimentData;
 }
@@ -31,4 +32,5 @@ const group =
   </div>
   <h1>{r.title}</h1>
   <slot />
+  <Paused/>
 </header>

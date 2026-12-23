@@ -1,4 +1,5 @@
 ---
+import Paused from '../../components/Paused.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Landscape from '../../components/Landscape.astro';
 import Search from '../../components/Search.astro';
@@ -35,6 +36,7 @@ const metrics = [
       <div class="hero-copy">
         <h1>What does the <em>evidence</em> say?</h1>
         <p>An AI-assisted research pilot for comparing open questions in AI alignment, checking the underlying evidence, and finding experiments to try.</p>
+        <Paused/>
         <Search graph={graph}/>
         <div class="metrics">
           {metrics.map(([n,label,key])=><a href={withBase('/directory/#'+key)}><strong>{n}</strong> {label}</a>)}

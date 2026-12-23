@@ -1,5 +1,7 @@
 # Literature maintenance
 
+**Paused since December 2026.** This pipeline covers the hypothesis map, not the critical gaps in `content/gaps/`. Don't schedule it for now.
+
 The scheduled workflow runs targeted discovery for every open question. Automated extraction and synthesis focus on scalable oversight and mechanistic interpretability. It writes to the ignored `staging/library/` directory. Only an explicit editorial action changes `content/`. The older one-off workflow is documented below.
 
 ## First run
