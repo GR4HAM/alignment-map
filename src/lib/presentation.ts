@@ -1,5 +1,5 @@
 import type { GraphEdgePayload } from './graph';
-import type { GapRating, TrustTier } from './schema';
+import type { GapProject, GapRating, TrustTier } from './schema';
 import { TRUST_TIER_META } from './trust';
 
 export function topic(cluster: string) {
@@ -65,3 +65,13 @@ export const matches = (text: string, query: string) => {
   const searchable = normalizeSearch(text);
   return normalizeSearch(query).split(/\s+/).every((word) => searchable.includes(word));
 };
+
+const accessLevels = ['public', 'paid', 'company', 'lab'];
+// Can these people, with at most this access, do the full study or only the smaller version? Empty means no limit.
+// Who and access must fit the same version: a university may lead a study only a company has the records for.
+export function projectFit(tags: GapProject['tags'], who: string, access: string) {
+  const fits = (people: string[], needs: string[]) =>
+    (!who || people.includes(who)) && (!access || needs.every((n) => accessLevels.indexOf(n) <= accessLevels.indexOf(access)));
+  if (fits(tags.lead, tags.access)) return 'full';
+  return tags.smaller && fits(tags.smaller.who, tags.smaller.access) ? 'smaller' : null;
+}

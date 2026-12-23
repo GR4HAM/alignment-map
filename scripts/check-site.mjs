@@ -90,6 +90,7 @@ for (const file of readdirSync('content/gaps').filter((n) => n.endsWith('.json')
   assert(html, 'Missing gap topic ' + path);
   for (const { id } of [...topic.conditions, ...topic.projects]) assert(html.includes('id="' + id + '"'), 'Missing ' + id + ' on ' + path);
   for (const { id } of topic.conditions) assert(pages.get('/').includes('href="' + base + path + '#' + id + '"'), 'Front page does not link to ' + id);
+  for (const { id } of topic.projects) assert(pages.get('/projects/')?.includes('href="' + base + path + '#' + id + '"'), 'Projects page does not link to ' + id);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'), 'Broken link to #' + id + ' on ' + path);
 }
 for (const [path, html] of pages) for (const [, form] of html.matchAll(/issues\/new\?template=([a-z-]+\.yml)/g))

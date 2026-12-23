@@ -28,6 +28,7 @@ const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.dat
           })}
         </ul>
       </section>)}
+      <p><a class="gap-browse" href={withBase('/projects/')}>Browse all {topics.reduce((n, t) => n + t.data.projects.length, 0)} research projects by who could do them and the access they need</a></p>
       <p class="gap-small">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     </div>
   </div>

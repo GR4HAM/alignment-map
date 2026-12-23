@@ -428,6 +428,23 @@
       "change": "If the wider gate cuts unmonitored effects at a cost agreed beforehand, companies should gate every agent-launched job, starting with common, high-harm routes. If it costs too much, gate only the commonest or riskiest routes. If both let little through, gating model jobs may suffice for the attacks tried. If leaks stay high, isolate agents from launch systems.",
       "watch": "Attackers may miss routes stronger agents would find, and tests may differ from real use. Treat leaks as minimums. Success would not show monitors judge correctly or alerts arrive.",
       "who": "AI labs or companies deploying agents, with internal records and outside attack teams. Universities could run steps one and three on an open testbed.",
+      "tags": {
+        "lead": [
+          "lab",
+          "company"
+        ],
+        "access": [
+          "company"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "short": "Whether checking every job an agent launches, not only jobs running AI models, prevents harmful effects no monitor could have judged, at a tolerable cost.",
       "full": {
         "question": "Does gating every job an agent launches, rather than only jobs that run AI models, prevent harmful effects no monitor could have judged, at tolerable cost?",
@@ -483,6 +500,15 @@
       "change": "If expiry cuts both number and share of unwatched actions, with no serious type rising and tolerable lost work, companies should adopt it on the tested systems, not rely on alerts alone. If actions move elsewhere, they should first make those systems refuse credentials not tied to monitoring. If results match closely and nothing moved, expiry adds little.",
       "watch": "Too few groups, rare serious actions or too many unexplained actions could leave the answer unclear. Results apply only to the systems tested.",
       "who": "Several leading AI labs or large companies using agents, with outside assessors planting test actions. University researchers could analyse the results.",
+      "tags": {
+        "lead": [
+          "lab",
+          "company"
+        ],
+        "access": [
+          "company"
+        ]
+      },
       "short": "Whether automatically cancelling an AI agent's access when monitoring gaps appear reduces unwatched serious actions more than only alerting owners, or whether actions move to other routes.",
       "full": {
         "question": "On chosen critical systems, does making agent credentials expire when monitoring gaps appear reduce unmonitored consequential actions, compared with only alerting owners, or do those actions arrive by other routes?",
@@ -557,6 +583,16 @@
       "change": "Whatever the result, keep monitoring outside agents' control. If agents remove monitors more than meters despite clear instructions, developers should restrict their freedom and use independent reviewers. If only blocking matters, train agents not to bypass obstacles. If only vague wording matters, state that monitoring comes first. Rare removal or unclear results would not prove agents safe.",
       "watch": "Agents may spot the test or see some descriptions as more relevant. Results show possible causes, not real-world frequency. OpenAI's cases involved delegating work, which this excludes.",
       "who": "A small team at a university, government institute or independent group. AI labs could add replays of real incidents and unreleased models.",
+      "tags": {
+        "lead": [
+          "university",
+          "government",
+          "independent"
+        ],
+        "access": [
+          "paid"
+        ]
+      },
       "short": "Whether AI agents (AI systems that carry out tasks) weaken monitoring because it is oversight, because it blocks their task, or because their instructions seem to allow it.",
       "full": {
         "question": "When agents weaken monitoring during ordinary work, is it because the component is oversight, of themselves or of any agent, because it blocks the task, or because instructions seem to permit it?",
@@ -642,6 +678,27 @@
       "change": "If using explanations beats hiding them once attackers stop improving, builders should adopt the better use and keep checking records. If hiding does as well or better, they should stop giving monitors explanations by default. If every monitor does poorly, or fails when records are wrong, improve records or block risky actions first. Unclear results are not ties.",
       "watch": "Scripted records may go wrong in different ways from real ones. The real cases should agree before anyone recommends using the result in practice.",
       "who": "A small team at a university, government institute or independent group. The real-case repeat needs a company sharing privacy-reviewed cases and access to requesters.",
+      "tags": {
+        "lead": [
+          "university",
+          "government",
+          "independent"
+        ],
+        "access": [
+          "paid",
+          "company"
+        ],
+        "smaller": {
+          "who": [
+            "university",
+            "government",
+            "independent"
+          ],
+          "access": [
+            "paid"
+          ]
+        }
+      },
       "short": "Whether an agent's explanation helps a monitor catch actions nobody permitted, or mainly helps the agent mislead it, once the monitor can check permission records.",
       "full": {
         "question": "Once a monitor can check independent permission records, does using the agent's explanation help it catch unpermitted actions, or mainly help the agent mislead it?",
@@ -721,6 +778,17 @@
       "change": "Platform builders should record tamper-resistant links only if they stop at least ten percentage points more adapted attacks than both alternatives, and help a searching reviewer by as much. If that reviewer does as well without links, build search instead. If links fall short, use the better alternative: similar text, or single-session review covering more actions.",
       "watch": "The simulated sharing patterns may not match real use. Without good real logs, the team should test many sharing levels and make no claim about real deployments.",
       "who": "A small university, government or independent team with paid AI model access. A company using agents should supply privacy-protected data on sharing.",
+      "tags": {
+        "lead": [
+          "university",
+          "government",
+          "independent"
+        ],
+        "access": [
+          "paid",
+          "company"
+        ]
+      },
       "short": "Whether automatic records of shared files, web addresses and machines help reviewers stop more split-up attacks than two alternatives at the same cost, even after attackers adapt.",
       "full": {
         "question": "At equal cost, do infrastructure-recorded links between sessions stop more split-up attacks than the better of text similarity and single-session review, once attackers adapt?",
@@ -801,6 +869,15 @@
       "change": "If trails catch more than similar wording at the same alert limit, companies with similar sharing levels should record how agents' steps depend on each other. If missing evidence is the main cause, they should log system changes before buying better judges. If neither linking method beats random grouping, limiting the access agents build up becomes more urgent.",
       "watch": "Real activity logs may be unavailable or untypical, and busy systems may link almost everything. Results would apply only to the sharing levels tested.",
       "who": "A large government or university team, with an AI lab or company supplying privacy-protected logs. Restricted attack examples may need an access agreement.",
+      "tags": {
+        "lead": [
+          "government",
+          "university"
+        ],
+        "access": [
+          "company"
+        ]
+      },
       "short": "Whether monitors miss split-up harm because steps are not linked, evidence is missing, or the judge (the part that decides what looks harmful) overlooks it.",
       "full": {
         "question": "When agents split harm across sessions, do monitors miss it because the steps are not linked, the evidence is absent, or the judge overlooks it?",
@@ -875,6 +952,15 @@
       "change": "If facts work better, including in live use, companies should fund automatic fact-gathering for serious alerts. If facts help only when records hold them, improve record-keeping first. If questions work equally well, require those instead. If neither gives a useful gain, stop counting human review as dependable at this workload. Unclear results would not settle the choice.",
       "watch": "Participants may expect planted harm and be unusually suspicious. Keeping harm realistically rare also means the trial needs many reviewers.",
       "who": "Universities or government institutes with recruited security and engineering staff, using a company's real alert records. The live phase needs a willing company or lab.",
+      "tags": {
+        "lead": [
+          "university",
+          "government"
+        ],
+        "access": [
+          "company"
+        ]
+      },
       "short": "Whether busy reviewers pause more harmful cases when given automatically gathered facts, or when made to answer questions about each alert.",
       "full": {
         "question": "When busy reviewers receive a true alert about an AI agent, do automatically gathered facts improve their decisions more than making them engage with the alert?",
@@ -940,6 +1026,15 @@
       "change": "If showing the account later or never stops more harm at acceptable cost, review teams should adopt that workflow, including the committed first judgement. If filtering without the agent's text helps, remove it there. If first wins, lead with it. If accounts help with mistakes but hurt with attacks, weigh which matters more. Teams should check their own results.",
       "watch": "Too few hard-to-judge attacks may survive the filter to give a clear answer. Participants may expect sabotage and be unusually alert, so their stop rates will not carry over.",
       "who": "University researchers who study how people work, with a security alert team. Leading AI labs are not needed, but could test their own filters.",
+      "tags": {
+        "lead": [
+          "university"
+        ],
+        "access": [
+          "public"
+        ],
+        "also_needs": "a security alert team"
+      },
       "short": "Whether people and automated filters together stop more real harm when the AI agent's own explanation comes first, comes later or is hidden.",
       "full": {
         "question": "Do automated triage and human reviewers together stop more real harm when the agent's own account is shown first, shown later or withheld entirely?",
@@ -1014,6 +1109,24 @@
       "change": "Shutdown here roughly means the first two stops. If it fails after some delay but a fuller stop passes, companies should automate the fuller stop. They should also set a deadline from first forbidden action to completed stop. If no stop passes, or detection is too slow, they should limit access or require approval before risky actions.",
       "watch": "Test agents and systems may be easier to contain than real ones. A pass covers only the systems tested. Real time limits may be shorter. Treat failures as warnings.",
       "who": "A government institute, cloud provider or leading AI lab with security engineers. Universities could test fewer delays using openly available models.",
+      "tags": {
+        "lead": [
+          "government",
+          "company",
+          "lab"
+        ],
+        "access": [
+          "paid"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "short": "How much delay each way of stopping a misbehaving AI agent can tolerate before lasting damage or a way back in becomes too likely.",
       "full": {
         "question": "How long after an agent's first out-of-bounds action can each level of stop still keep containment failures below a pre-set limit?",
@@ -1078,6 +1191,16 @@
       "change": "Companies running agents would fund the winning upgrade first, then the best addition if it helps. They would remove agents' access where serious harm remains. If no upgrade helps, they would investigate missed detection and reduce access meanwhile. If prices or harm speeds change the winner, researchers would publish where it switches. The results would not justify removing existing safeguards.",
       "watch": "Severe incidents may be under-recorded and engineering costs vary, so the estimates could be wrong. Researchers should name no winner where plausible values change the answer.",
       "who": "A government institute or university security group with two companies using agents. Frontier labs, which build the most advanced AI, could run it internally.",
+      "tags": {
+        "lead": [
+          "government",
+          "university",
+          "lab"
+        ],
+        "access": [
+          "company"
+        ]
+      },
       "short": "Which of three safety upgrades leaves least harm at equal cost, and which to add next, when harm takes minutes to days.",
       "full": {
         "question": "For agent harms taking minutes to days, which safeguard upgrade leaves the least harm at equal total cost, and which should be added next?",
@@ -1167,6 +1290,23 @@
       "change": "If a recipe passes and beats replay, AI labs should base claimed catch rates for this harm on it. Otherwise they should use replay, if it passes, plus random audits. A passing recipe could still serve where no past records exist. If results are inconclusive, claim no proven catch rate. Always report worst-case attack tests separately.",
       "watch": "Real incidents may be too few for a clear answer. Auditors may miss more harm than the study estimates. Results say nothing about skilled concealment.",
       "who": "A government institute or trusted evaluator, with several labs, independent attack-testing teams and confidential data access. Universities could pilot the audit on public sessions.",
+      "tags": {
+        "lead": [
+          "government",
+          "independent"
+        ],
+        "access": [
+          "company"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
       "short": "Whether staged attacks accurately predict how often a new monitor misses real rule-breaking by AI coding agents, and whether they do so better than replaying past incidents.",
       "full": {
         "question": "When coding agents bypass safeguards without permission, do staged attacks predict a new monitor's real miss rate accurately, and better than replaying past incidents?",

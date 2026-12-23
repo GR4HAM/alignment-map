@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
+const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
+const projects = topics.flatMap(({ id, data: t }) => t.projects.map((p) => ({ p, t, topicId: id, gap: t.conditions.find((c) => c.id === p.conditions[0])! })));
+const who = { independent: 'Independent researchers', university: 'University', government: 'Government institute', lab: 'AI lab', company: 'Company' };
+const access = { public: 'Public models or data', paid: 'Paid model access', company: 'Company records or systems', lab: 'Unreleased or saved lab models' };
+const list = (keys: string[], names: Record<string, string>) => keys.map((k, i) => (i ? names[k][0].toLowerCase() + names[k].slice(1) : names[k])).join(', ').replaceAll('aI lab', 'AI lab');
+---
+<BaseLayout title="Browse research projects" description="Research projects that could help close critical gaps in AI safety, by who could do them and the access they need." activeNav="projects">
+  <div class="container-narrow page projects">
+    <header>
+      <h1>Browse research projects</h1>
+      <p>{projects.length} projects that could help close the <a href={withBase('/')}>critical gaps</a>. All of them are proposals: we have not run any.</p>
+      <p class="note">An AI chose the tags from each project's text. Read the project before relying on them. {SITE_CONFIG.githubRepo && <a href={getGapFormUrl('propose-gap', '[New gap or project] ')}>Propose a project</a>}</p>
+    </header>
+    <form class="filters row" hidden>
+      <label>Who you are
+        <select name="who"><option value="">Anyone</option>{Object.entries(who).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+      </label>
+      <label>Access you have
+        <select name="access">
+          <option value="">Any access</option>
+          <option value="public">Public models or data only</option>
+          <option value="paid">Paid models too</option>
+          <option value="company">Company records or systems too</option>
+        </select>
+      </label>
+      <label>Research area
+        <select name="topic"><option value="">All areas</option>{topics.map(({ id, data }) => <option value={id}>{data.title}</option>)}</select>
+      </label>
+      <button type="reset" class="text-link">Reset filters</button>
+    </form>
+    <p role="status" class="note"></p>
+    {projects.map(({ p, t, topicId, gap }) => <article class="result" data-topic={topicId} data-tags={JSON.stringify(p.tags)}>
+      <p class="meta">{t.title}</p>
+      <h2><a href={withBase(`/gaps/${topicId}/#${p.id}`)}>{p.title}</a></h2>
+      <p>{p.short}</p>
+      <dl>
+        <div><dt>Full study</dt><dd>{list(p.tags.lead, who)}<br /><span>Needs: {list(p.tags.access, access)}{p.tags.also_needs && `, ${p.tags.also_needs}`}</span></dd></div>
+        {p.tags.smaller && <div><dt>Smaller version</dt><dd>{list(p.tags.smaller.who, who)}<br /><span>Needs: {list(p.tags.smaller.access, access)}</span></dd></div>}
+        <div><dt>Critical gap</dt><dd><a href={withBase(`/gaps/${topicId}/#${gap.id}`)}>{gap.name}</a></dd></div>
+      </dl>
+      <p class="match" hidden>Only the smaller version matches your filters.</p>
+    </article>)}
+  </div>
+</BaseLayout>
+<script>
+  import { countLabel, projectFit } from '../lib/presentation';
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const selects = [...form.querySelectorAll('select')];
+  const rows = [...document.querySelectorAll<HTMLElement>('.result')];
+  function filter() {
+    const [who, access, topic] = ['who', 'access', 'topic'].map((n) => (form.elements.namedItem(n) as HTMLSelectElement).value);
+    let total = 0;
+    for (const row of rows) {
+      const fit = projectFit(JSON.parse(row.dataset.tags!), who, access);
+      row.hidden = !fit || (topic !== '' && row.dataset.topic !== topic);
+      row.querySelector<HTMLElement>('.match')!.hidden = fit !== 'smaller';
+      if (!row.hidden) total++;
+    }
+    document.querySelector('[role=status]')!.textContent = total ? countLabel(total, 'project') : 'No projects match. Try wider access or reset the filters.';
+    const query = new URLSearchParams(selects.filter((s) => s.value).map((s) => [s.name, s.value])).toString();
+    history.replaceState(null, '', location.pathname + (query ? '?' + query : ''));
+  }
+  // The filters are kept in the address, so a filtered list can be shared.
+  const query = new URLSearchParams(location.search);
+  for (const s of selects) {
+    const v = query.get(s.name);
+    if ([...s.options].some((o) => o.value === v)) s.value = v!;
+  }
+  form.hidden = false;
+  form.oninput = filter;
+  form.onsubmit = (e) => e.preventDefault();
+  form.onreset = () => queueMicrotask(filter);
+  filter();
+</script>

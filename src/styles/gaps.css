@@ -315,3 +315,48 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.gap-browse {
+  display: inline-block;
+  margin-top: var(--md);
+  text-decoration: underline;
+}
+.projects .filters {
+  align-items: end;
+}
+.projects .filters label {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 4px;
+  font-weight: 600;
+}
+.projects .filters select {
+  width: 100%;
+}
+.projects .result h2 {
+  margin: 4px 0;
+  font-size: 1.26rem;
+}
+.projects .result dl {
+  margin: var(--sm) 0 0;
+  font-size: 0.9rem;
+}
+.projects .result dl > div {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 0 var(--sm);
+  margin-top: 6px;
+}
+.projects .result dt {
+  margin: 0;
+  font-weight: 600;
+}
+.projects .result dd {
+  margin: 0;
+}
+.projects .result dd span {
+  color: var(--ink-muted);
+}
+.projects .result .match {
+  color: var(--limits);
+  font-weight: 600;
+}
