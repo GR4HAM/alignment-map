@@ -18,6 +18,7 @@ const total = t.conditions.length;
       <p><a href={withBase('/')}>Critical gaps</a></p>
       <h1>{t.title}</h1>
       <p>{t.who} <strong>{t.claim}</strong></p>
+      {t.scope && <p>{t.scope}</p>}
       <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     </header>
     <div class="gap-layout">

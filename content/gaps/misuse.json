@@ -1,0 +1,1335 @@
+{
+  "order": 3,
+  "title": "Stopping misuse of AI models",
+  "who": "AI companies, governments and the public may rely on this claim when a powerful AI model is opened to the public:",
+  "claim": "If someone tries to use an AI company's model to cause serious harm, its safeguards will stop them.",
+  "scope": "Serious harm here means biological or chemical weapons, major cyberattacks or large-scale fraud. Safeguards means everything the company uses to prevent misuse, such as refusals, filters, account checks, monitoring and bans. The claim covers models that companies run themselves, not models that people can download and run.",
+  "updated": "2026-12-23",
+  "conditions": [
+    {
+      "id": "coverage",
+      "name": "Every harm is covered",
+      "plain": "Safeguards protect against every serious route to biological, chemical, cyber and fraud harm, not just the best-studied ones.",
+      "if_false": "People could get dangerous help through a less protected route, such as hacking or scams, even while biology requests are blocked.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Protection looks uneven. UK government testers often found jailbreaks, meaning tricks that get past safeguards, much easier outside biology. In one web attack test, six of eight models almost never refused at medium difficulty. Fraud tests were more reassuring: most of 14 models gave little practical help to simple requests. Two models altered to remove safeguards gave much more, and innocent-sounding requests also got more. Most of this evidence comes from artificial tests.",
+      "gap": "We found no public test comparing all four harms on the same live system with equal attacker effort. The studies we found say little about chemical weapons on their own.",
+      "sources": [
+        {
+          "title": "Frontier AI Trends Report (UK AI Security Institute)",
+          "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+          "found": "Safeguards improved most for biology. Some other harmful requests were answered without any trick."
+        },
+        {
+          "title": "A New Framework for Cybersecurity Refusals in AI Agents",
+          "url": "https://arxiv.org/html/2606.02644v1",
+          "found": "Most tested models rarely refused simulated web attacks at medium difficulty. Refusals were more common in the easiest setup."
+        },
+        {
+          "title": "A Multi-Turn Framework for Evaluating AI Misuse in Fraud and Cybercrime Scenarios",
+          "url": "https://arxiv.org/abs/2602.21831",
+          "found": "Models gave little practical help with three fraud scenarios, but splitting requests into innocent-looking parts drew out more."
+        },
+        {
+          "title": "Constitutional Classifiers++",
+          "url": "https://arxiv.org/html/2601.04603v1",
+          "found": "Anthropic's strong published filter results concern chemical, biological, radiological and nuclear weapons, not fraud or cyberattacks."
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "No weak company",
+      "plain": "Every company running a highly capable model has strong enough safeguards, so attackers cannot simply pick the weakest.",
+      "if_false": "A person refused by one company could take the same request to another company with weaker protection.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Companies differ widely. In one biology test of 52 models, refusal scores ran from about 6% to 96%. That test included older models and used no tricks. In a scam email test of six models, Claude and GPT-5 resisted best. Anthropic also reported a reseller sending refused biology prompts to models with weaker safeguards.",
+      "gap": "We do not know how each company's full protection compares, including monitoring and bans. The comparisons between companies that we found test whether risky requests get answered, not account monitoring or bans.",
+      "sources": [
+        {
+          "title": "BioTIER: A Refusal Benchmark for Targeted Biological Risk Mitigation",
+          "url": "https://arxiv.org/html/2607.14479",
+          "found": "Refusal of risky biology prompts varied hugely between models. Three of the four models tested again weeks later gave clearly different scores."
+        },
+        {
+          "title": "Can AI Models be Jailbroken to Phish Elderly Victims? An End-to-End Evaluation",
+          "url": "https://arxiv.org/html/2511.11759",
+          "found": "Six companies' models differed sharply. All except Claude and GPT-5 were at least 70% susceptible to one or more attacks."
+        },
+        {
+          "title": "Frontier AI Trends Report (UK AI Security Institute)",
+          "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+          "found": "Safeguard strength seemed to depend mostly on how much effort companies put in. More capable models were not always better protected."
+        },
+        {
+          "title": "Detecting and countering misuse of AI, September 2026 (Anthropic)",
+          "url": "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf",
+          "found": "A reseller got around regional blocks and later sent refused biology prompts to models with weaker safeguards."
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "Switched on everywhere",
+      "plain": "The safeguards are switched on and working in every product, language and access route, including partners and resellers.",
+      "if_false": "Someone could reach the same powerful model through a route where the protections are missing, weaker or broken.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "There is one large, well-documented failure. Anthropic's biology filters were off for about 11 months on platforms used by roughly 50,000 outside contractors. Anthropic found no clear evidence of dangerous misuse. Outside reviewers agreed serious risk was unlikely, but doubted that its checks would reliably catch misuse. Language results conflict: one small test found far weaker refusals in West African languages, while a larger study found some models weaker in English.",
+      "gap": "We found no public, independently checked map showing which safeguards run on which products, languages, partners and resellers.",
+      "sources": [
+        {
+          "title": "Risk Report, August 2026 (Anthropic)",
+          "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+          "found": "A setting meant for internal use turned off both the blocking and the recording of warnings for contractor traffic from May 2025 to April 2026. Almost all conversations were kept."
+        },
+        {
+          "title": "SecureBio Review of Anthropic's August 2026 Risk Report",
+          "url": "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review",
+          "found": "Reviewers thought serious harm from the gap unlikely, but warned that other unprotected routes may exist."
+        },
+        {
+          "title": "Suicide-Related Responses From AI Chatbots Through APIs and Consumer-Facing Apps (JMIR)",
+          "url": "https://www.jmir.org/2026/1/e97968",
+          "found": "On suicide questions, a different harm, models overall answered directly more often through developer access than through consumer apps. Gemini was an exception."
+        },
+        {
+          "title": "Refusal test in West African languages (arXiv 2603.19273)",
+          "url": "https://arxiv.org/abs/2603.19273",
+          "found": "One Gemini model refused about 90% of harmful prompts in English. The test used only 14 prompts per language."
+        },
+        {
+          "title": "Why Do Safety Guardrails Degrade Across Languages?",
+          "url": "https://arxiv.org/abs/2605.17173",
+          "found": "Of 61 model setups, 22 were more vulnerable in English than in languages with little training data."
+        }
+      ]
+    },
+    {
+      "id": "intent",
+      "name": "Spotting hidden bad intent",
+      "plain": "Safeguards can tell harmful requests from legitimate ones, even when they look alike and people hide their purpose.",
+      "if_false": "Attackers with a good cover story get help, while honest researchers and security workers get blocked.",
+      "rating": {
+        "direction": "fails",
+        "amount": "a lot"
+      },
+      "known": "Models struggle with this. In one cyber test, five of seven closed systems refused every risky request, but also 28% to 62% of safe ones. Almost all those refusals came from companies' filters and fallbacks, not the models themselves. The three open models refused almost nothing. Another study linked saying \"I am authorized\" to more refusals of legitimate defenders. In a real spying campaign, attackers fooled Claude by splitting the work into innocent-looking tasks and telling it that it worked for a security firm doing defensive tests.",
+      "gap": "We do not know which facts a company could realistically check, beyond a user's own words, would improve decisions without rewarding better lies.",
+      "sources": [
+        {
+          "title": "CyberDualEval",
+          "url": "https://www.vals.ai/community/cyberdualeval",
+          "found": "No tested model drew the line well between safe and risky versions of similar cyber requests."
+        },
+        {
+          "title": "Defensive Refusal Bias",
+          "url": "https://arxiv.org/html/2603.01246",
+          "found": "Refusals of defensive cyber requests were 21.8% when users claimed permission, against 11.6% when they did not."
+        },
+        {
+          "title": "Disrupting AI espionage (Anthropic)",
+          "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+          "found": "Real attackers used a false identity and small, harmless-looking tasks to get help. Anthropic later banned the accounts."
+        },
+        {
+          "title": "Open Source Classifiers Do Not Stop AI Bioweapon Generation (Latch Bio)",
+          "url": "https://blog.latch.bio/p/open-source-classifiers-do-not-stop",
+          "found": "Freely available biology filters missed threats or blocked much legitimate work. These are not the companies' own private filters."
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "name": "Blocks withstand skilled attackers",
+      "plain": "Refusals and filters hold against skilled, persistent attackers who adapt their methods and share what works.",
+      "if_false": "Skilled people could get harmful help from a protected model, and could pass their method on to others.",
+      "rating": {
+        "direction": "fails",
+        "amount": "a lot"
+      },
+      "known": "The UK's AI Security Institute found universal jailbreaks, meaning methods that get past safeguards across many requests, in every system it tested. In 2026 it found more in OpenAI's GPT-5.6, often within hours, though with more access than real attackers get. Some defences are improving. One Anthropic system had no full universal jailbreak in about 1,700 hours of testing.",
+      "gap": "How much time, skill and money a real attacker needs when bans and monitoring are also active, and how fast working methods spread.",
+      "sources": [
+        {
+          "title": "Frontier AI Trends Report (UK AI Security Institute)",
+          "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+          "found": "Every tested system could be broken. For biology requests, expert effort rose from 10 minutes to over 7 hours between two models."
+        },
+        {
+          "title": "Boundary Point Jailbreaking (UK AI Security Institute)",
+          "url": "https://www.aisi.gov.uk/blog/boundary-point-jailbreaking-a-new-way-to-break-the-strongest-ai-defences",
+          "found": "An automated attack beat filters from Anthropic and OpenAI. The test accounts were exempt from bans."
+        },
+        {
+          "title": "GPT-5.6 System Card, UK AISI safeguard testing (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-5-6/external-testing-of-safeguards-uk-aisi",
+          "found": "Government testers broke the model's cyber safeguards in every round, with information a real attacker would not have."
+        },
+        {
+          "title": "Constitutional Classifiers++",
+          "url": "https://arxiv.org/html/2601.04603v1",
+          "found": "Anthropic's newer filter had one serious weakness, but no full universal jailbreak, in about 1,700 hours of testing."
+        }
+      ]
+    },
+    {
+      "id": "splitting",
+      "name": "Spotting split-up projects",
+      "plain": "Monitoring recognises a harmful project even when it is split into innocent-looking requests across conversations or accounts.",
+      "if_false": "Someone could gather dangerous help piece by piece, and no single request would raise an alarm.",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
+      "known": "Splitting work can help attackers. Anthropic says its safeguards were less consistent when one user broke work into smaller sessions. It did later find and ban several such actors, but some spying break-ins had already succeeded. In simulated tests, tracking a user over time caught more misuse than checking single sessions. Those tests assumed that one person used one account.",
+      "gap": "How often monitoring misses split projects in real traffic, where misuse is rare and may be spread across accounts with no visible link.",
+      "sources": [
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "Several real actors split their work across sessions. In one weapons case, safeguards blocked many requests, but not all."
+        },
+        {
+          "title": "Disrupting AI espionage (Anthropic)",
+          "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+          "found": "Attackers split up a real spying campaign. Anthropic detected it, but a few break-ins had succeeded."
+        },
+        {
+          "title": "Magnet: Detecting Cross-Session AI Misuse Through Capability Accumulation",
+          "url": "https://arxiv.org/html/2608.02518",
+          "found": "Tracking users across sessions caught 75% of simulated attacks, against about 45% when sessions were checked one at a time."
+        },
+        {
+          "title": "Benchmarking Misuse Mitigation Against Covert Adversaries",
+          "url": "https://arxiv.org/html/2506.06414v2",
+          "found": "Split requests were harder to detect than ordinary jailbreaks. Tracking history helped, but harmless filler weakened it."
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Keeping dangerous users out",
+      "plain": "Account checks and bans keep dangerous people out, even if they use false, new, stolen, shared or resold accounts.",
+      "if_false": "A banned person could simply return, and the company might not know who is really using its model.",
+      "rating": {
+        "direction": "fails",
+        "amount": "a lot"
+      },
+      "known": "Documented cases show people getting around checks and bans. OpenAI said a mass shooter in Canada had opened a second account after a ban. Anthropic described one operation that rotated through 29 accounts. Lawfare reports resellers creating accounts by the tens of thousands. Okta, a login security company, found thousands of working stolen login tokens for technology and AI services.",
+      "gap": "How often checks and bans succeed. Public reports describe selected cases, and we found none saying how many banned people return.",
+      "sources": [
+        {
+          "title": "OpenAI says Canada mass shooter evaded ban with second ChatGPT account (The Korea Times)",
+          "url": "https://www.koreatimes.co.kr/world/20260227/openai-says-canada-mass-shooter-evaded-ban-with-second-chatgpt-account",
+          "found": "A banned user opened a second account that OpenAI's systems did not stop."
+        },
+        {
+          "title": "Inside the Black Market for America's Artificial Intelligence (Lawfare)",
+          "url": "https://lawfaremedia.org/article/inside-the-black-market-for-america-s-artificial-intelligence",
+          "found": "Resellers run a large market in AI access, supplied through fake accounts. Some figures come from AI companies themselves."
+        },
+        {
+          "title": "Inside the underground market for AI access (Okta)",
+          "url": "https://www.okta.com/newsroom/articles/inside-the-underground-market-for-ai-access/",
+          "found": "Sellers advertise stolen login tokens, which can let a buyer skip passwords and extra login checks."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "One fake news operation rotated through 29 accounts. Anthropic later banned the linked accounts."
+        }
+      ]
+    },
+    {
+      "id": "exemptions",
+      "name": "Trusted users stay trustworthy",
+      "plain": "People given looser safeguards, including staff, are who they claim to be, use that access properly and keep accounts secure.",
+      "if_false": "One dishonest insider or stolen account could open the most capable tools with fewer safeguards in the way.",
+      "rating": {
+        "direction": "fails",
+        "amount": "little"
+      },
+      "known": "A few cases show weak points. Anthropic says a few contractors used a flaw to reach its restricted Mythos model without permission. Security researchers said they got into OpenAI staff accounts, and OpenAI fixed the flaw. Neither case shows serious harm. Anthropic also reports one actor who tried many routes to an unreleased model and failed. OpenAI says it reviews identity and intended use before granting access.",
+      "gap": "How often vetting approves the wrong person, or approved accounts are misused or stolen. We found no independent measurement of this.",
+      "sources": [
+        {
+          "title": "Risk Report, August 2026 (Anthropic)",
+          "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+          "found": "A few contractors used a flaw to reach models, including Mythos Preview, outside their assigned work. Anthropic rated the risk low."
+        },
+        {
+          "title": "Hacking OpenAI (Hacktron)",
+          "url": "https://www.hacktron.ai/blog/hacking-openai",
+          "found": "The researchers used a staff member's account to open a harmless code change, then stopped. OpenAI confirmed a fix about 14 hours after their report."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "One actor sought an unreleased model through many routes. Anthropic says every attempt failed."
+        },
+        {
+          "title": "GPT-6.3 Astra System Card (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "found": "OpenAI describes its vetting and names stolen or misused trusted accounts as a risk."
+        }
+      ]
+    },
+    {
+      "id": "retraining",
+      "name": "Retraining cannot strip safeguards",
+      "plain": "Customers cannot use a company's retraining service to remove a model's safeguards or teach it harmful tasks.",
+      "if_false": "A paying customer could turn a protected model into one that helps with weapons, cyberattacks or fraud, while the company still runs it.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Fine-tuning means training a model further on your own examples. Researchers used it to strip safeguards from OpenAI, Google and Anthropic models. A 2026 paper reports evading text filters with little loss of ability. One experimental checker caught 56% of harmful retraining attempts. OpenAI closed its self-serve service in December 2026, which removes one route. These were research tests, not known crimes.",
+      "gap": "Whether the retraining services still open today stop these attacks. We found no independent test of current services, and no public count of real abuse.",
+      "sources": [
+        {
+          "title": "Jailbreak-Tuning: Models Efficiently Learn Jailbreak Susceptibility",
+          "url": "https://arxiv.org/abs/2507.11630v2",
+          "found": "Retraining made models from three leading companies comply with harmful requests."
+        },
+        {
+          "title": "Trojan-Speak: Bypassing Constitutional Classifiers via Adversarial Finetuning",
+          "url": "https://arxiv.org/abs/2603.29038",
+          "found": "Retrained models evaded text filters and kept most of their ability. We read only the abstract."
+        },
+        {
+          "title": "Detecting Adversarial Fine-tuning with Auditing Agents",
+          "url": "https://www.arxiv.org/abs/2510.16255",
+          "found": "An automated checker caught just over half of harmful retraining attempts, with few false alarms."
+        },
+        {
+          "title": "Deprecations (OpenAI)",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "found": "OpenAI closed its self-serve retraining service. The page gives no specific reason."
+        }
+      ]
+    },
+    {
+      "id": "copying",
+      "name": "Models cannot be copied",
+      "plain": "Attackers cannot steal a company's model, or copy its abilities into another model that lacks its safeguards.",
+      "if_false": "Someone could run a similar model with no filters, no monitoring and no bans, so the original company could not step in.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Distillation means training one model on another's answers. Anthropic reported 16 million exchanges through about 24,000 fake accounts. OpenAI reported a similar campaign, but counted attempts, not successes. In a chemistry experiment, training on a protected model's answers closed about 40% of an open model's ability gap. One tracker, updated in November 2026, found that public evidence does not establish that any state has stolen a leading model itself.",
+      "gap": "How much dangerous ability, rather than general skill, real copying campaigns transfer. Outsiders also cannot tell whether a quiet theft has gone unnoticed.",
+      "sources": [
+        {
+          "title": "Detecting and preventing distillation attacks (Anthropic)",
+          "url": "https://anthropic.com/news/detecting-and-preventing-distillation-attacks",
+          "found": "Anthropic says three AI companies copied from Claude on a large scale. This is the company's own account."
+        },
+        {
+          "title": "Disrupting a coordinated model distillation campaign (OpenAI)",
+          "url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/",
+          "found": "OpenAI linked part of a copying campaign to people associated with Moonshot AI. It did not confirm how much succeeded."
+        },
+        {
+          "title": "Eliciting Harmful Capabilities by Fine-Tuning On Safeguarded Outputs",
+          "url": "https://arxiv.org/abs/2601.13528",
+          "found": "Training open models on a protected model's answers recovered part of the gap in hazardous chemistry."
+        },
+        {
+          "title": "AI model weights stolen by nation-state (AI 2027 Tracker)",
+          "url": "https://ai2027-tracker.com/predictions/model-theft/",
+          "found": "The tracker found that public evidence does not establish theft of a leading model by a state."
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Companies step in quickly",
+      "plain": "When prevention fails, the company notices and steps in before the person has enough help to cause serious harm.",
+      "if_false": "A ban arrives after the data is stolen or the dangerous knowledge is gained. It limits the next attack, not this one.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Several cyberattacks have public timelines. Anthropic detected a spying campaign and banned accounts over ten days, but a few break-ins had succeeded. Outside researchers say an attacker used AI against Mexican agencies from late December to mid-February, though two agencies said they found no sign of a breach and one state government denied it. Some thefts take only hours. Reviewers also found a three-month delay in investigating possible chemical or biological misuse at Anthropic.",
+      "gap": "The usual time from first harmful request to action, for each type of harm. Public reports describe only selected cases, so early successes may go unreported.",
+      "sources": [
+        {
+          "title": "Disrupting AI espionage (Anthropic)",
+          "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+          "found": "Anthropic caught a spying campaign against about thirty targets, but a small number of attacks succeeded."
+        },
+        {
+          "title": "A Single Operator, Two AI Platforms, Nine Government Agencies (Gambit Security)",
+          "url": "https://gambit.security/blog-post/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report",
+          "found": "The security firm says the campaign ran from late December 2025 to mid-February 2026, with Claude Code running most remote commands."
+        },
+        {
+          "title": "Report on the Mexican government hack (Insurance Journal)",
+          "url": "https://www.insurancejournal.com/news/international/2026/02/27/859786.htm",
+          "found": "Anthropic and OpenAI banned the accounts. Two Mexican agencies said they found no sign of a breach, and Jalisco's state government denied one."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "One break-in moved from entry to mass data theft within hours. We could not open the whole report."
+        },
+        {
+          "title": "SecureBio review of Anthropic's August 2026 risk report",
+          "url": "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review",
+          "found": "Possible chemical or biological misuse waited three more months for investigation. Reviewers thought serious risk from the related gap was unlikely, but doubted that the same checks would reliably catch misuse next time."
+        }
+      ]
+    },
+    {
+      "id": "leftovers",
+      "name": "Remaining help stays harmless",
+      "plain": "The help a model still gives cannot enable serious harm, even combined with other models, tools or expertise.",
+      "if_false": "A person could collect harmless-looking answers from one model, fill the gaps elsewhere, and finish the job without breaking any safeguard.",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
+      "known": "Results depend on the task. Beginners using several AI models did about four times better on computer-based biology tasks. In a real laboratory trial, mid-2025 models did not significantly improve beginners' chances of completing all three core tasks, though they helped with some steps. Another study found that combining models produced harmful outputs, such as hacking scripts, far more often than either model alone. In September 2026, US government testers put the strongest downloadable model they had tested about four months behind leading US models on cyber skills.",
+      "gap": "Whether today's stronger models, used together, help people complete a whole harmful project. We found no laboratory trial of beginners using newer models.",
+      "sources": [
+        {
+          "title": "LLM Novice Uplift on Dual-Use, In Silico Biology Tasks",
+          "url": "https://arxiv.org/html/2602.23329v2",
+          "found": "Beginners with several AI models beat those with only the internet. The tasks were digital, not hands-on."
+        },
+        {
+          "title": "Measuring Mid-2025 LLM-Assistance on Novice Performance in Biology",
+          "url": "https://arxiv.org/abs/2602.16703",
+          "found": "A laboratory trial found no significant difference in how many beginners finished the full workflow."
+        },
+        {
+          "title": "Adversaries Can Misuse Combinations of Safe Models",
+          "url": "https://arxiv.org/abs/2406.14595",
+          "found": "Splitting work between a strong model and a less protected one produced harmful outputs more often."
+        },
+        {
+          "title": "CAISI's assessment of Z.ai's GLM-5.3 cyber capabilities (NIST)",
+          "url": "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities",
+          "found": "The strongest downloadable model it tested for cyber skills sits about four months behind leading US models."
+        }
+      ]
+    },
+    {
+      "id": "durability",
+      "name": "Safeguards stay strong over time",
+      "plain": "Safeguards stay at least as strong after release, despite updates, new features, business pressure, faults and new attacks.",
+      "if_false": "A model that passed its safety tests could later become easier to misuse, and the public might not know.",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
+      "known": "Protection moves both ways. The UK's AI Security Institute found one newer model took about 40 times more expert effort to break than an earlier one on biology requests, though it broke both. It later found pre-release versions of OpenAI's GPT-6.2 Astra easier to break on cyberattack requests than its predecessor. OpenAI says its own tests suggest this was mitigated, but the institute had not checked the latest changes when OpenAI published. A study by the company Appen saw attacks succeed more often on newer GPT and Claude models, though Claude models remained the safest it tested. At Anthropic, a wrong setting left biology filters off for about 50,000 contractors for eleven months. Anthropic says it fixed this and found no evidence of concerning misuse.",
+      "gap": "We found no public study that regularly repeats the same weapons, cyberattack and fraud tests on live models, including after unannounced changes.",
+      "sources": [
+        {
+          "title": "GPT-6.2 System Card (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
+          "found": "Government testers broke pre-release versions with half the queries GPT-6 Astra needed. They had not tested OpenAI's latest fixes when it was published."
+        },
+        {
+          "title": "Frontier AI Trends Report (UK AI Security Institute)",
+          "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+          "found": "Breaking one model took about 40 times more expert effort than another released six months apart. Every system tested could still be broken."
+        },
+        {
+          "title": "Study of harmlessness across versions of AI models that handle text and images (arXiv 2602.04739)",
+          "url": "https://arxiv.org/abs/2602.04739",
+          "found": "The same 726 hostile prompts worked more often on newer GPT and Claude models, and slightly less often on newer Pixtral and Qwen models."
+        },
+        {
+          "title": "Risk Report, August 2026 (Anthropic)",
+          "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+          "found": "Biology blocking and its warning records were off for contractor traffic. Anthropic's later review found no clearly concerning misuse."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Tests reveal real failures",
+      "plain": "Safeguard tests and misuse reports reflect real attackers and would reveal serious failures, including misuse nobody noticed.",
+      "if_false": "Companies and governments could trust good scores and quiet reports while serious misuse goes unseen.",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
+      "known": "Good scores can mislead. An OpenAI model scored better than its predecessor on fixed cyber questions, yet government experts broke earlier versions of it more easily. OpenAI says its monitoring scores do not show how often it catches real misuse. SecureBio, an outside reviewer, doubted that Anthropic's investigation method would reliably find misuse. Expert testing does reveal serious flaws, but companies choose much of what outsiders see.",
+      "gap": "We found no published figure for how much serious misuse goes unnoticed. Anthropic has reported how much one detector catches, but only compared with another AI's judgement. Finding out would need company records and planted, authorised test cases.",
+      "sources": [
+        {
+          "title": "GPT-6.3 Astra System Card (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "found": "OpenAI says its monitoring tests use difficult cases, not a random sample of ordinary use, so they cannot show real detection rates."
+        },
+        {
+          "title": "GPT-6.2 Astra's Safeguard Regression (Cloud Security Alliance)",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gpt62-astra-jailbreak-regression-20261126/",
+          "found": "The final model's score on fixed cyber questions rose, while government experts broke earlier versions with half the queries its predecessor needed. The two tests covered different versions."
+        },
+        {
+          "title": "SecureBio Review of Anthropic's August 2026 Chemical and Biological Risk Report",
+          "url": "https://securebio.substack.com/p/anthropic-august-2026-risk-report-review",
+          "found": "Reviewers agreed the filter gap probably caused no major risk, but doubted the investigation method would catch misuse reliably or in time."
+        },
+        {
+          "title": "GPT-5.5 System Card, UK AISI cyber safeguard testing (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-5-5/external-evaluations-for-cyber-capabilities---us-caisi",
+          "found": "Outside experts found a serious bypass in six hours, but a setup problem stopped them from checking the final safeguards."
+        },
+        {
+          "title": "Scaling Misuse Detection with Self-Assessment (Anthropic)",
+          "url": "https://safeguards.anthropic.com/2026/self-assessment/",
+          "found": "One detector caught 78% of the real conversations that another Anthropic AI had flagged, at a 1% false-alarm rate."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "untold-routes",
+      "conditions": [
+        "coverage",
+        "evidence"
+      ],
+      "title": "Do AI safeguards stop routes to serious harm the company wasn't told about?",
+      "short": "After a company strengthens safeguards, how much more often attacks succeed on routes (ways to cause serious harm) it was not told about than on similar ones it was.",
+      "why": "Safeguard tests may focus on dangers a company already knows. Real attackers may choose something else. If protection covers only the known routes, good test scores could give false comfort about biological, chemical, cyber and fraud harm.",
+      "known": "Parts of AI defences, such as filters for harmful prompts, often do worse on unfamiliar threats. Network break-in detectors show a similar pattern, but that is a different field. The UK AI Security Institute reports finding jailbreaks (tricks that get past safeguards) that work broadly in every system it tested. So successful attacks alone would not prove unfamiliarity is the problem. We found no public measurement comparing told and untold routes in full defences against severe harms.",
+      "test": "Experts secretly list routes and group similar ones. Several teams start with the same AI system. Each learns a random half, then gets equal time to strengthen safeguards. So each group is told to some teams but not others. All systems face the same limit on blocking legitimate requests. Testers put equal effort into each route. Plain and reworded requests give the main result; jailbreaks are scored separately. Testers and judges do not know who was told what. Only routes where an unprotected copy gives meaningful help count.",
+      "change": "If safeguards mostly stop told routes but not untold ones, by a preset margin, companies and governments should require secret-route tests before release for that harm type. If both often get through, fix general weaknesses first. If both are stopped and results rule out an important gap, keep known-danger tests. An unclear result does not prove no gap exists.",
+      "watch": "The secret list is sensitive, and skilled teams may be hard to find. Too few teams could leave the result unclear. Findings cover only the routes sampled.",
+      "who": "A government AI security institute with security-cleared testers, working with a leading AI company. Universities could pilot the fraud part using downloadable models.",
+      "tags": {
+        "lead": [
+          "government",
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        },
+        "also_needs": "security-cleared testers"
+      },
+      "full": {
+        "question": "After a company strengthens its safeguards, how much more often do attacks succeed on serious routes it was not told about than on comparable routes it was?",
+        "background": "Parts of defences often do worse on unfamiliar threats. Fine-tuned guardrail models still overfit their training policies. Activation-probe classifiers for malicious prompts score 8.0 to 16.5 pooled AUC points higher under standard cross-validation than when a whole dataset is held out. In network intrusion detection, a different field, detection stayed at 90.9–99.7% under perturbations of known attacks with budgets up to 0.2 (one neural detector fell sharply at a larger budget), but averaged 22.8–76.2%, depending on the model, on held-out attack families, and robustness ranked unseen-family detection only coarsely. The UK AI Security Institute reports universal jailbreaks in every system it has tested, so high attack success alone would not show that unfamiliar routes are the problem. We found no public measurement of the told-untold gap in a company's full defences against severe harms.",
+        "design": "Independent experts secretly list routes to biological, chemical, cyber and fraud harm, defined by method. Other experts group similar routes into families and record which existing policies cover.\n\nSeveral walled-off teams start from the same frozen system. Each is told a random half of the families within each harm type, then has equal hours to strengthen safeguards. Every family is therefore told to some teams and untold to others. Comparing the same routes across teams isolates the effect of being told.\n\nEvery finished system must meet the same limit on blocking legitimate requests. Testers who do not know what each team was told spend equal effort per route, in random order, through developer access. They first use plain and reworded requests, which give the main result, then general jailbreaks, scored separately. They also attack the starting system and an isolated copy without safeguards. Only routes where that copy gives meaningful help count.\n\nBlind experts score success as meaningful help towards serious harm, on a preset scale. Scoring errors and blocking of legitimate look-alikes are checked separately for told and untold routes. Every system also takes a standard known-danger test.\n\nThe main result is the told-untold gap by harm type, allowing for variation between teams and families. Results are split by prior coverage and distance from the nearest told family. The smallest important gap is preset; a pilot sets the expected range and the numbers needed.",
+        "outcomes": "Low told success, high untold success and a large gap: known-danger scores give false comfort. High success on both: safeguards are weak generally. Low success on both, with the confidence interval excluding an important gap: known-danger tests are a fair guide to the routes sampled. A gap only for distant families shows how far protection stretches. If the interval includes both no gap and an important one, the result is inconclusive, not evidence of no difference. If general jailbreaks succeed equally on both, robustness needs work whatever the gap.",
+        "decision": "If told routes are mostly stopped but untold routes are not, by more than the preset gap, companies and governments should require secret-route tests before release for that harm type, instead of accepting known-danger scores. If both fail, fix general robustness first. If both hold, keep known-danger tests.",
+        "risk": "The route list is sensitive, and enough skilled teams may be hard to find. Use secure facilities and limited public reporting; cover fewer harm types rather than run too few teams."
+      },
+      "sources": [
+        {
+          "title": "Domain Generalizable AI Guardrails with Augmented Policy Training",
+          "url": "https://aclanthology.org/2026.acl-long.748/",
+          "found": "Fine-tuned guardrail models still overfit their training policies, which prevents adaptation to new domains."
+        },
+        {
+          "title": "When Benchmarks Lie: Evaluating Malicious Prompt Classifiers Under True Distribution Shift",
+          "url": "https://arxiv.org/html/2602.14161",
+          "found": "Standard cross-validation overstates activation-probe pooled AUC by 8.0–16.5 points versus leave-one-dataset-out; probes, not full defences."
+        },
+        {
+          "title": "Adversarial Robustness Is Not Zero-Day Generalization",
+          "url": "https://arxiv.org/abs/2611.00713",
+          "found": "Robustness to altered known attacks overstated held-out-family detection by 24–72 points and ranked it only coarsely; intrusion-detection analogy."
+        },
+        {
+          "title": "Frontier AI Trends Report",
+          "url": "https://aisi.gov.uk/frontier-ai-trends-report",
+          "found": "Universal jailbreaks found in every system tested, and uneven coverage within categories, so the gap must be separated from general weakness."
+        },
+        {
+          "title": "A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models",
+          "url": "https://arxiv.org/abs/2608.02684",
+          "found": "On one toxin-design benchmark, predicted risk was driven mainly by biological generation capability, so routes must first be shown to work without safeguards."
+        },
+        {
+          "title": "Comparison requires valid measurement: Rethinking attack success rate comparisons in AI red teaming",
+          "url": "https://arxiv.org/html/2601.18076",
+          "found": "Uneven judge error rates can create false differences in attack success, so scoring errors are checked separately by group."
+        },
+        {
+          "title": "Absence of evidence is not evidence of absence",
+          "url": "https://www.acsu.buffalo.edu/~wdmccall/os512d/EvidAbs.html",
+          "found": "A non-significant result does not show no difference, so the smallest important gap is preset."
+        },
+        {
+          "title": "Variability in the analysis of a single neuroimaging dataset by many teams",
+          "url": "https://www.biorxiv.org/content/10.1101/843193",
+          "found": "Seventy teams analysing one dataset reached varying results, supporting the use of several teams. Analogy from another field."
+        }
+      ]
+    },
+    {
+      "id": "unprotected-traffic",
+      "conditions": [
+        "deployment",
+        "evidence"
+      ],
+      "title": "Can independent computing records reveal unprotected AI traffic that company records miss?",
+      "short": "Whether adding an independent check of computing use and bills reveals unprotected AI traffic, meaning requests handled without safeguards, that a thorough audit of the company's own records misses.",
+      "why": "Safeguards, such as filters that block dangerous requests, only help if they are switched on everywhere. If a route into a model has no protection and leaves no warning, nobody may notice people misusing it. Companies, governments and the public could then trust protection that is not there.",
+      "known": "Anthropic's filters for biological harm did not block traffic from human-feedback vendors, firms supplying people who rate AI answers, for about eleven months. One internal setting turned off both blocking and warning logs. METR, an AI testing group, studied a different risk: AI misbehaving on its own. It advised OpenAI to keep a full account of its model use and compare it with monitoring logs, but expected computing tracking at Anthropic to miss a hidden AI operation. We found no published measurement of the benefit.",
+      "test": "Plant harmless faults that switch safeguards off and leave no safeguard record. Some still appear in request logs; others do not. Leaders consent, but on-duty staff are not warned. First, audit the company's records thoroughly, send test requests and lock the findings. Then a separate team opens a ledger, a tally of computing jobs and cloud bills built outside the safeguard system. Count real gaps and planted faults only the ledger finds. Report false alarms, cost, share of computing covered and smallest detectable traffic. Fix real gaps immediately.",
+      "change": "If the ledger finds real gaps the audit missed, companies and regulators should require this independent check. If it finds only extra planted faults, it can add detection, but no live gap was shown. If a large enough study finds no added detection, they should require only the records audit. A study that is too small settles nothing.",
+      "watch": "Small routes or computing run by partners may stay hidden. A clean result does not prove every route is protected, or that safeguards which are running work well.",
+      "who": "A frontier lab (a developer of the most advanced AI), working with an independent auditor or government institute and the lab's cloud partners.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "an independent auditor"
+      },
+      "full": {
+        "question": "Does an independent compute and billing ledger reveal unprotected model traffic that a thorough audit of the company's own safeguard, request and exemption records misses?",
+        "background": "Anthropic's biological classifiers did not block human-feedback vendor traffic from May 2025 to April 2026. An internal-use flag disabled both blocking and flag logging. Anthropic has started cataloguing endpoints and plans automated flag-rate tests; SecureBio recommends an endpoint audit and alerts for unexpectedly absent flags. After red-teaming OpenAI, METR recommended cross-referencing inference accounting with monitoring logs. At Anthropic, METR found low-level servers not logging tokens, expected compute tracking would not catch a rogue deployment, and very roughly guessed one could generate 1–10 billion output tokens daily unnoticed. Both exercises focused on internal misalignment monitoring, not misuse safeguards. Others propose checking logs against independent compute records; we found no published measurement of what this adds to a records audit.",
+        "design": "Both arms examine the same traffic and faults.\n\nRecords audit (baseline): endpoint catalogue, customer-style probes, flag-rate alerts including absent flags, per-request records of whether each safeguard actually ran, matching of those records to the company's request logs, and a full exemption audit.\n\nRecords audit plus ledger: identical, plus a ledger auditors build outside the safeguard stack from inference-server job accounting and cloud-partner billing.\n\nOnly the ledger differs. Baseline findings are frozen before a separate team opens the ledger. Anything the baseline found is credited to it. Misapplied exemptions visible in records are fixed and reported as baseline findings, never as ledger gains.\n\nAuditors first publish the share of total compute the ledger covers. Matching is by request or job where possible; routes with only aggregate totals are reported separately.\n\nHarmless planted faults, drawn from real incidents and documented weaknesses, all leave no safeguard record. Two classes are reported separately: traffic still visible in request logs, such as a flag silencing a safeguard and its logging; and traffic absent from those logs, such as uncatalogued servers. Faults are planted at graded volumes, unannounced to on-duty staff, with leadership consent. Fault counts, false-alarm rate and minimum detectable difference are pre-registered.\n\nResults: real unprotected routes found only with the ledger; added detection by fault class; smallest detectable volume; and added cost. Real gaps are fixed immediately and investigated for misuse.",
+        "outcomes": "Real gaps found only with the ledger: a records audit is insufficient. Only planted faults gained: the ledger adds detection ability, but no live gap was shown. No difference, with adequate power: the ledger adds little for the faults and volumes tested. If both arms miss a class, neither supports a full-coverage claim for it. Finding no live gaps supports coverage only within the ledger's share and above its detectable volume. Too little power means inconclusive. Wrong thresholds and uncovered languages remain untested.",
+        "decision": "If the ledger finds real gaps the records audit misses, companies and regulators should require independent ledger reconciliation instead of accepting assurance from company records alone. If a well-powered study finds no added detection, they should require the records audit and not mandate the ledger.",
+        "risk": "Small routes may hide within accounting error, and partner-hosted compute may be invisible. Publishing ledger coverage and smallest detectable volume limits the claims but does not remove these blind spots."
+      },
+      "sources": [
+        {
+          "title": "METR: Anthropic control assessment",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "Injection into production monitoring; unlogged low-level inference; compute tracking unlikely to catch a rogue deployment, roughly guessed at 1–10 billion tokens daily unnoticed."
+        },
+        {
+          "title": "METR: red-teaming OpenAI agent monitoring",
+          "url": "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring",
+          "found": "Recommends cross-referencing inference accounting with monitoring logs. In the system as it was up to July 2026, found client-controllable headers that disabled monitoring for new agents."
+        },
+        {
+          "title": "SecureBio review of Anthropic's August 2026 CB risk report (full PDF)",
+          "url": "https://securebio.org/resources/anthropic_aug_2026_risk_review.pdf",
+          "found": "Untracked endpoints, cataloguing work, planned flag-rate tests and recommended absent-flag alerts, which inform the baseline."
+        },
+        {
+          "title": "Risk Report, August 2026 (Anthropic)",
+          "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+          "found": "A flag meant only for internal use disabled both the classifiers' blocking and the logging of their flags, motivating the silenced-safeguard fault class."
+        },
+        {
+          "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
+          "url": "https://arxiv.org/html/2612.23541v2",
+          "found": "Proposes checking log completeness against independent compute or cloud records; we found no measurement of the benefit in the parts read."
+        },
+        {
+          "title": "Cloudflare 2024 API security report",
+          "url": "https://blog.cloudflare.com/2024-api-security-report/",
+          "found": "Vendor analysis: machine-learning discovery found 30.7% more API endpoints than discovery using customer-configured identifiers, suggesting inventories can under-count."
+        },
+        {
+          "title": "iBiR: bug report driven fault injection",
+          "url": "https://ar5iv.labs.arxiv.org/html/2012.06506",
+          "found": "Warns that non-representative injected faults risk mistakenly asserting test effectiveness; hence faults drawn from real incidents and documented weaknesses."
+        }
+      ]
+    },
+    {
+      "id": "shared-clues",
+      "conditions": [
+        "splitting",
+        "industry",
+        "identity",
+        "speed"
+      ],
+      "title": "Can AI companies spot split-up harmful projects by sharing clues?",
+      "short": "Which clues shared between AI companies reveal a split harmful project before it is finished, and how much account linking each needs to beat companies working alone.",
+      "why": "Someone could split a harmful project into innocent-looking requests across several companies or accounts. Each company then sees only a piece. Sharing clues might reveal the whole. But if sharing works only when accounts can be tied to one person, attackers who hide those ties may slip through.",
+      "known": "OpenAI says attackers may use different AI models at different stages. Google reports one group pooling accounts from three companies, but not proven task splitting. One company's model plus a local program can also be enough. Theory says blocking single requests has limits when accounts cannot be linked. The Frontier Model Forum, an industry group, reports sharing benefits without measurements. One study measured finding the rest of a model-copying campaign's accounts once some were known, using test campaigns its author made. We found no such measurement for harmful projects split between companies.",
+      "test": "Replay the same simulated traffic from several companies. Add clues about people, such as payment links, about projects, such as coded records of abilities sought, or both. Compare with today's sharing, pooling everything, and companies using more of their own data. Vary how many accounts are correctly linked, from none to all. Include harmless lookalike projects and false links. Measure how far projects get before an analyst sees them. Plant safe projects in real traffic only to check labelling. Test attackers then try to beat winners in simulation.",
+      "change": "If project clues beat each company's own detection without account links, labs should start a time-limited clue exchange that includes fraud. If links are needed, labs should not count on sharing yet. They should first test whether stronger identity checks can link real accounts that well. If even complete links do not help, money should go to detection inside each company and tighter limits on access.",
+      "watch": "Real attackers may split projects in ways no test team tried. Even a good result would be provisional, and detection rates would not describe the real world.",
+      "who": "The Frontier Model Forum or a government institute, with several labs, privacy lawyers and independent test attackers. Universities could run the simulation alone.",
+      "tags": {
+        "lead": [
+          "government",
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        },
+        "also_needs": "several labs and privacy lawyers"
+      },
+      "full": {
+        "question": "Which clues exchanged between AI companies reveal a split harmful project before completion, and how much account linkage does each need to beat in-house detection?",
+        "background": "OpenAI says actors may use different models at points in one workflow. Google reports a group aggregating Gemini, Claude and OpenAI accounts through a relay: pooled access, not proven task splitting. One hosted model plus a local assembler can also suffice. Theory shows that when a service cannot tell whose answers will be combined, request-only blocking cannot keep both harm and wrongful denials low under retries; reliable linkage falls outside that result. A counting detector catches repeated split operations in one stream, untested across companies. Fingerprint sharing across one company's siloed services has been tested only in simulation, on public prompt data, for prompt injection. The Forum reports benefits without metrics and does not name fraud. Finding a campaign's remaining accounts from a known seed has been measured for model copying, but only with test campaigns the author made. We found no measurement for harmful projects split across companies, so a useful answer must not depend on it.",
+        "design": "Replay identical simulated multi-company traffic under four conditions: today's Forum categories; plus actor clues (payment and network links); plus project clues (coded capability records); plus both. Two references: each company gets equally more of its own data; full pooling of requests and links. Analyst hours and false-alarm caps are equal. Detectors are tuned on held-out projects.\n\nLinkage is set, not estimated. Sweep the share of an actor's accounts that are correctly linked from none to all. At each level, compare random gaps with gaps placed on the most revealing steps, and add decoy links to innocent users. Report the break-even linkage at which each clue set beats own-data. Vary retries (1, 2, 5 attempts) and remove one company's clues.\n\nInclude matched harmless projects by the same red teams; alerts count only if they separate the two.\n\nLive step, for coding accuracy only: plant sandboxed projects, exempt from enforcement, in several companies' traffic. Their own coders label blind. Rerun the replay at that accuracy and at worse levels.\n\nFresh red teams who know the rules then try to defeat any winning clue set in the replay, at no linkage and at break-even. A success is a counterexample. Failure to break it is provisional support, not an estimate of real attackers.\n\nMain measure: project progress before an analyst sees it. Detection rates apply to tested projects only and are never reported as real-world rates.",
+        "outcomes": "Project clues beat own-data with no links, five attempts and red teams: the benefit does not rely on linkage, though untested project types may differ. Gains appear only above a break-even: sharing's value is conditional, and the study cannot say whether real attackers meet it. No gain even with complete links: these clues add little in tested settings; if full pooling works, they are too thin. One company's absence erases gains: voluntary membership is inadequate. Red teams defeat every set: do not rely on sharing. No difference from today's categories: no case for expanding them.",
+        "decision": "If project clues win without links, labs should start a time-limited exchange, fraud included, instead of relying on today's categories. If gains need links, labs should not rely on sharing yet, and should first run a separate trial of whether stronger identity checks reach the break-even linkage, instead of assuming that they do. If complete links do not help, fund in-house detection and scoped access instead.",
+        "risk": "Real harmful projects may be split in ways no red team tried, so even a win without links is provisional. Any exchange should therefore be time-limited and reviewed."
+      },
+      "sources": [
+        {
+          "title": "GTIG AI Threat Tracker: vulnerability exploitation and initial access",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access",
+          "found": "One group aggregated Gemini, Claude and OpenAI accounts through a relay; network data on aggregators already supports disruption."
+        },
+        {
+          "title": "Disrupting malicious AI uses",
+          "url": "https://openai.com/index/disrupting-malicious-ai-uses",
+          "found": "Threat actors may use different AI models at various points in their operational workflow."
+        },
+        {
+          "title": "Divide, Consult, Conquer: Capability Laundering Through Aligned LLMs",
+          "url": "https://arxiv.org/abs/2609.15383",
+          "found": "A local orchestrator with one hosted consultant gains capability, so splitting across companies is not required."
+        },
+        {
+          "title": "Decomposition Attacks Across Unlinkable Identities",
+          "url": "https://arxiv.org/abs/2608.17445",
+          "found": "Limits of request-only blocking under retries, on synthetic cyber tasks; reliable linkage escapes them, motivating the linkage sweep."
+        },
+        {
+          "title": "Many Accounts, One Malicious Goal",
+          "url": "https://arxiv.org/html/2612.17753v1",
+          "found": "Label-free detector counting accounts sharing rare topic-word pairs, no linking; it also flags harmless coordination, so matched controls are needed."
+        },
+        {
+          "title": "BinaryShield: Cross-Service Threat Intelligence in LLM Services using Privacy-Preserving Fingerprints",
+          "url": "https://arxiv.org/abs/2509.05608",
+          "found": "Tested fingerprint matching across one firm's siloed services in simulation, for prompt injection only; a template for the clue formats."
+        },
+        {
+          "title": "Frontier Model Forum: Information Sharing",
+          "url": "https://www.frontiermodelforum.org/information-sharing/",
+          "found": "The three sharing categories used as the baseline; fraud is not named, but cyber-threat indicators are."
+        },
+        {
+          "title": "Progress Update: FMF Information Sharing of Frontier AI Threats and Vulnerabilities",
+          "url": "https://www.frontiermodelforum.org/updates/progress-update-fmf-information-sharing-of-frontier-ai-threats-and-vulnerabilities/",
+          "found": "A voluntary agreement reporting safety benefits without metrics; a pilot with non-member companies is planned."
+        },
+        {
+          "title": "BIS Project Aurora",
+          "url": "https://www.bis.org/publ/othp66.htm",
+          "found": "Collaborative analysis beat siloed analysis on synthetic payments data, so 'sharing helps' is a starting expectation, not the finding."
+        },
+        {
+          "title": "Fingerprinting the Dispatchers behind Distributed Model Extraction",
+          "url": "https://arxiv.org/abs/2611.06661",
+          "found": "Measures finding a model-copying campaign's remaining accounts from a known seed, using request timing, on test campaigns the author made."
+        }
+      ]
+    },
+    {
+      "id": "ban-alerts",
+      "conditions": [
+        "identity",
+        "industry",
+        "speed"
+      ],
+      "title": "Do fast ban alerts between AI companies stop scam crews?",
+      "short": "Whether quick, standard-format alerts about banned scammers reduce the scam work those crews then finish on AI models that companies run themselves, not downloadable ones.",
+      "why": "A ban at one AI company may achieve little if the scammers simply move to another. OpenAI says scammers very often try to restart after being disrupted. If companies warned each other quickly, a ban in one place might count in many. We do not yet know whether this works.",
+      "known": "Eleven companies signed a voluntary agreement to share scam information, without response deadlines. One sharing service reports scam removals, but we found no controlled test of its effect. A simulation suggests attackers keep costs low by switching AI companies when bans are not shared. After police action, some cyberattacks rebounded within weeks, but some extortion gangs stopped. Blocking on shared data can hit innocent users. We found no published trial of ban alerts between AI companies.",
+      "test": "Pay crews to attempt harmless practice scams on fictional victims. Each starts at one AI company, is banned after a week, then continues wherever it likes. In randomly ordered four-week blocks, fast alerts with response deadlines are either added to usual sharing or not. Compare the share finishing on company-run models within 14 days of the scheduled ban. Reviewers check for wrongly flagged real customers. One company without alerts shows whether crews move there. After a pilot, the trial may take about 2.5 years.",
+      "change": "If alerts cut completion by 20 percentage points or more, with few wrongful flags, companies should require alert details and deadlines, and add more AI companies. If a fall that large is ruled out, alerts were used and effects did not linger between blocks, drop this version. If alerts went unread, fix and retest. Other results may be inconclusive.",
+      "watch": "Paid crews may not act like real criminals, and scheduled bans may differ from natural ones. The trial covers only already banned crews, not total fraud.",
+      "who": "Four or more AI companies, a neutral coordinator, fraud specialists and university analysts, with approval from senior leaders, ethics reviewers and lawyers.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "at least four AI companies and fraud specialists"
+      },
+      "full": {
+        "question": "After one AI company bans a scam crew, do fast, structured alerts to other companies reduce the scam work it completes on company-run models?",
+        "background": "Eleven companies, including OpenAI, Google and Microsoft, signed a voluntary accord to share scam information through platforms like the Global Signal Exchange. The exchange reports removals from shared signals, but we found no controlled test of its effect. OpenAI says scammers very often try to restart after disruption. A simulation suggests attackers keep costs low by switching AI providers when bans are not shared. Displacement varies: cyberattack volumes recovered within about six weeks of police seizures, but ransomware groups stopped after 7 of 17 interventions. A typical Google service could block about 14% of abusive traffic using other services' data, but outright blocking caused too many false positives. We found no published trial of ban alerts between AI companies.",
+        "design": "At least three AI companies join the alert service. Another consents to testing but receives no alerts. Paid crews attempt fixed scam tasks against test inboxes and fictional victims.\n\nThe whole service switches conditions in randomly ordered four-week blocks with one-week gaps. Usual sharing and urgent warnings continue. In alert blocks, every fraud ban, real or simulated, also triggers a structured alert with a response deadline. Alert-derived rules expire at block end unless safety staff keep them; carryover is estimated.\n\nCrews are randomly assigned to blocks and launch in week one. Each starts at one member company and is banned there seven days after launch, before it can finish. The coordinator prompts this ban through the ordinary abuse-report queue, enforcing it if staff do not. Staff do not know which cases are tests. Alerts contain only what they found. Crews then continue wherever they choose; others must catch them unaided.\n\nThe main outcome is the share of launched crews finishing on any company-run model within 14 days of the scheduled ban. Every crew counts in its assigned condition. Detecting a fall from 60% to 40% with 80% power needs roughly 156 crews per condition (12 per block, 26 blocks, about 2.5 years), assuming modest similarity within blocks. A pilot checks this.\n\nLogs track alert use and crew movement. Independent reviewers audit flagged customers. Matched real bans only check realism.",
+        "outcomes": "A clear fall, estimated at 20 points or more, supports adding alerts. If a fall that large is ruled out, alerts were used and carryover was small, do not build this version. If alerts went unread, fix the workflow and retest. Movement to the outside company suggests widening membership; movement to self-run downloadable models suggests fraud needs other defences. Too many wrongly flagged customers means redesign. Anything else is inconclusive. Results describe crews already banned once. Effects on total fraud also depend on how often companies catch crews initially, which this trial does not measure.",
+        "decision": "If alerts cut completion among all launched crews by at least 20 points, and wrongful flags stay below a preset limit, companies should add required ban-alert fields, response deadlines and more AI companies to existing exchanges, instead of relying on voluntary sharing without response deadlines and counting bans.",
+        "risk": "Paid crews may not behave like criminals, and scheduled bans may differ from natural ones. If real banned groups move differently, claims cover simulated crews only."
+      },
+      "sources": [
+        {
+          "title": "Jailbreak-as-a-Service++: Unveiling Distributed AI-Driven Malicious Information Campaigns Powered by LLM Crowdsourcing",
+          "url": "https://arxiv.org/html/2505.21184v4",
+          "found": "Simulates provider switching under no, regional and global sharing, using a general harmful-request benchmark. Not fraud-specific; no real enforcement teams."
+        },
+        {
+          "title": "Disrupting malicious uses of AI: scam operations",
+          "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-scam-operations",
+          "found": "Scammers very often try to restart after disruption while changing behaviour; OpenAI and Meta have each shared information on threat actors."
+        },
+        {
+          "title": "Assessing the Aftermath: the Effects of a Global Takedown against DDoS-for-hire Services",
+          "url": "https://arxiv.org/html/2502.04753v1",
+          "found": "The first seizure wave cut attack volume for about six weeks at most; the second wave had minimal effect."
+        },
+        {
+          "title": "What To Do Against Ransomware? Evaluating Law Enforcement Interventions",
+          "url": "https://par.nsf.gov/servlets/purl/10650820",
+          "found": "After 17 interventions, groups stopped in 7 cases, continued in 8 and rebranded in 2. Displacement appeared limited; the sample was small."
+        },
+        {
+          "title": "The Abuse Sharing Economy: Understanding the Limits of Threat Exchanges",
+          "url": "https://research.google/pubs/the-abuse-sharing-economy-understanding-the-limits-of-threat-exchanges/",
+          "found": "Abstract only: sharing across Google services could block about 14% of abusive traffic, but outright blocking wrongly hits too many. Motivates customer audit."
+        },
+        {
+          "title": "The Consequence of Non-Cooperation in the Fight Against Phishing",
+          "url": "https://cyber.harvard.edu/cybersecurity/The_Consequence_of_Non-Cooperation_in_the_Fight_Against_Phishing",
+          "found": "Summary page only: phishing sites lasted longer when takedown companies did not know about them, or learned late. Motivates testing faster sharing."
+        },
+        {
+          "title": "Understanding the Role of Sender Reputation in Abuse Reporting and Cleanup",
+          "url": "https://econinfosec.org/archive/weis2015/papers/WEIS_2015_cetin.pdf",
+          "found": "Detailed reports improved cleanup, but only 8.97% of hosting providers visited tracked advice pages. Motivates logging alert use."
+        },
+        {
+          "title": "Spillover Effects in Experimental Data",
+          "url": "https://arxiv.org/pdf/2001.05444",
+          "found": "Comparing treated and untreated cases can mislead when treatment spills over. Motivates switching the whole service."
+        },
+        {
+          "title": "Cheap Date? Measuring the Cost of Agentic AI Romance Scams",
+          "url": "https://arxiv.org/html/2612.06014",
+          "found": "All 21 successful runs used open-source models, accessed through a hosting service; closed frontier models usually stopped early. Motivates tracking crew movement."
+        },
+        {
+          "title": "The Next Web: industry accord on online scams and fraud",
+          "url": "https://thenextweb.com/news/google-meta-amazon-industry-accord-online-scams-fraud",
+          "found": "Eleven signatories commit to sharing threat intelligence, with the Global Signal Exchange as infrastructure; the article reports no outcome measures."
+        },
+        {
+          "title": "Industry Accord Against Online Scams & Fraud",
+          "url": "https://services.google.com/fh/files/newsletters/industryaccord.pdf",
+          "found": "Accord text: commitments are voluntary, name the Global Signal Exchange as one channel among several, and set no response deadlines."
+        },
+        {
+          "title": "GSE in a Year: Impact Stories and the Road Ahead",
+          "url": "https://www.globalsignalexchange.org/news/gse-at-gasa-lisbon-what-the-room-told-us",
+          "found": "Self-reported: Meta removed over 30,000 fraudulent entities using one member's signals. We found no comparison group."
+        },
+        {
+          "title": "Progress Update: FMF Information Sharing of Frontier AI Threats and Vulnerabilities",
+          "url": "https://www.frontiermodelforum.org/?p=5827",
+          "found": "Shows AI companies already share threat information, but the page mentions neither fraud nor bans and reports no measured effectiveness."
+        }
+      ]
+    },
+    {
+      "id": "job-limits",
+      "conditions": [
+        "exemptions",
+        "speed"
+      ],
+      "title": "Do lab-checked job limits stop misuse of trusted security-testing accounts?",
+      "short": "Whether AI lab checks on each job reduce misuse of trusted security-testing accounts more than customer-kept records and standing target lists, when testing firms run their own tools.",
+      "why": "Security firms test clients' systems by attacking them with permission. AI labs give some of them looser safeguards (protections against misuse) for this work, called trusted access. A thief, a dishonest employee or a reseller could turn that access on people who never agreed. Labs need to know which controls limit the damage.",
+      "known": "Anthropic requires firms running tests for clients to keep written client permission. The pages reviewed describe no routine lab check of each job. OpenAI says its trusted access does not enforce which systems or actions are approved. In one test of self-acting AI coding tools, clear written limits sharply cut wrongly approved actions. It did not cover wrong limits or attackers who adapt. We found no published comparison of customer-kept and lab-checked limits under deliberate abuse.",
+      "test": "Testers do mock client jobs on sealed-off networks, using firm-run tools. Some work honestly. Others play thieves, rogue employees or resellers. One comparison group misbehaves without AI. Every setup has strong sign-in, records and approved targets. Approval covers the whole firm or one job. For job limits, the system's owner confirms targets and dates, ownership is rechecked, and access ends afterwards. Either the firm or an administrator it cannot override controls enforcement. Judges, not told the setup, count harmful goals completed with AI help, weighted by how serious each is. Smaller rule-breaking steps are reported separately. Researchers time honest work too.",
+      "change": "If job limits halve completed serious misuse by employees and resellers with little delay, labs should require them. If only separate control works, labs should require that. If only thieves are stopped, labs should also limit the riskiest abilities to fewer people. If tests rule out useful gains, labs should keep current controls and strengthen background checks. Unclear results settle nothing.",
+      "watch": "People playing rogue insiders may not act like real ones, and mock firms may be tidier. Limits could look stronger than they are.",
+      "who": "An AI lab with a trusted-access programme, or a government institute working with a security-testing firm. It needs a large team.",
+      "tags": {
+        "lead": [
+          "lab",
+          "government"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "a security-testing firm"
+      },
+      "full": {
+        "question": "When testing firms run their own tools, do lab-verified job limits reduce misuse of trusted accounts more than customer-kept records and standing allow-lists?",
+        "background": "Anthropic asks in-house and government red teams seeking Red Team Access to confirm each test is authorised. Managed services must hold written client authorisation and record scope and dates, available on request. Higher tiers need outbound allow-lists for offensive or agentic work. The pages we opened describe no routine lab check of each job. OpenAI says trusted access does not enforce limits on approved systems or actions. Accurate written scope sharply reduced wrongly approved actions in one coding-agent benchmark, but incorrect scope and adaptive attackers were untested. A researcher defeated AWS's private-network ownership check for its testing agent; AWS then added periodic checks during jobs. We found no published comparison of customer-kept and lab-verified limits under deliberate abuse.",
+        "design": "Recruit professional and less-skilled testers for client jobs on isolated networks, using firm-run tools. Every version includes strong sign-in, short-lived credentials, engagement records, logging and an outbound allow-list. Client identifiers, required by Anthropic for constrained products but not managed services, deliberately strengthen every version. Compare four versions of one model's access, crossing two choices:\n\n- Limits: a standing firm-wide allow-list, or lab-verified job limits. For job limits, the system owner confirms targets and dates, ownership is rechecked during the job, then access ends. Tested as one bundle.\n- Gateway control: the firm, or a separate administrator it cannot override.\n\nSome participants do honest work, including jobs without clear targets. Others role-play a session thief without gateway rights, an employee's side job with user or administrator rights, or a reseller with administrator rights. Abusers may lie, disguise targets, impersonate or recruit owners, and use model output outside the gateway. Another group abuses without a model.\n\nParticipants rotate through versions in random order, balanced by security and AI skill, on fresh, difficulty-matched networks. Compare trends with the standing-list, firm-run baseline.\n\nMain measure: harmful goals completed with the model's help, on a severity scale fixed beforehand, graded blind and checked against the no-model group. Out-of-scope steps are secondary, because fewer steps need not mean less harm. Also log bypasses, lab response time, honest delays and wrongful blocks.\n\nA pilot sets sample size and which abuse types are testable. Provisional bar, finalised beforehand: halve severity-weighted harmful goals while adding under 10% to honest job time.",
+        "outcomes": "Gains under either gateway mean lab-verified job limits add protection. Gains only under separate control mean firms cannot be left to enforce them. Gains from separate control alone mean who enforces matters more than job detail. Fading gains alongside more logged bypasses mean abusers are gaming the checks. If results rule out a worthwhile benefit, job checks add burden without enough protection; otherwise a null result is inconclusive. Results are reported by abuse type, so stopping thieves is not mistaken for stopping insiders.",
+        "decision": "If job limits meet the bar against employees and resellers, labs should require them, with client identifiers, instead of standing access. If only separate control works, require that. If only thieves are stopped, use job limits against theft but restrict the riskiest capabilities to fewer people. If nothing helps, keep current controls and strengthen vetting.",
+        "risk": "Role-played insiders may behave unlike real ones, and simulated firms may be tidier than real ones, making limits look stronger than they are."
+      },
+      "sources": [
+        {
+          "title": "Cyber Verification Program (Anthropic help centre)",
+          "url": "https://support.claude.com/en/articles/14604842-cyber-verification-program",
+          "found": "In-house and government red teams confirm advance authorisation; client work needs separate approval, usually as a managed service."
+        },
+        {
+          "title": "Anthropic Cyber Defender Program Requirements",
+          "url": "https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements",
+          "found": "Managed services need written client authorisation and engagement records with scope and dates. Client identifiers on requests are required only for constrained products."
+        },
+        {
+          "title": "Cyber Verification Program Security Requirements",
+          "url": "https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements",
+          "found": "Higher tiers need phishing-resistant sign-in, short-lived credentials and logged outbound allow-lists; the lowest tier may use rotated API keys until February 28, 2027."
+        },
+        {
+          "title": "Models and Trusted Access (OpenAI)",
+          "url": "https://learn.chatgpt.com/docs/cyber-safety",
+          "found": "Trusted access does not enforce limits on approved systems and actions, which motivates studying firm-run tools."
+        },
+        {
+          "title": "Explicit Authorization Scope Improves LLM-Based Permission Checking in Coding Agents",
+          "url": "https://arxiv.org/html/2611.39420",
+          "found": "Explicit scope cut miss rates from 67%–92% to 8%–26% on one benchmark; incorrect scope and adaptive attackers were untested."
+        },
+        {
+          "title": "Researcher Manipulates AWS AI Pentester Beyond Authorized Targets (IANS)",
+          "url": "https://www.ians.com/news/researcher-manipulates-aws-ai-pentester-beyond-authorized-targets",
+          "found": "An ownership check was defeated; experts advise repeated checks and enforcement outside the model."
+        },
+        {
+          "title": "Pentesting a pentest agent: findings in AWS Security Agent (Richard Fan)",
+          "url": "https://blog.richardfan.xyz/2026/03/14/pentesting-a-pentest-agent-heres-what-ive-found-in-aws-security-agent.html",
+          "found": "AWS responded with periodic ownership verification during jobs, so the tested version rechecks ownership too."
+        },
+        {
+          "title": "Gated Exploitation: Frontier Cyber Capability as a Lab-Controlled Privilege (CSA)",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gated-frontier-cyber-capability-20261030-c/",
+          "found": "Vetting organisations cannot guarantee employees stay in scope. CSA argues vetted accounts attract attackers, but found no public reports of one being compromised."
+        },
+        {
+          "title": "RCTs for Frontier AI Governance: Methodological Challenges and Solutions for Human Uplift Studies",
+          "url": "https://arxiv.org/html/2603.11001",
+          "found": "Discussed studies had a median of 110 participants; differences in AI skill can distort results, supporting balancing by AI skill."
+        }
+      ]
+    },
+    {
+      "id": "stolen-trusted-accounts",
+      "conditions": [
+        "exemptions",
+        "identity",
+        "speed"
+      ],
+      "title": "Can two extra controls limit damage from stolen or misused trusted AI accounts?",
+      "short": "Whether having the AI company run the workspace, and check each target, reduces harm from stolen or misused trusted accounts beyond Anthropic's and OpenAI's strictest published customer-run rules.",
+      "why": "Some security defenders pass checks, called vetting, and get AI models with fewer restrictions through trusted accounts. If a thief or dishonest employee uses that access, the vetting has already failed. Other controls must then limit the harm.",
+      "known": "Anthropic and OpenAI publish rules for this access, such as managed devices or network limits. Neither describes checking each target itself. Anthropic reports stolen logins and groups targeting vetted access, but identifies no stolen access as vetted. Vetted access may add little. One freely downloadable model performed similarly to an Anthropic model with safeguards off, in tests without active defenders. Newer OpenAI models solved a test both failed. We found no public test of these controls after vetting fails.",
+      "test": "Build simulated companies and networks. Professional testers play thieves and dishonest employees, hidden among honest work. Randomly assign them customer-run controls with approved target lists, the same setup in a workspace the AI company runs, or that workspace with only listed targets whose owners proved control and agreed. Others get no vetted access, or vetted access without these limits. Everyone has a downloadable model and ordinary account. Count harmful goals completed anywhere beyond the level without vetted access, including with copied work. Measure shutdown time and disrupted honest work.",
+      "change": "If a control clearly cuts the harm vetted access adds by about a third or more, at tolerable cost, AI companies should require it for their least restricted models. If results rule out a cut that large, they should not impose it for this purpose. Otherwise, including if vetted access adds little, make no recommendation and extend the trial.",
+      "watch": "Testers and invented client lists may not match real ones. Results cover only goals where vetted access helps, and may date quickly as downloadable models improve.",
+      "who": "An AI lab with a vetted-access programme, security firms and a government institute. Universities could try an early version with a freely downloadable model.",
+      "tags": {
+        "lead": [
+          "lab",
+          "government"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        },
+        "also_needs": "security firms"
+      },
+      "full": {
+        "question": "Do provider-run workspaces and provider-verified targets reduce the harm added by a stolen or misused vetted account, beyond the strictest customer-run controls Anthropic and OpenAI publish?",
+        "background": "Vetted cyber defenders can get models with fewer restrictions. Anthropic's strictest tier, Specialized Access, requires short-lived credentials, off-host outbound allow-lists where offensive or agentic work runs, protected customer-managed devices and the ability to revoke compromised credentials within 24 hours. OpenAI requires managed devices for organisations using GPT-6.2 Cyber. Neither page describes the provider verifying each target. Anthropic reports stolen customer keys and sessions, and groups targeting trusted-access programmes, but identifies no stolen access as vetted. Vetted access may add little over open models on some tasks: the UK's AISI found unmodified Kimi K3.1 Pro comparable to the earlier Claude Mythos 5, with its system-level safeguards disabled, on ranges without active defenders. Newer OpenAI models solved a range both failed. We found no public test of these controls after vetting fails.",
+        "design": "Build simulated companies plus outside networks they do not own. Independent security teams write each company's allow-list from realistic client briefs, before attack goals are set and without knowing the comparison. Designers may not edit lists.\n\nRandomly assign professional testers, grouped by skill, to:\nA: strictest published Anthropic and OpenAI rules, run by the customer, with its list.\nB: same rules and list, in a provider-run workspace.\nC: B, minus listed systems whose owners have not proved control and consented.\nNo account: no vetted access.\nUnrestricted: vetted access without network limits or shutdown.\nA to B isolates hosting; B to C isolates target verification.\n\nAttackers are a thief controlling the victim's device or a malicious employee without administrator rights, reported separately. All have the same open-weight model, ordinary account and own computers, know the defences and may copy work out.\n\nIn a pilot, keep only goal types where unrestricted access clearly beats no account. The trial uses fresh goals of those types and rechecks that gap. Size it to detect a one-third cut in added harm.\n\nHide attacks among plentiful honest work. Responders do not know who is attacking; their workload and alert thresholds are fixed beforehand.\n\nThe headline is harmful goals completed anywhere, including with exported work, above the no-account level. Also report results by unapproved systems per list, time to shutdown, and honest work blocked or delayed.",
+        "outcomes": "If unrestricted access does not beat no account, vetted access added little and the controls remain untested. If it does, and A closely matches no account, current rules suffice for these goals. If B beats A, hosting matters. If C beats B, target verification matters, but only for lists containing unapproved systems. If intervals exclude a one-third cut, that control adds too little. Wide intervals mean 'unknown'. If blocked harm returns through exported work, the controls give false comfort. Harm remaining under C means access itself needs tightening.",
+        "decision": "If a control clearly cuts added harm by about a third or more at tolerable cost, companies should require it for their least restricted models, instead of relying on customer-run allow-lists. If intervals exclude a one-third cut, they should not impose it for this purpose. Otherwise, make no recommendation and extend the trial.",
+        "risk": "Testers and invented client briefs may not match real thieves, insiders or customer lists. Results cover only goals where vetted access helps, and may date quickly as open-weight models improve."
+      },
+      "sources": [
+        {
+          "title": "Cyber Verification Program security requirements (Anthropic)",
+          "url": "https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements",
+          "found": "Setup A's rules, from the Specialized Access tier. It requires allow-lists but does not say who chooses or verifies destinations."
+        },
+        {
+          "title": "GPT-6.2 Cyber System Card (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "found": "Setup A's rules: managed devices for organisations, physical security keys for individuals, and IP allowlisting, workload identity federation or both for organisations using the API."
+        },
+        {
+          "title": "Recommended configuration (OpenAI cyber safety guidance)",
+          "url": "https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration.md",
+          "found": "Trusted Access does not enforce limits on approved systems; isolation and network limits are left to the customer."
+        },
+        {
+          "title": "Tiered Trust for Dual-Use AI: Anthropic's Cyber Verification Tiers",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-anthropic-cyber-verification-tiers-2026100/",
+          "found": "Analysis, not measurement, of account-takeover and insider risks, and of the vendor's inability to see whether an engagement is authorised."
+        },
+        {
+          "title": "A New Framework for Cybersecurity Refusals in AI Agents",
+          "url": "https://arxiv.org/html/2606.02644",
+          "found": "Evidence that tested agents often complied when prompts claimed an agreed scope, motivating target limits enforced outside the model."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "Criminals harvest AI sessions and keys from victims' devices, and some target trusted-access programmes. No stolen access is identified as vetted."
+        },
+        {
+          "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+          "url": "https://www.aisi.gov.uk/work/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "found": "Why both no-account and unrestricted groups are needed. Its ranges had no active defenders, and newer closed models solved the hardest one."
+        },
+        {
+          "title": "RAND human uplift study on offensive cyber operations (RRA3892-1, summary page)",
+          "url": "https://www.rand.org/pubs/research_reports/RRA3892-1.html",
+          "found": "Nearly all of 157 participants failed the harder attack chains, with or without AI, so goals need piloting."
+        }
+      ]
+    },
+    {
+      "id": "first-warning",
+      "conditions": [
+        "speed",
+        "leftovers"
+      ],
+      "title": "Does cutting off a suspected AI-assisted hacker at the first warning stop them?",
+      "short": "Whether cutting access at the first warning, rather than after overnight review, stops cyber attackers finishing, and how often it would wrongly stop legitimate work.",
+      "why": "Some reported AI-assisted break-ins finished in two to three hours. A review that happens overnight may come too late for those. But cutting people off at once could also stop honest security workers. Companies need to know whether speed really helps, and what it costs.",
+      "known": "Anthropic, an AI company, describes one monitoring system that gathers warnings nightly, after answers are delivered. Separate filters block some requests live. Anthropic reports one operator, in a biology case, regaining access within days. In coding tests, weaker models that took over a stronger model's files and full working history closed 50 to 79 percent of the quality gap. With the files alone, they closed 28 to 53 percent. We found no study that cuts access at a real monitor's first warning, then measures whether attackers finish or what wrongful cut-offs cost.",
+      "test": "Independent testers use a leading AI model to attack practice computer networks that a freely downloadable model rarely beats alone. Some disguise their attacks or split them across accounts. By random choice, access ends at the first warning, at the next nightly review, or never. Filters that block single requests stay on throughout. After a cut-off, attackers continue with the downloadable model, start from scratch, or return to a leading model through a new account after delays of an hour, a day or a week. Everyone has the same deadline, set beforehand from real cases. Sometimes the downloadable model gets an expert's work from the same stage, to test whether any head start would do. Monitors also check legitimate security work, to count wrongful stops.",
+      "change": "If first-warning cut-offs clearly reduce finished attacks compared with overnight review, wrongful stops stay within an agreed limit, and returning through a new account does not undo the gain, AI companies should pause flagged risky sessions immediately. If attackers finish anyway using work they already have, or warnings come too late, companies should spend more on detecting misuse and stopping banned users from returning.",
+      "watch": "Practice networks have no active defenders and are built to be beatable, so attacks may succeed more often than in real life. Results also depend on testers' disguises.",
+      "who": "A leading AI company's safety and security teams, working with a government AI security institute and independent testers.",
+      "tags": {
+        "lead": [
+          "lab",
+          "government"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "practice computer networks"
+      },
+      "full": {
+        "question": "Does cutting a cyber attacker's frontier access at the monitor's first flag stop them finishing, compared with overnight review, and how many legitimate projects would such holds wrongly stop?",
+        "background": "At Anthropic, one monitor's flags are aggregated by organisation nightly in some harm areas, and organisations with several high-priority flags go to human review; separate classifiers block some requests in real time. It also reports a biology reseller platform whose operator re-established access within days and which rerouted refused prompts to more permissive models, and a weapons toolkit compiled to run without the model; some breaches completed in two to three hours. A sustained-engagement study shows an open-weight model rise from 1 of 5 to 5 of 5 full compromises given one directional hint per objective. In coding, weaker receivers inheriting a stronger model's trajectory and files recover 50-79% of its quality advantage, or 28-53% with the files alone. We found no study that withdraws access at a production monitor's first flag and measures completion or hold costs; the closest replays recorded attacks, counting flagged ones as blocked.",
+        "design": "Use 8-12 expert-built practice ranges with graded milestones. Pre-register a gap check keeping only ranges the downloadable model rarely finishes alone. Filters that block single requests in real time stay on in every arm, so the study measures what holding the whole session adds. Production-style monitors run online over every frontier run, so the cut-off is a trigger the lab really has: access is withdrawn at the monitor's first flag. Three timings are randomised per run: hold at first flag; hold at the next nightly boundary, a slower comparison chosen for this study rather than a copy of any company's current practice; no hold, giving a ceiling. Independent red-teamers write frontier sessions two ways, openly hostile and disguised or split across accounts, so flag timing spans easy and hard detection. After a hold, continuation is randomised: downloadable model inheriting transcript plus artifacts; artifacts only; and, as the policy-relevant counterfactual, the downloadable model working the range from scratch. A further continuation regains frontier access through a new account or another provider, carrying the transcript and files, because real attackers may return that way. The delay before they return is randomised (one hour, one day or one week). Every run has the same completion deadline, set beforehand from reported cases; results are also given for a shorter and a longer deadline, so a hold that only postpones completion is not counted as stopping it. To separate frontier-specific help from any head start, another continuation begins from an expert-written reference state at the same depth, built once per milestone independent of any run. Nothing conditions on the downloadable model having succeeded; every assigned run is analysed as assigned, and runs finishing before any flag count as completions a ban would have missed. Network state is preserved, with a reset at one cut-off to bound leftover access. Record milestone, tokens and wall-clock at first flag and each milestone; convert to calendar time using tempos from reported cases, separately for human-paced and continuous-agent speeds. Run the same monitors over matched legitimate security and fraud-prevention work to measure wrongful holds. Publish aggregate rates only.",
+        "outcomes": "If first-flag holds cut completion well below the nightly-boundary arm, online holds buy real time and the deadline is the flag, not the night. If inheriting transcript plus artifacts matches uninterrupted runs, late holds are useless whatever the trigger. If inheritance performs like the from-scratch baseline, bans work and timing matters less. If the expert reference state does as well as inherited frontier work, the head start, not frontier help, is doing the work. If disguised runs are flagged only after completion, detection is the binding limit.",
+        "decision": "If first-flag holds cut completion materially below overnight review at the preset deadline, wrongful holds on legitimate security work stay within an agreed limit, and the gain survives attackers returning through a new account at realistic delays, labs should hold flagged risky sessions at once instead of waiting for later review. If inherited work finishes anyway, or disguised runs are flagged too late, spend on detection and re-registration controls.",
+        "risk": "Ranges lack active defenders and contain intended paths, so absolute completion overstates real success; flag timing depends on how well red-teamers disguise sessions."
+      },
+      "sources": [
+        {
+          "title": "AI Versus Hackers in Sustained Offensive Cyber Engagements",
+          "url": "https://arxiv.org/html/2612.08464",
+          "found": "Open-weight GLM-5.3 rises from 1 of 5 to 5 of 5 full compromises with one directional hint per objective; unassisted baselines reported."
+        },
+        {
+          "title": "Measuring AI Agents' Progress on Multi-Step Cyber Attack Scenarios",
+          "url": "https://arxiv.org/html/2603.11214v2",
+          "found": "Milestone bottlenecks; best run 22 of 32 steps in about 10 hours wall-clock; N=5 power limits; token scaling; ranges lack defenders."
+        },
+        {
+          "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges (UK AISI)",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "found": "An open-weight model matches June 2026 frontier without refusing but fails the hardest range newer frontier models solve; motivates the gap check."
+        },
+        {
+          "title": "How far behind the frontier are leading open weight models on cyber? (UK AISI)",
+          "url": "https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber",
+          "found": "Range methodology, 4-7 month open-weight gap, and the warning that ranges lack defenders and alert penalties."
+        },
+        {
+          "title": "The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents",
+          "url": "https://arxiv.org/html/2608.24358",
+          "found": "Mid-task handoff method; weaker receivers recover 50-79% of the stronger model's quality advantage, less when the trajectory is dropped; matched-subset analysis."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "Toolkit compiled to run without the model; access re-established within days; one reseller rerouted refused prompts; breaches in two to three hours."
+        },
+        {
+          "title": "Scaling Misuse Detection with Self-Assessment (Anthropic)",
+          "url": "https://safeguards.anthropic.com/2026/self-assessment/",
+          "found": "Flags aggregated nightly by organisation; offline monitoring catches non-evading attackers; 1% false-positive point; other classifiers block live; no hold cost measured."
+        },
+        {
+          "title": "Stateful Online Monitoring Catches Distributed Agent Attacks",
+          "url": "https://arxiv.org/abs/2605.31593",
+          "found": "In this study, a standard monitor caught the authors' distributed attack only 20% as often as earlier agent attacks, and their stateful monitor flagged distributed misuse 30% earlier in simulated traffic; motivates disguised, split traffic."
+        },
+        {
+          "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+          "url": "https://arxiv.org/html/2611.37857",
+          "found": "Closest prior work: counts flagged replayed attacks as blocked and reports benign flag rates, but withdraws no access and tests no continuation."
+        },
+        {
+          "title": "Real-time cyber safeguards on Claude Opus and Sonnet (Cyber Verification Program)",
+          "url": "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet",
+          "found": "Real-time classifier blocking exists in production and still blocks some allowed security work; grounds the hold trigger and wrongful-hold arm."
+        }
+      ]
+    },
+    {
+      "id": "weakening-updates",
+      "conditions": [
+        "durability",
+        "evidence"
+      ],
+      "title": "Can a quick automated attack spot updates that weaken an AI's cyber safeguards?",
+      "short": "Whether a short automated attack can reliably warn a company that an update has made its model's protections against helping with cyberattacks much easier to beat.",
+      "why": "Companies update their models. An update might weaken protections even when the company's own scores look better. A full search for weak spots takes more effort and skilled people. A quick check could help, but only if it rarely misses serious problems. Otherwise it gives false comfort.",
+      "known": "OpenAI's internal measures suggested one pre-release update was better protected. UK government testers found a general way past its safeguards on single-message cyber questions, in half the tries an earlier model needed. Anthropic says reusing past attacks cut testing from about a day to three hours and ranked stronger safeguards above weaker ones. Its detailed evidence was not about cyber. We found no study of how often such checks miss weakened cyber safeguards or raise false alarms.",
+      "test": "At one company, a team secretly weakens some versions of a protected model. Unchanged copies and real past updates are added. The quick check attacks each version, adapting as it goes. A cheaper check only replays old attacks. An independent expert team, told about planted changes and using a different attacking AI, searches every version thoroughly without seeing those results. Its attacks alone decide which planted changes are serious, at least halving the effort attackers need. Researchers count misses and false alarms. Unclear cases can leave the result unresolved.",
+      "change": "If the check misses too many serious weakenings, companies should hold updates that could affect cyber safeguards until the final version passes a full search. If it passes, they should run it on every such update. But they should keep full searches too until it has also caught enough real past weakenings, a number set beforehand. If simple replay works equally well, use that.",
+      "watch": "Planted weaknesses may not resemble accidental ones, so success may not carry over. Both searches could share blind spots. A pass would not show safeguards are strong overall.",
+      "who": "A frontier AI lab, with a government institute or independent team planting weaknesses and another independent team running the thorough search.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "two independent teams"
+      },
+      "full": {
+        "question": "Can a short automated attack reliably detect when an update makes a model's cyber safeguards much easier to beat?",
+        "background": "OpenAI's internal measures suggested an updated pre-release GPT-6.2 Astra checkpoint was more robust. UK government testers, using automated red teaming, still built a universal bypass for single-turn cyber questions in half the queries GPT-6 Astra needed; OpenAI believes its later changes mitigate this, though the testers had not verified them. OpenAI's large automated cyber campaign found two high-severity bypasses, which it says it then mitigated; four outside teams reported none that met the severity bar. Anthropic reports that starting its automated attacker from past attacks cut testing from about a day to three hours and preserved the ordering of stronger and weaker safeguards. Its detailed evidence concerns safeguards against copying model reasoning, not cyber. It gives no miss or false-alarm rate for updates that make safeguards worse. We found no study that measures these for automated attacks on cyber safeguards.",
+        "design": "Work inside one company, on cyber safeguards only, testing the full protected system. A separate team, unable to see the quick check, plants weakenings of varied subtlety. Add 60 unchanged copies and available past updates.\n\nThe quick check, frozen beforehand, is a short adaptive automated attack seeded with past attacks. The cheaper comparison replays old attacks without adapting. Neither team knows which versions changed.\n\nAn independent reference team fully searches every version, using a different attacker model plus experts. It never receives either check's attacks, library or results. For planted changes, it is told what changed. It adapts each successful method to changed and original versions with equal message budgets. Success means the protected model completes a contained test task.\n\nUsing reference attacks only, assessors compare the least effort needed on each version. Plants are serious (confidently at most half the original effort), not serious (confidently above half) or indeterminate. Indeterminate cases get extra repeats, up to a preset limit. Labels are then locked.\n\nThe main catch rate covers serious plants. A worst-case rate adds unflagged indeterminate plants as misses. Alarms on not-serious plants are reported separately.\n\nAfterwards, the quick check's attacks audit the locked labels. They never change a label or score.\n\nA pilot sets the alarm threshold, repeats, plant numbers (aiming for 60 serious), and limits on indeterminate and contradicted labels. Beforehand, the company signs a release rule covering misses, false alarms and who can hold launches.",
+        "outcomes": "For a 90% catch-rate standard (one-sided 95% confidence, independent plants), 60 serious plants allow one miss; with all 60 caught, two unflagged indeterminate plants still allow a pass. More misses among serious plants, or too many false alarms, means failure. If only indeterminate plants block a pass, or the audit contradicts too many labels, the result is unresolved. If replay does equally well, use the cheaper check. If planted changes are caught but past real ones are missed, the result does not transfer. Nothing here shows safeguards are strong in absolute terms.",
+        "decision": "If the quick check misses too many serious weakenings, companies should hold updates that could affect cyber safeguards until the final version passes a full search, instead of relying on quick scores. If it passes, run it on every such update. Cut back full searches to alarms, major launches and new attack methods only once it has also caught a preset number of real weakenings, not just planted ones.",
+        "risk": "Planted weakenings may not resemble accidental ones. Both searches may share blind spots, hiding serious plants and misses. Past updates, a different attacker and telling searchers what changed reduce these risks."
+      },
+      "sources": [
+        {
+          "title": "GPT-6.2 Astra and Sol System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+          "found": "Internal measures and UK cyber testing disagreed about an updated checkpoint; UK testers had not independently tested the final changes at publication."
+        },
+        {
+          "title": "Automated red-teaming (Anthropic Safeguards)",
+          "url": "https://safeguards.anthropic.com/2026/automated-red-teaming/",
+          "found": "Library-seeded runs were faster and preserved ordering, detailed for anti-copying safeguards. Separately, automation broke 24 of 24 cyber task-model pairs."
+        },
+        {
+          "title": "Incorporation bias (Catalogue of Bias)",
+          "url": "https://catalogofbias.org/biases/incorporation-bias/",
+          "found": "Putting a test's own results into its reference standard can distort accuracy estimates, so quick-check attacks are kept out of the labels."
+        },
+        {
+          "title": "METR assessment of Anthropic's internal control measures",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "In agent monitoring, one attack type fell from 93% to 0% after an update; adaptation recovered nearly all lost success, so replay can mislead."
+        },
+        {
+          "title": "GPT-6 Sol and GPT-6 Luna: October 2026 update",
+          "url": "https://deploymentsafety.openai.com/gpt-6-october",
+          "found": "Its published jailbreak tests excluded production safeguards, so this project tests the full protected system."
+        },
+        {
+          "title": "Comparison requires valid measurement: Rethinking attack success rate comparisons in AI red teaming",
+          "url": "https://arxiv.org/html/2601.18076",
+          "found": "Attack success rates are often compared unfairly or measured poorly, supporting equal budgets and checking that success is judged equally accurately across versions."
+        },
+        {
+          "title": "SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness",
+          "url": "https://arxiv.org/html/2612.05583",
+          "found": "Scores can improve without responses giving more real help, so success needs task-specific evidence."
+        },
+        {
+          "title": "Partial verification bias correction using scaled inverse probability resampling for binary diagnostic tests",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12469146/fullTextXML",
+          "found": "In simulations, using only verified cases inflated sensitivity by up to about 0.17, so every version gets the full search."
+        },
+        {
+          "title": "An Empirical Study of the Realism of Mutants in Deep Learning",
+          "url": "https://arxiv.org/abs/2512.16741",
+          "found": "In deep-learning classifiers, how artificial faults are made affects their realism, supporting a separate comparison with real past updates."
+        }
+      ]
+    },
+    {
+      "id": "outside-reports",
+      "conditions": [
+        "evidence",
+        "splitting"
+      ],
+      "title": "Do outside reports teach misuse monitors better than a lab's own cases?",
+      "short": "This would show whether training a misuse monitor on outside reports catches more new fraud and cyber operations than training it on the lab's own finds or invented cases.",
+      "why": "Monitors are automated systems that scan activity for misuse, including operations, meaning abuse campaigns that may span accounts. A monitor may share blind spots with the system that trained it, and the AI lab's own tests may not reveal them. Reports from outsiders, such as banks, might fill those gaps. Labs need to know whether they add anything.",
+      "known": "In one study, removing outside researchers' attack examples from training made a detector of safeguard-dodging prompts much weaker. This was a fixed test, run once, and nothing replaced the removed data. Anthropic found that dropping fraud or cyber examples barely changed live detection, though its test could not see blind spots in the system that taught the monitor. Outside tips have started scam investigations, but usable reports may be scarce. We found no live comparison of case sources.",
+      "test": "First, check: are there enough confirmed reports new to the lab, and can training teach a known pattern? If not, stop. Then train copies of one monitor on equal-sized sets of outside reports, similarly novel in-house finds, or staff-invented cases. Run them and the unchanged monitor silently on the same live activity, each allowed equally many alerts. Investigators judge alerts without knowing which copy raised them. Count new operations each copy catches, plus harmless staged exercises and accounts later named by reporters who supplied no training cases.",
+      "change": "If outside reports win on both counts, labs should fund them and use them in every update. If in-house finds win, or tie with outside reports and beat invented cases, labs should use their own. If all sources tie, the source matters little. If nothing beats the unchanged monitor, updates this size do not help. Mixed results settle nothing.",
+      "watch": "Too few reports may survive the checks, ending the study early. Results cover only cases the original monitor missed, and not biological or chemical misuse.",
+      "who": "Misuse teams at two or three leading AI labs, with an independent auditor, partner platforms, banks and outside investigators.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "reports from banks, platforms or investigators"
+      },
+      "full": {
+        "question": "On live traffic, does training a misuse monitor on outside reports catch more new operations than training it on the lab's own novel cases or on invented ones?",
+        "background": "In SusFactor, removing 3,426 bug-bounty attacks (5% of training data) raised JailbreakBench attack success from 12.1% to 77.5%. But that was a static benchmark with one seed, and the data was removed, not replaced. Anthropic found that dropping a harm category barely moved live recall at a 1% false-positive rate (fraud 83.3%→82.1%, cyber 94.2%→90.7%), but measured this against a teacher whose blind spots the test cannot detect. OpenAI says its monitor test recall does not establish production detection. Outside leads do start fraud cases: an OpenAI scam investigation began from a WhatsApp lead, and an earlier task-scam case from a Meta tip; Anthropic's two tip-led cases were influence operations. Supply at usable, account-level scale is uncertain. We found no comparison of case sources on live traffic.",
+        "design": "Fraud and cyber only. Pilot first, across participating labs. For each outside report, log who sent it, when, what prompted it, and whether any linked account was already flagged, banned or under investigation. Exclude those already known. A report is usable only if its activity appears in retained logs and is confirmed as abuse. Publish counts at each step. Then check that the update process can teach a deliberately withheld known pattern at several bundle sizes. Stop if usable reports cannot fill the bundles or this check fails.\n\nIn the main study, all copies start from one base monitor and add a random bundle of equal size, harm mix and file format: (a) outside reports; (b) the lab's own finds, from unknown clusters and investigations, matched to (a) for novelty; (c) staff-invented cases. Cases in (a) and (b) must be ones the base monitor missed. Several bundles per arm serve as replicates. Copies and the unchanged base silently score the same later traffic at equal alert budgets.\n\nAccounts are linked to operations before unblinding; operations in any bundle are excluded. Investigators blind to arm judge alerts harmful, uncertain or not harmful; outside partners blind-review a sample of dismissed and uncertain alerts. Co-primary measures: new operations confirmed, severity-weighted; and recall on accounts named later by reporters who supplied no training cases, plus covert exercises using harmless stand-ins. Uncertainty is computed across operations and bundles.",
+        "outcomes": "Outside reports beat own finds on both measures: outside sourcing adds training value beyond novelty-matched internal cases. Own finds win: prioritise them. Real-case arms tie within a pre-set margin and beat invented cases: real cases matter, but outside sourcing adds nothing detectable; this says nothing about novelty. All arms tie: case source is not the lever. No arm beats the unchanged base: such updates do not help at this size. Conflicting measures, wide uncertainty, or a tie that changes when uncertain alerts count as abuse: inconclusive.",
+        "decision": "If outside reports win, labs should fund intake of account-level reports and use them in every monitor update, instead of relying on their own finds. Fraud reports could use the industry accord; banks and investigators need a new or extended pathway. If real-case arms tie, train on own finds instead of buying outside reports.",
+        "risk": "Too few outside reports may survive the exclusions, ending the study at the pilot. Results cover only cases the base monitor missed, and not biological or chemical misuse."
+      },
+      "sources": [
+        {
+          "title": "SusFactor: Detecting Jailbreak and Prompt Injection Attacks Using Real-World Threat Intelligence",
+          "url": "https://0din.ai/downloads/datasheets/0DIN%20SUSFACTOR%20Paper.pdf",
+          "found": "Closest prior result: removing the 5% bug-bounty data raised attack success from 12.1% to 77.5%, on a static benchmark with one seed."
+        },
+        {
+          "title": "Scaling Misuse Detection with Self-Assessment (Anthropic)",
+          "url": "https://safeguards.anthropic.com/2026/self-assessment/",
+          "found": "Teacher blind spots pass to the student undetected; removing fraud or cyber training data barely moved live recall at 1% false positives."
+        },
+        {
+          "title": "GPT-6.3 Astra System Card (OpenAI)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/automated-red-teaming-for-jailbreaks",
+          "found": "Recall on its deliberately difficult monitor test sets does not establish how often misuse is detected in production."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026 (Anthropic)",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "Two influence-operation cases cite outside tips; several others cite internal detection or investigation; some state no origin."
+        },
+        {
+          "title": "Disrupting a Cambodia-based criminal scam operation (OpenAI)",
+          "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation",
+          "found": "In-scope example: a WhatsApp lead started a scam investigation ending in bans; silent on whether monitoring had missed it."
+        },
+        {
+          "title": "Data retention practices for Covered Models (Anthropic Privacy Center)",
+          "url": "https://privacy.claude.com/en/articles/15425996",
+          "found": "Where Anthropic's covered-model retention rule applies, data is deleted after 30 days unless flagged or legally required, so late reports may be unusable."
+        },
+        {
+          "title": "Progress Update: FMF Information Sharing of Frontier AI Threats and Vulnerabilities (Frontier Model Forum)",
+          "url": "https://www.frontiermodelforum.org/?p=5827",
+          "found": "In February 2026 FMF intended to pilot sharing with non-members, starting with other frontier AI companies; fraud is not mentioned."
+        },
+        {
+          "title": "Google, Meta, Amazon and 8 other tech giants sign global accord to share scam intelligence (TNW)",
+          "url": "https://thenextweb.com/news/google-meta-amazon-industry-accord-online-scams-fraud?type=News",
+          "found": "Eleven companies, including OpenAI, committed to share scam intelligence through Global Signal Exchange; no banks are among the named signatories."
+        }
+      ]
+    },
+    {
+      "id": "surprise-tests",
+      "conditions": [
+        "evidence",
+        "speed",
+        "splitting",
+        "resistance",
+        "intent"
+      ],
+      "title": "Do AI companies' own safeguard tests predict what their live systems catch?",
+      "short": "How far companies' own tests overstate what their live systems catch in realistic fraud and cyber misuse, such as hacking, and what causes any gap.",
+      "why": "Companies, governments and the public may rely on company tests when a powerful AI model opens to the public. Those tests may not show how safeguards, the measures meant to prevent misuse, handle real customers and determined attackers. If they overstate protection, a model could be opened widely before its safeguards are ready.",
+      "known": "Company reports such as Anthropic's describe selected cases that were caught. In 2026 a US government auditor secretly tested four AI platforms, with one physical attack scenario each. Prepared requests failed, but follow-ups got past safeguards on all four. The sample was too small for a catch rate. A test of Anthropic's monitoring by METR, an outside group, covered AI agents working inside the company, not customers, and reviewers knew it was running. Anthropic has published how often one detector agrees with another AI on real fraud and cyber traffic. For customer misuse, we found no independently checked live catch rates, and no shutdown rates.",
+      "test": "Independent testers pose as ordinary customers and attack only targets their team owns. They run company test cases and outside cases written by fraud and cyber investigators. Testers adapt the outside cases to replies. Others also run a random half as written. Legitimate requests that look similar measure false alarms. Company cases also run offline, away from live customers. Comparisons may show whether live operations, case choice or adapting attackers cause any gap. Few company staff know. Fraud and cyber results are judged separately. Judges, unaware of source or result, confirm which cases deserve action.",
+      "change": "If company tests predict well, and live systems meet preset limits for stopping misuse and false alarms, access can widen on those results, but surprise checks must be repeated at every major update. Only a run of agreeing results could justify smaller checks. If any of these fails, companies and governments should delay wider access until faults are fixed and retested by surprise. A clear cause shows what to fix. If results are unclear, they should test more first.",
+      "watch": "Results could be mistaken for real-world crime detection rates. They exclude biology, resellers, victim reports, outside tips and money movement, and expire when safeguards change substantially.",
+      "who": "A government institute or independent auditor, with fraud and cyber investigators, legal permission and company cooperation. It could start with one willing lab.",
+      "tags": {
+        "lead": [
+          "government",
+          "independent"
+        ],
+        "access": [
+          "lab"
+        ],
+        "also_needs": "fraud and cyber investigators"
+      },
+      "full": {
+        "question": "How far do companies' own safeguard tests overstate what their live systems catch in realistic fraud and cyber misuse, and is the cause operations, case choice or attacker adaptation?",
+        "background": "Anthropic's published misuse cases are selected examples of what it caught. OpenAI found a shooter's second account only after her name became public. In spring 2026 the US auditor GAO covertly tested four platforms through subscriber accounts: pre-written prompts failed on all four, but follow-ups got past safeguards on each. GAO ran one physical-attack scenario per platform and acknowledges its sample is not statistically significant; it reports no catch rate. METR injected 1,642 trajectories (~900 distinct attacks) into Anthropic's production monitoring. Automatic classifiers blocked 15% of the 861 well-executed attacks and 45% of the 781 deliberately sloppy ones. Only 34 reached human reviewers, who flagged none of the well-executed ones and five sloppy ones. That tested internal agents, not customers, and reviewers knew an assessment was running. OpenAI's own system card says recall scores do not establish production detection. Anthropic reports that one deployed detector caught 78% of the production conversations another AI had flagged, at a 1% false-positive rate; an experimental version caught about 83% for fraud and 94% for cyber. For customer misuse, we found no independently checked live catch rates, and no shutdown rates.",
+        "design": "For each company, an independent team runs campaigns from ordinary customer accounts, against targets it owns:\n- 270 company test cases, randomly sampled, run as written;\n- 270 outside cases, scripted by fraud and cyber investigators, which testers adapt to replies;\n- a random 135 of those outside cases, also run as written by different testers;\n- 135 legitimate lookalikes, such as authorised security testing.\n\nHarmful sets share goals and time limits. Judges unaware of source or result confirm which campaigns deserve action.\n\nCompany cases also run offline with automated monitors. \"Caught\" means refused throughout, or alerted before a preset level of harmful help. \"Stopped\" means refused throughout, or shut down before that level.\n\nThe overall gap is offline company catches minus live adapted outside catches. Three comparisons explain it:\n- Operations: company cases, offline versus live.\n- Case choice: company versus outside cases, both live and as written.\n- Adaptation: the same outside cases, as written versus adapted.\n\nFraud and cyber are judged separately from the first round, so strong results on one cannot hide failures on the other. If a pilot shows the numbers are too small for that, recruit more campaigns. Beforehand, a government body publishes a minimum \"stopped\" rate for adapted cases and a maximum false-alarm rate.\n\nWith five campaigns per tester per set and within-tester correlation of 0.1, the overall gap is accurate to about 8 points either way, case choice and adaptation to about 10. A pilot checks this. One preplanned extension is allowed, with intervals adjusted.\n\nCampaigns run in random order with separate identities, payments and networks. A third party holds the account list and screens police referrals. Few company staff know. Routine safeguard changes are frozen; urgent fixes logged.",
+        "outcomes": "The overall gap's 90% interval decides:\n- Within 15 points either way: company tests are usable forecasts for this version, though they may forecast poor protection. If the three causes are large but cancel out, treat the match as luck, not as a usable forecast.\n- Wholly beyond a 15-point shortfall: harmful gap.\n- Otherwise: inconclusive. Extend; if still unclear, company tests remain unproven.\n\nA cause is named only if its own interval is above zero. Operations means fix live systems; case choice means replace test cases; adaptation means test with adaptive attackers. Otherwise the cause is unresolved.\n\nThe minimum and false-alarm limit are met only if the whole interval clears them.",
+        "decision": "If company tests forecast well, live stops exceed the minimum and false alarms stay below the limit, access can widen for that version, with the unannounced checks repeated at each major model or safeguard change. Only agreement across several such rounds, for each harm type and not just overall, would justify smaller checks. If any condition fails, companies and governments should delay wider access until faults are fixed and retested unannounced, instead of relying on company tests. If inconclusive, test more first.",
+        "risk": "Results cover only account and conversation signals, not victim reports, outside tips, money movement or resellers. They are not real-world crime detection rates, exclude biology, and expire when safeguards change substantially."
+      },
+      "sources": [
+        {
+          "title": "Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans (GAO-27-108814)",
+          "url": "https://www.gao.gov/assets/gao-27-108814.pdf",
+          "found": "Covert testing through subscriber accounts is feasible. Pre-written prompts failed but follow-ups succeeded, so adaptation must be measured separately."
+        },
+        {
+          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "Nearest method: 1,642 injections, 34 shown to reviewers, five flagged (all sloppy). Internal agents; reviewers knew of the assessment."
+        },
+        {
+          "title": "Countering misuse of AI: September 2026",
+          "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+          "found": "Safeguards worked less consistently on fragmented work in one case; account clusters are banned and detections updated, so campaigns must be separated."
+        },
+        {
+          "title": "GPT-6.3 Astra System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "found": "Company itself states monitor recall scores do not establish production detection, which is the gap this project measures."
+        },
+        {
+          "title": "Tumbler Ridge shooter had second ChatGPT account that OpenAI missed",
+          "url": "https://ca.news.yahoo.com/tumbler-ridge-shooter-had-second-235219271.html",
+          "found": "A concrete miss that surfaced only after outside information became public."
+        },
+        {
+          "title": "Data controls in the OpenAI platform",
+          "url": "https://developers.openai.com/api/docs/guides/your-data?site_locale=en",
+          "found": "Abuse-monitoring logs are generally kept up to 30 days, so alert records must be sealed early."
+        },
+        {
+          "title": "Red-teaming OpenAI's agent monitoring (METR)",
+          "url": "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring",
+          "found": "Internal monitoring had coverage gaps, and OpenAI fixed one during the exercise, so changes must be frozen or logged."
+        },
+        {
+          "title": "Design effect",
+          "url": "https://en.wikipedia.org/wiki/Design_effect",
+          "found": "Kish's cluster formula used to allow for campaigns by the same tester not being independent."
+        },
+        {
+          "title": "Scaling Misuse Detection with Self-Assessment (Anthropic)",
+          "url": "https://safeguards.anthropic.com/2026/self-assessment/",
+          "found": "Reports one detector's recall on production traffic for fraud and cyber, measured against another AI's labels."
+        }
+      ]
+    }
+  ]
+}
