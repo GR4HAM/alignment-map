@@ -1,0 +1,29 @@
+---
+import type { GapProject, GapTopic } from '../../lib/schema';
+import { SITE_CONFIG, getGapFormUrl } from '../../site.config';
+interface Props { project: GapProject; topic: GapTopic; topicId: string }
+const { project: p, topic, topicId } = Astro.props;
+const also = p.conditions.slice(1).map((id) => topic.conditions.find((c) => c.id === id)!);
+const item = { id: `${topicId}/${p.id}`, name: p.title };
+const short = [['Why it matters', p.why], ['What we know', p.known], ['How to test it', p.test], ['What could change', p.change], ['How it could mislead', p.watch], ['Who could run it', p.who]];
+const full = [['Question', p.full.question], ['Background', p.full.background], ['Design', p.full.design], ['What each result would mean', p.full.outcomes], ['Decision', p.full.decision], ['Main risk', p.full.risk]];
+---
+<article class="gap-project" id={p.id}>
+  <h4 class="gap-title">{p.title}</h4>
+  <p><strong>Would find out:</strong> {p.short}</p>
+  <details>
+    <summary>Read the project</summary>
+    {short.map(([h, t]) => <><h5>{h}</h5><p>{t}</p></>)}
+    {also.length > 0 && <p class="note">Also bears on: {also.map((c, i) => <>{i > 0 && ', '}<a href={'#' + c.id}>{c.name.toLowerCase()}</a></>)}.</p>}
+    <details>
+    <summary>Full design and {p.sources.length} sources</summary>
+    {full.map(([h, t]) => <><h5>{h}</h5>{t.split('\n\n').map((x) => <p>{x}</p>)}</>)}
+    <h5>Sources</h5>
+    <ul class="gap-sources">{p.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul>
+    </details>
+  {SITE_CONFIG.githubRepo && <p class="gap-actions">
+    <a class="btn btn-sm" href={getGapFormUrl('working-on-this', `[Working on this] ${p.title}`, item)}>I'm working on this</a>
+    <a class="btn btn-sm" href={getGapFormUrl('project-problem', `[Already done or flawed] ${p.title}`, item)}>Already done, or flawed</a>
+  </p>}
+  </details>
+</article>

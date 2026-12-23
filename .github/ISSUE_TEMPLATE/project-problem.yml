@@ -1,0 +1,42 @@
+name: Already done, or flawed
+description: A project repeats existing work or would not answer its question.
+title: "[Already done or flawed] "
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public. Leave out anything private or confidential.
+  - type: input
+    id: item
+    attributes:
+      label: Which project?
+      description: Filled in for you when you come from the site.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: Name the study that already answers it, or explain how the design would mislead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link, if there is one.
+    validations:
+      required: false
+  - type: input
+    id: interests
+    attributes:
+      label: Do you have a stake in this?
+      description: For example, you wrote the study you are suggesting.
+    validations:
+      required: false
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: A name, handle or ORCID. Leave empty to stay uncredited.
+    validations:
+      required: false

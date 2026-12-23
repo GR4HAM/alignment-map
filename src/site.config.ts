@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
-  title: 'Alignment Hypothesis Map',
-  subtitle: 'An AI-assisted research pilot mapping hypotheses, evidence, and experiments in AI alignment',
+  name: 'Alignment Map',
+  title: 'Alignment Map: Critical gaps in AI safety',
+  subtitle: 'An AI-assisted guide to what some AI safety claims depend on, how strong the evidence is, and research that could close the gaps',
   // The Pages build supplies the repository. Local previews can use the same override.
   githubRepo: import.meta.env.PUBLIC_GITHUB_REPOSITORY || '',
   githubBranch: 'main',
@@ -41,6 +42,15 @@ export function getVerifyIssueUrl(params: ReviewTarget): string {
   const title = encodeURIComponent(`[Verify/Correct] ${params.finding?.id ?? params.id}: ${params.title}`);
   const body = encodeURIComponent(reviewTemplate(params));
   return `${getRepoUrl()}/issues/new?title=${title}&labels=verification,${params.entityType}&body=${body}`;
+}
+
+export type GapForm = 'gap-correction' | 'working-on-this' | 'project-problem' | 'propose-gap';
+
+/** Opens a GitHub form that already names the gap or project. Field names match .github/ISSUE_TEMPLATE. */
+export function getGapFormUrl(form: GapForm, title: string, item?: { id: string; name: string }): string {
+  const query = new URLSearchParams({ template: `${form}.yml`, title });
+  if (item) query.set('item', `${item.name} (${item.id})`);
+  return `${getRepoUrl()}/issues/new?${query}`;
 }
 
 export function getEditPrUrl(relativePath: string): string {

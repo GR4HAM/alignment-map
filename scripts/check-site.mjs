@@ -81,3 +81,16 @@ for (const e of evidence) {
     assert(html.includes('/hypotheses/' + link.target), 'Missing clickable target ' + link.target);
   }
 }
+
+// Critical gaps: every condition and project is reachable, and contribution links open a form that exists.
+for (const file of readdirSync('content/gaps').filter((n) => n.endsWith('.json'))) {
+  const topic = JSON.parse(readFileSync(join('content/gaps', file), 'utf8'));
+  const path = '/gaps/' + file.replace(/\.json$/, '') + '/';
+  const html = pages.get(path);
+  assert(html, 'Missing gap topic ' + path);
+  for (const { id } of [...topic.conditions, ...topic.projects]) assert(html.includes('id="' + id + '"'), 'Missing ' + id + ' on ' + path);
+  for (const { id } of topic.conditions) assert(pages.get('/').includes('href="' + base + path + '#' + id + '"'), 'Front page does not link to ' + id);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'), 'Broken link to #' + id + ' on ' + path);
+}
+for (const [path, html] of pages) for (const [, form] of html.matchAll(/issues\/new\?template=([a-z-]+\.yml)/g))
+  assert(existsSync(join('.github/ISSUE_TEMPLATE', form)), 'Missing form ' + form + ' linked on ' + path);

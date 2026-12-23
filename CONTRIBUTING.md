@@ -1,4 +1,4 @@
-# Contribute to the Alignment Hypothesis Map
+# Contribute to the Alignment Map
 
 The map is an AI-assisted research pilot. You can help by checking a finding against its source, pointing to missed work, or clarifying what an experiment would establish.
 
@@ -10,6 +10,12 @@ You don't need to understand the repository, YAML or the maintenance pipeline, a
 | Suggest a missing paper | 1–3 minutes |
 | Confirm or qualify a particular finding | 5–10 minutes |
 | Review an entire hypothesis | 20–45 minutes |
+
+## Critical gaps and projects
+
+Each gap and project on the site links to a short GitHub form: suggest a correction or study, say you are working on a project, report that one is already done or flawed, or propose something new. Forms are public. AI compares each suggestion with its source and drafts a change, and a maintainer decides.
+
+The content is in `content/gaps/`, one file per safety claim. `npm run build` checks its structure and links.
 
 ## Report a finding or suggest a study
 

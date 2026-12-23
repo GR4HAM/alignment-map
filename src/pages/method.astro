@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
+---
+<BaseLayout title="How this was made" description="How the critical gaps and research projects are written and checked, and how to contribute." activeNav="method">
+  <div class="container-narrow page prose">
+    <h1>How this was made</h1>
+    <p>AI did the research and writing for the critical gaps and their projects. <strong>No person has yet checked every claim against its source,</strong> so open the sources before relying on something. The earlier research map follows a separate <a href={withBase('/about/')}>review policy</a>.</p>
+    <h2>From one claim to its gaps</h2>
+    <ol>
+      <li>We start from one safety claim that people may rely on.</li>
+      <li>AI models separately list what must be true for it to hold, searching published work. We merge the lists, then compare them with outside questions and results to find what is missing.</li>
+      <li>For each condition, an AI reads at least two sources, rates the evidence and names the most important unknown.</li>
+    </ol>
+    <h2>What the ratings mean</h2>
+    <ul>
+      <li><strong>Good:</strong> several direct tests in realistic settings support it.</li>
+      <li><strong>Mixed:</strong> direct tests disagree, or it holds only in narrow settings.</li>
+      <li><strong>Weak:</strong> the evidence is mostly indirect, or direct tests found failures.</li>
+      <li><strong>Almost none:</strong> we found no direct test.</li>
+    </ul>
+    <h2>How projects are chosen</h2>
+    <ol>
+      <li>An AI proposes projects aimed at the conditions. Size and cost are not limits.</li>
+      <li>Three separate AI critics check past work, the design, and whether the answer matters. The author repairs the project or drops it.</li>
+      <li>A model from another company looks for serious problems. If it finds one, we repair the project and an AI checks the repair, or we leave the project out.</li>
+      <li>Another AI checks the factual claims against the sources and corrects them. A script confirms that most quoted passages really appear there.</li>
+      <li>Two models from different companies separately check what we say about named organisations. A person checked 15 of the most sensitive claims.</li>
+      <li>The short versions are written last and compared with the full designs.</li>
+    </ol>
+    <h2>What this cannot tell you</h2>
+    <p>This site covers a few safety claims, not all of AI safety. Even within a claim, the list of conditions may be incomplete. AI models can share blind spots, miss studies and misjudge what matters. The ratings and the choice of projects are judgements, not measurements. A few sources were read only in part or as an abstract. We have not run these projects, and being listed here does not mean one will work.</p>
+    <h2 id="contribute">How to contribute</h2>
+    <p>Each gap and project has links that open a short form on GitHub. You need a free GitHub account, and <strong>everything you send there is public.</strong></p>
+    <ul>
+      <li><strong>Suggest a correction or study:</strong> tell us what is wrong or missing, with a source.</li>
+      <li><strong>I'm working on this:</strong> let others know, so they can join you or choose something else.</li>
+      <li><strong>Already done, or flawed:</strong> point us to the study, or explain the problem.</li>
+      <li><strong>Propose a gap or project:</strong> give the question, why it matters and a rough test.</li>
+    </ul>
+    <p>We use AI to compare each suggestion with its source and draft a change. A person then decides whether to make it. We credit you if you ask us to.</p>
+    {SITE_CONFIG.githubRepo && <p><a href={getRepoUrl() + '/issues'}>See what others have suggested on GitHub</a></p>}
+  </div>
+</BaseLayout>

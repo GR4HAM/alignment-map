@@ -1,6 +1,8 @@
-# Alignment Hypothesis Map
+# Alignment Map: Critical gaps in AI safety
 
-Alignment Hypothesis Map is an open research pilot exploring whether a continuously maintained, evidence-linked map of AI alignment hypotheses can help researchers identify unresolved questions, understand conflicting findings and design more informative experiments.
+Alignment Map is an open research pilot. It takes claims people rely on about AI safety, lists what must be true for each one, shows how strong the public evidence is, and proposes research that could close the gaps. It covers a few claims so far, not all of AI safety.
+
+The site also holds an evidence-linked map of AI alignment hypotheses, open questions and experiments.
 
 **Live site:** <https://alignmentmap.org/>
 
@@ -30,6 +32,7 @@ Run `python3 -m pipeline.maintenance weekly --offline` to check the local index 
 ## Repository structure
 
 - `content/` — Published records (the Git-backed database):
+  - `content/gaps/<topic>.json` — One safety claim per file: what must be true, the evidence, the critical gaps and proposed projects. These make up the front page.
   - `content/hypotheses/H-xxx.md`
   - `content/evidence/E-xxx.md`
   - `content/experiments/X-xxx.md`
