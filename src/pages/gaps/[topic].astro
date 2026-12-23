@@ -9,6 +9,7 @@ export async function getStaticPaths() {
 }
 const { t } = Astro.props;
 const topicId = Astro.params.topic;
+const total = t.conditions.length;
 ---
 <BaseLayout title={t.title} description={t.claim} activeNav="home">
   <div class="container page gap-page">
@@ -18,22 +19,52 @@ const topicId = Astro.params.topic;
       <p>{t.who} <strong>{t.claim}</strong></p>
       <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     </header>
-    {t.conditions.map((c) => {
-      const projects = t.projects.filter((p) => p.conditions[0] === c.id);
-      const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
-      return <section class="gap-condition" id={c.id}>
-        <div class="spread"><h2>{c.name}</h2><span class="gap-evidence">Evidence that this holds: <Strength level={c.strength} /></span></div>
-        <p class="gap-lead">{c.plain}</p>
-        <div class="gap-columns">
-          <div><h4>If it is not true</h4><p>{c.if_false}</p><h4>What we know</h4><p>{c.known}</p></div>
-          <div class="gap-box"><h4>The critical gap</h4><p>{c.gap}</p></div>
-        </div>
-        <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
-        {SITE_CONFIG.githubRepo && <p class="gap-actions"><a class="btn btn-sm" href={getGapFormUrl('gap-correction', `[Correction or study] ${c.name}`, { id: `${topicId}/${c.id}`, name: c.name })}>Suggest a correction or study</a></p>}
-        {projects.length > 0
-          ? <><p class="gap-label">{projects.length === 1 ? 'Project' : 'Projects'} that would help</p>{projects.map((project) => <Project project={project} topic={t} topicId={topicId} />)}</>
-          : <p class="note">No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={'#' + p.id}>{p.title}</a></>)}</>}</p>}
-      </section>;
-    })}
+    <div class="gap-layout">
+      <nav class="gap-toc" aria-label="On this page">
+        <details open>
+          <summary>{total} things that must be true</summary>
+          <ol>{t.conditions.map((c) => <li><a href={'#' + c.id}>{c.name}</a></li>)}</ol>
+        </details>
+      </nav>
+      <div>
+        {t.conditions.map((c, n) => {
+          const projects = t.projects.filter((p) => p.conditions[0] === c.id);
+          const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
+          return <section class="gap-condition" id={c.id} aria-labelledby={`${c.id}-title`}>
+            <header>
+              <div class="spread"><span class="gap-kicker">Must be true · {n + 1} of {total}</span><span class="gap-evidence">Evidence that it is: <Strength level={c.strength} /></span></div>
+              <h2 id={`${c.id}-title`}>{c.name}</h2>
+              <p class="gap-lead">{c.plain}</p>
+            </header>
+            <dl class="gap-facts">
+              <div><dt>If it is not true</dt><dd>{c.if_false}</dd></div>
+              <div><dt>What we know</dt><dd>{c.known}
+                <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
+              </dd></div>
+              <div class="gap-box"><dt>The critical gap</dt><dd>{c.gap}</dd></div>
+            </dl>
+            <div class="gap-projects">
+              <h3>{projects.length > 0 ? `Research that could help close this gap (${projects.length})` : 'Research that could help close this gap'}</h3>
+              {projects.map((project) => <Project project={project} topic={t} topicId={topicId} />)}
+              {projects.length === 0 && <p>No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={'#' + p.id}>{p.title}</a></>)}</>}</p>}
+            </div>
+            {SITE_CONFIG.githubRepo && <p class="gap-correct"><a href={getGapFormUrl('gap-correction', `[Correction or study] ${c.name}`, { id: `${topicId}/${c.id}`, name: c.name })}>Suggest a correction or study</a></p>}
+          </section>;
+        })}
+      </div>
+    </div>
   </div>
 </BaseLayout>
+<script>
+  // Mark the section being read, and start with the list closed on small screens.
+  const toc = document.querySelector<HTMLDetailsElement>('.gap-toc details');
+  if (toc && matchMedia('(max-width: 960px)').matches) toc.open = false;
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.gap-toc a')].map((a) => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(e.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.gap-condition').forEach((s) => seen.observe(s));
+</script>
