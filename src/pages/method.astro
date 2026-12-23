@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
 ---
-<BaseLayout title="How this was made" description="How the critical gaps and research projects are written and checked, and how to contribute.">
+<BaseLayout title="How this was made" description="How the critical gaps and research projects are written and checked, and how to contribute." activeNav="method">
   <div class="container-narrow page prose">
     <h1>How this was made</h1>
-    <p>AI did the research and writing for the critical gaps and their projects. <strong>No person has yet checked every claim against its source,</strong> so open the sources before relying on something. The open questions and research map follow a separate <a href={withBase('/about/')}>review policy</a>.</p>
+    <p>AI did the research and writing for the critical gaps and their projects. <strong>No person has yet checked every claim against its source,</strong> so open the sources before relying on something. The earlier research map follows a separate <a href={withBase('/about/')}>review policy</a>.</p>
     <h2>From one claim to its gaps</h2>
     <ol>
       <li>We start from one safety claim that people may rely on.</li>

@@ -54,9 +54,6 @@
   font-weight: 500;
   white-space: nowrap;
 }
-.site-nav a:last-child {
-  margin-left: auto;
-}
 .site-nav a[aria-current],
 .site-nav a:hover {
   color: var(--accent);
@@ -75,6 +72,22 @@
 }
 .mobile-menu {
   display: none;
+}
+.map-nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 0.86rem;
+}
+.map-nav .row {
+  gap: 4px 22px;
+  padding: 8px 0;
+}
+.map-nav span {
+  font-weight: 600;
+}
+.map-nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
 }
 main {
   min-height: 70vh;
