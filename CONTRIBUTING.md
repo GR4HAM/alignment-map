@@ -17,6 +17,8 @@ Each gap and project on the site links to a short GitHub form: suggest a correct
 
 The content is in `content/gaps/`, one file per safety claim. `npm run build` checks its structure and links. It also fails if a factual sentence was added or edited without being checked against its source (`content/claims/`). A maintainer runs that check, so you don't need to edit those files.
 
+Rewording a gap is fine on its own. Changing its rating, sources, name or definition also needs a dated entry in `content/history/` that says why. A maintainer can add it.
+
 ## Report a finding or suggest a study
 
 1. On a finding, select **Flag finding**. On a question, hypothesis, or experiment, select **Confirm or flag an error**. Local previews provide downloadable templates.

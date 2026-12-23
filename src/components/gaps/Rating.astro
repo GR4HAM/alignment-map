@@ -1,0 +1,9 @@
+---
+import type { GapRating } from '../../lib/schema';
+import { ratingLabel } from '../../lib/presentation';
+interface Props { rating: GapRating; full?: boolean }
+const { rating, full = false } = Astro.props;
+const filled = { 'almost none': 0, little: 1, some: 2, 'a lot': 3 }[rating.amount];
+const label = ratingLabel(rating);
+---
+<span class={`rating rating-${rating.direction ?? 'unknown'}`} title={full ? undefined : label}><span class="squares" aria-hidden="true">{[1, 2, 3].map((n) => <i class:list={{ on: n <= filled }}></i>)}</span>{full ? label : <><span aria-hidden="true">{label.split(',')[0]}</span><span class="sr-only">{label}</span></>}</span>

@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "claims": "node scripts/claims.mjs",
+    "history": "node scripts/history.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "build": "npm test && npm run claims && astro check && astro build && node scripts/check-site.mjs",
+    "build": "npm test && npm run history && npm run claims && astro check && astro build && node scripts/check-site.mjs",
     "review": "node scripts/review-changes.mjs",
     "preview": "astro preview",
     "astro": "astro"

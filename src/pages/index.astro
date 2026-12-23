@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Strength from '../components/gaps/Strength.astro';
+import Rating from '../components/gaps/Rating.astro';
 import { countLabel } from '../lib/presentation';
 import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
 const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
@@ -11,8 +11,9 @@ const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.dat
     <div class="container">
       <header>
         <h1>What has to be true for AI to be safe?</h1>
-        <p>People rely on claims about AI safety, and each claim depends on other things being true. We show how strong the public evidence is for each one, and research that could close the gaps.</p>
+        <p>People rely on claims about AI safety, and each claim depends on other things being true. We show which way the public evidence points for each one, how much there is, and research that could close the gaps.</p>
         <p><strong>This is a partial list.</strong> It covers {topics.length === 2 ? 'two' : topics.length} claims so far. Many other questions matter too, and closing every gap here would not make AI safe on its own.</p>
+        <p><strong>Reading the ratings:</strong> the word says whether the evidence shows that something holds, fails or is mixed. More filled squares mean more evidence.</p>
       </header>
       {topics.map(({ id, data: t }) => <section class="gap-topic">
         <div>
@@ -23,7 +24,7 @@ const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.dat
         <ul>
           {t.conditions.map((c) => {
             const n = t.projects.filter((p) => p.conditions[0] === c.id).length;
-            return <li><a href={withBase(`/gaps/${id}/#${c.id}`)}>{c.name}</a><Strength level={c.strength} /><span class="count">{n ? countLabel(n, 'project') : 'No projects'}</span></li>;
+            return <li><a href={withBase(`/gaps/${id}/#${c.id}`)}>{c.name}</a><Rating rating={c.rating} /><span class="count">{n ? countLabel(n, 'project') : 'No projects'}</span></li>;
           })}
         </ul>
       </section>)}

@@ -1,0 +1,206 @@
+[
+ {
+  "date": "2026-12-23",
+  "condition": "coverage",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Monitor sees everything important",
+  "plain": "The monitor sees every important thing the agent does, including work done by helper agents it starts.",
+  "sources": [
+   "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/",
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "tamper",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "a lot"
+  },
+  "name": "Agent cannot disable monitoring",
+  "plain": "The agent cannot switch off the monitoring, get around it, or fake what it records.",
+  "sources": [
+   "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+   "https://arxiv.org/abs/2609.30266",
+   "https://arxiv.org/html/2609.19587",
+   "https://arxiv.org/abs/2609.30217"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "clues",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Harm leaves readable clues",
+  "plain": "Harmful behaviour leaves signs in what the agent does or in the reasoning it writes down.",
+  "sources": [
+   "https://arxiv.org/html/2603.05706",
+   "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+   "https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/",
+   "https://arxiv.org/abs/2611.21832"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "catch",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "a lot"
+  },
+  "name": "Catches harm, few false alarms",
+  "plain": "The monitor catches most harmful acts without raising more false alarms than people can check.",
+  "sources": [
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "https://arxiv.org/abs/2512.13526",
+   "https://arxiv.org/html/2605.16626",
+   "https://anthropic.com/engineering/claude-code-auto-mode"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "scope",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "little"
+  },
+  "name": "Spotting unlisted harms",
+  "plain": "The monitor notices kinds of harm that nobody thought to describe to it beforehand.",
+  "sources": [
+   "https://arxiv.org/html/2605.21602",
+   "https://arxiv.org/html/2604.11072",
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "https://arxiv.org/abs/2512.13526"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "fooled",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Monitor cannot be fooled",
+  "plain": "The agent cannot trick the monitor, talk it round, or secretly cooperate with it.",
+  "sources": [
+   "https://arxiv.org/html/2609.19587",
+   "https://arxiv.org/html/2510.09462v2",
+   "https://arxiv.org/html/2602.20628v1"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "spread",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Joining up scattered clues",
+  "plain": "The monitor links small steps that only add up to harm across time, sessions or several agents.",
+  "sources": [
+   "https://arxiv.org/html/2607.02514v1",
+   "https://arxiv.org/abs/2605.31593",
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "people",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "People act on alerts",
+  "plain": "The person or system that receives an alert can tell real harm from false alarms, and steps in.",
+  "sources": [
+   "https://arxiv.org/html/2606.05647",
+   "https://arxiv.org/html/2611.21832v1",
+   "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "time",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "little"
+  },
+  "name": "Stopping harm in time",
+  "plain": "Someone or something stops the agent, or undoes the damage, before the harm becomes permanent.",
+  "sources": [
+   "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+   "https://arxiv.org/html/2512.13526v1",
+   "https://arxiv.org/html/2512.22154v1",
+   "https://arxiv.org/html/2609.19587",
+   "https://www.businesstoday.in/technology/story/it-took-9-seconds-ai-agent-running-on-anthropics-claude-opus-46-wipes-critical-database-527552-2026-04-27"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "tests",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "little"
+  },
+  "name": "Test scores match reality",
+  "plain": "Monitors catch as much in real use as in tests, even against attacks as strong as real ones.",
+  "sources": [
+   "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+   "https://arxiv.org/html/2604.15384",
+   "https://arxiv.org/html/2605.12366",
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "training",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Training does not teach hiding",
+  "plain": "Training or updating the agent does not teach it to hide bad behavior from the monitor.",
+  "sources": [
+   "https://arxiv.org/abs/2503.11926",
+   "https://arxiv.org/abs/2611.09828",
+   "https://arxiv.org/html/2610.29734",
+   "https://blog.redwoodresearch.org/p/anthropic-repeatedly-accidentally"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "aware",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "No behaving only when watched",
+  "plain": "The agent cannot tell when it is watched or tested, and so cannot misbehave only when it is not.",
+  "sources": [
+   "https://arxiv.org/abs/2505.23836",
+   "https://arxiv.org/abs/2509.15541",
+   "https://arxiv.org/html/2610.26551",
+   "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1"
+  ]
+ }
+]

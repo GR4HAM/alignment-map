@@ -6,7 +6,7 @@ The site helps someone choose a research question, inspect what the sources esta
 
 - Use short questions for discovery. Keep the precise, scoped question as the reading page title. Show map review, record dates and source publication separately. Reserve AI Cross-Checked for a documented, applicable audit.
 - Show finding direction and applicability, the exact source anchor and a scope limit where one is known. Put question-specific coverage beside the closest prior work. Label counts inherited through hypotheses as related source counts. In the graph, support and challenge counts include direct findings only.
-- The front page leads with critical gaps: a safety claim, what must be true, the strength of evidence, then projects. Keep methodology on the method page.
+- The front page leads with critical gaps: a safety claim, what must be true, which way the evidence points and how much there is, then projects. Keep methodology on the method page.
 - The illustration on the open questions page is decorative. The linked diagrams and interactive map come from actual relationships in the graph. Use plain links for each step of the research journey.
 - The full network is available in the map. Start with one question and its related hypotheses. A selected record opens a drawer with direct connections. Keep desktop and mobile layouts usable by keyboard and touch.
 

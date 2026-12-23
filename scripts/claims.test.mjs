@@ -28,3 +28,7 @@ test('flagged claims and support without a quote are rejected, the first backlog
   const p = problems(t, ledger);
   assert.deepEqual([p.missing.length, p.flagged.length, p.unchecked.length], [0, 2, 1]);
 });
+test('the reason for a changed rating needs a check, but a start entry has none', () => {
+  const t = topic(), history = [{ condition: 'a', kind: 'start' }, { condition: 'a', kind: 'correction', why: 'We misread it.' }];
+  assert.deepEqual(problems(t, checked(t), history).missing, [{ in: 'a', field: 'history', text: 'We misread it.' }]);
+});

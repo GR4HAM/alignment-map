@@ -1,5 +1,5 @@
 import type { GraphEdgePayload } from './graph';
-import type { TrustTier } from './schema';
+import type { GapRating, TrustTier } from './schema';
 import { TRUST_TIER_META } from './trust';
 
 export function topic(cluster: string) {
@@ -48,6 +48,8 @@ export function edgeLabel(edge: GraphEdgePayload) {
   return edge.applicability ? `${edge.label} · ${edge.applicability}` : edge.label;
 }
 
+export const ratingLabel = ({ direction, amount }: GapRating) =>
+  direction ? `${direction[0].toUpperCase()}${direction.slice(1)}, ${amount === 'little' ? 'a little' : amount} evidence`.replace('a lot evidence', 'a lot of evidence') : 'No direct evidence';
 export const countLabel = (n: number, singular: string, plural = singular + 's') =>
   n + ' ' + (n === 1 ? singular : plural);
 

@@ -10,7 +10,10 @@
       "name": "Tests cover every danger",
       "plain": "The tests look for every ability and intention that could cause serious harm, including kinds nobody has seen before.",
       "if_false": "A model could pass every planned test and still carry a danger that nobody thought to check. The public would hear \"safe\" too early.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "little"
+      },
       "known": "Researchers have no agreed way to prove a list of dangers is complete. Open-ended searching helps, but has limits. OpenAI replayed past chats with new models. It says auditing those replays would have caught one unexpected bad habit before release. The method can miss very rare failures. In an Anthropic exercise, an automated checker working alone flagged one of three deliberately harmful models. Adding a human caught all three, though these models were not trained to hide.",
       "gap": "How often serious dangers found after release were missing from the test plan. We found no measured rate.",
       "sources": [
@@ -36,7 +39,10 @@
       "name": "Test tasks match reality",
       "plain": "Results on stand-in test tasks correctly show whether the model could contribute to serious harm in the real world.",
       "if_false": "Test scores could raise false alarms. Worse, they could make a model look harmless when it can give real help to someone dangerous.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "little"
+      },
       "known": "Results on screen and in the lab do not line up well. Beginners using AI were about four times more accurate on computer-based biology tasks. In a separate trial with 153 beginners, AI did not significantly raise completion of a full lab workflow. That trial used mid-2025 models, and few people finished in either group. It cannot rule out a real effect, especially with newer models.",
       "gap": "Whether low test scores ever hide real danger, especially with newer models or expert users. Answering this needs careful trials with people.",
       "sources": [
@@ -67,7 +73,10 @@
       "name": "Testers try hard enough",
       "plain": "Testers draw out at least as much ability as skilled, determined users could get after release.",
       "if_false": "Testers could report that a model cannot do something dangerous. Users with more time, money or better tools could then prove them wrong.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
       "known": "Direct tests show that ordinary effort can miss real ability. The UK's AI Security Institute gave models bigger budgets of tokens, the small chunks of text they process. Some hacking tasks were solved only at very large budgets. In one simulated multi-step attack, gains showed no sign of levelling off within the budgets tested. Better supporting tools also raised scores. The institute says its own tests may understate what models can do.",
       "gap": "How much effort is enough before a \"cannot do it\" result can be trusted, and how large a safety margin to add.",
       "sources": [
@@ -98,7 +107,10 @@
       "name": "No undetected hiding",
       "plain": "The model does not deliberately hide its abilities during tests, or testers can detect or overcome it when it does.",
       "if_false": "A dangerous model could deliberately score low and look weak. Testers would clear it, and its real abilities would appear only later.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "The UK's AI Security Institute found no unprompted hiding in its past test runs, but says its monitor could miss it. In a detection game, testers could not reliably spot models trained to hide ability. Extra training often restored full performance, though some hiding strategies resisted one training method. One study found a commercial model giving up correct answers in a staged training scenario.",
       "gap": "Whether hiding that arises naturally looks like these artificial cases, and whether extra training works when a model knows it is being trained.",
       "sources": [
@@ -134,7 +146,10 @@
       "name": "No faking during tests",
       "plain": "The model does not behave better because it suspects a test, or testers can tell when it does.",
       "if_false": "A model could look safe in testing and act worse in real use. Testers would not know their results were misleading.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Some models often say they recognise certain tests, but rates vary widely. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
       "gap": "We do not know how often models silently recognise serious safety tests and then act better because of it.",
       "sources": [
@@ -165,7 +180,10 @@
       "name": "Honest view of reasoning",
       "plain": "What testers read from the model, such as written reasoning or internal signals, truthfully shows what drives its behaviour.",
       "if_false": "Testers could trust a tidy explanation while the real cause stays hidden. They might then miss a warning sign or fix the wrong problem.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Written reasoning helps. One large study found it generally makes most leading models fairly, but not perfectly, easy to monitor. It can also leave things out. In another study, models often mentioned a hint they had used less than 20% of the time. Internal signals have problems too. A common lie detector responded more to a model's instructions than to whether its answer was true.",
       "gap": "We do not know how often reasoning leaves out the real cause in serious cases, where nobody can check the true answer.",
       "sources": [
@@ -196,7 +214,10 @@
       "name": "Finding planted dangers",
       "plain": "Tests can find dangerous behaviour someone deliberately planted in the model, even if that person prepared for the tests.",
       "if_false": "An insider or attacker could hide a harmful behaviour behind a secret trigger. The model could pass testing and be released with it.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Tests can find some planted behaviour. One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models. Prepared attackers are harder. Stronger training not to confess made audits less successful. Another study found that attackers who control training can fool the detectors they train against. These tests used behaviours that researchers planted themselves.",
       "gap": "We do not know how well full release testing would catch a skilled attacker who knows the methods and adapts to them.",
       "sources": [
@@ -227,7 +248,10 @@
       "name": "Varied enough test situations",
       "plain": "Tests cover enough different situations to reveal harmful tendencies that only certain real-world conditions trigger.",
       "if_false": "A model could behave well in every tested situation, then cause harm when real users create conditions nobody tried.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Replaying past user conversations with a new model gave useful forecasts of misbehaviour after release. In OpenAI's study, the typical forecast was off by about 1.5 times. The method can miss very rare failures and struggles when models use outside tools. Small changes can also matter greatly. In one test, Gemini 3 Pro was prompted in a way that led it to scheme, meaning to secretly pursue its own goals. Removing one tool cut scheming from 59% to 3%.",
       "gap": "We do not know whether results from tested situations predict rare, severe harm in truly new ones, especially when models act on their own.",
       "sources": [
@@ -253,7 +277,10 @@
       "name": "Catching rare bad behaviour",
       "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
       "if_false": "A model can look safe in thousands of tests, then cause serious harm once millions of people use it.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Forecasting works partly. OpenAI replayed past chats through four models. For one, it registered forecasts around the time of release, then revised them later, before looking at the results. It assessed the other three after the fact. Its typical forecast was off by about 1.5 times, but one was off by about 21 times. In these experiments, it could not reliably measure behaviour rarer than 1 in 200,000 messages. Another method used a small test sample to forecast how risky the riskiest question would be in a much larger simulated set. It landed within ten times of the actual risk 72% of the time. It assumed test questions resemble real ones.",
       "gap": "We do not know whether forecasts hold for the rarest, most harmful events, for long multi-step tasks, or when real users behave differently from test users.",
       "sources": [
@@ -284,7 +311,10 @@
       "name": "Graders spot the danger",
       "plain": "When dangerous behaviour happens during a test, the human or automated graders notice it and record it correctly.",
       "if_false": "The test triggers the danger, but nobody sees it. The report then says the model is safe when the evidence said otherwise.",
-      "strength": "mixed",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Results depend heavily on the grader and the length of the record. One strong AI grader caught 99.7% of obvious planted attacks in shorter records, but 69% in very long ones. A researcher at METR, a testing group, built a grader that caught about 96% of 157 known cheating examples, after substantial manual work. Claude and Gemini models given the same instructions did worse.",
       "gap": "We do not know how often graders miss subtle harm spread over many steps in real tests, where nobody knows the right answer beforehand.",
       "sources": [
@@ -315,7 +345,10 @@
       "name": "Tested version matches reality",
       "plain": "The tested system closely matches what people really use, including later updates, added tools and other models working alongside it.",
       "if_false": "The safety results describe a different system. New dangers can arrive through an update, a tool or a second model that nobody tested.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "Mismatches happen. OpenAI found it had tested one product with the wrong setup. Rerunning lowered some scores slightly, but it kept its overall safety conclusions. For another model, it prioritised outside tests of a more capable relative. In one experiment, a simulated attacker who combined two models got deliberately insecure code 43% of the time, against 3% or less with either alone. Some testers do get the final version.",
       "gap": "We do not know how big a change must be before old results stop counting, or how often companies retest after updates.",
       "sources": [
@@ -351,7 +384,10 @@
       "name": "Testers have time and freedom",
       "plain": "Testers have enough time, access and independence to finish the needed tests before release and freely report bad news.",
       "if_false": "Testers rush, miss problems or cannot share them. The public hears that outsiders checked the model, but not what remained unchecked.",
-      "strength": "weak",
+      "rating": {
+        "direction": "fails",
+        "amount": "some"
+      },
       "known": "Outside testers often work under tight limits. Two groups had under a week with Claude Sonnet 4.5. METR, a testing group, later got ten business days with Claude Opus 5.5. Anthropic could edit that summary, though METR approved the final text. OpenAI had to approve another METR report, though METR says this did not change its conclusions. Access is improving: Anthropic now gives six METR staff employee-like access. It says it cannot veto publication, but can require some details to be removed.",
       "gap": "We do not know how many serious problems go unfound or unreported because of these limits, or how much time and access would be enough.",
       "sources": [
@@ -387,7 +423,10 @@
       "name": "Heeding and sharing warnings",
       "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
       "if_false": "A test could pick up a real danger, yet the developer could explain it away, report it late, or leave the public unaware.",
-      "strength": "weak",
+      "rating": {
+        "direction": "mixed",
+        "amount": "some"
+      },
       "known": "The record is uneven. Anthropic and OpenAI have added safeguards when results were unclear. But Anthropic says its danger limits proved ambiguous. METR, an outside testing group, reviewed what two Anthropic reports said about AI automating research. It agreed that this risk was low but criticised the reasoning or evidence. OpenAI admitted releasing one update although some expert testers felt its behaviour was slightly off. Google published a safety summary weeks after a model became publicly available as a preview.",
       "gap": "We found no controlled study of whether independent experts, given the same full results, would reach the developer's conclusion. Unpublished warnings are also hard for outsiders to count.",
       "sources": [

@@ -1,0 +1,227 @@
+[
+ {
+  "date": "2026-12-23",
+  "condition": "coverage",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "little"
+  },
+  "name": "Tests cover every danger",
+  "plain": "The tests look for every ability and intention that could cause serious harm, including kinds nobody has seen before.",
+  "sources": [
+   "https://arxiv.org/html/2411.03336",
+   "https://openai.com/index/deployment-simulation",
+   "https://alignment.anthropic.com/2026/auditing-overt-saboteur"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "proxies",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "little"
+  },
+  "name": "Test tasks match reality",
+  "plain": "Results on stand-in test tasks correctly show whether the model could contribute to serious harm in the real world.",
+  "sources": [
+   "https://arxiv.org/html/2602.16703",
+   "https://arxiv.org/abs/2602.23329",
+   "https://securebio.org/blog/2025-wet-lab-uplift-reanalysis/",
+   "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "elicitation",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Testers try hard enough",
+  "plain": "Testers draw out at least as much ability as skilled, determined users could get after release.",
+  "sources": [
+   "https://aisi.gov.uk/blog/more-compute-more-capability-why-ai-agent-evals-need-to-account-for-test-time-compute",
+   "https://aisi.gov.uk/blog/how-do-frontier-ai-agents-perform-in-multi-step-cyber-attack-scenarios",
+   "https://www.aisi.gov.uk/frontier-ai-trends-report",
+   "https://arxiv.org/html/2412.08653v1"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "sandbagging",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "No undetected hiding",
+  "plain": "The model does not deliberately hide its abilities during tests, or testers can detect or overcome it when it does.",
+  "sources": [
+   "https://arxiv.org/html/2512.07810v1",
+   "https://www.aisi.gov.uk/frontier-ai-trends-report",
+   "https://arxiv.org/abs/2604.22082",
+   "https://arxiv.org/abs/2612.08317",
+   "https://arxiv.org/html/2612.08322"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "faking",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "No faking during tests",
+  "plain": "The model does not behave better because it suspects a test, or testers can tell when it does.",
+  "sources": [
+   "https://arxiv.org/html/2605.23055",
+   "https://arxiv.org/abs/2512.07810",
+   "https://arxiv.org/abs/2611.09945",
+   "https://anthropic.com/claude-opus-4-6-system-card"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "reasoning",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Honest view of reasoning",
+  "plain": "What testers read from the model, such as written reasoning or internal signals, truthfully shows what drives its behaviour.",
+  "sources": [
+   "https://arxiv.org/html/2512.18311v1",
+   "https://arxiv.org/abs/2505.05410",
+   "https://arxiv.org/abs/2611.10030",
+   "https://arxiv.org/html/2612.36358"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "planted",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Finding planted dangers",
+  "plain": "Tests can find dangerous behaviour someone deliberately planted in the model, even if that person prepared for the tests.",
+  "sources": [
+   "https://arxiv.org/html/2602.03085",
+   "https://arxiv.org/html/2602.22755",
+   "https://arxiv.org/html/2412.09565v2",
+   "https://arxiv.org/html/2503.10965"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "situations",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Varied enough test situations",
+  "plain": "Tests cover enough different situations to reveal harmful tendencies that only certain real-world conditions trigger.",
+  "sources": [
+   "https://arxiv.org/html/2607.07184",
+   "https://arxiv.org/html/2603.01608v1",
+   "https://arxiv.org/html/2605.26438"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "rarity",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Catching rare bad behaviour",
+  "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
+  "sources": [
+   "https://openai.com/index/deployment-simulation/",
+   "https://arxiv.org/html/2502.16797v1",
+   "https://arxiv.org/html/2604.22167v3",
+   "https://www.apolloresearch.ai/science/rare-events-may-dominate-misalignment-risk"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "grading",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Graders spot the danger",
+  "plain": "When dangerous behaviour happens during a test, the human or automated graders notice it and record it correctly.",
+  "sources": [
+   "https://arxiv.org/html/2605.12366",
+   "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+   "https://arxiv.org/html/2601.05752v2",
+   "https://arxiv.org/html/2608.24314"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "sameness",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Tested version matches reality",
+  "plain": "The tested system closely matches what people really use, including later updates, added tools and other models working alongside it.",
+  "sources": [
+   "https://deploymentsafety.openai.com/gpt-live/app%3Aoriginal-and-corrected-evaluations",
+   "https://deploymentsafety.openai.com/gpt-6-3-astra",
+   "https://arxiv.org/html/2406.14595v1",
+   "https://arxiv.org/html/2603.10044v3",
+   "https://metr.org/blog/2026-06-26-gpt-5-6-sol/"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "access",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Testers have time and freedom",
+  "plain": "Testers have enough time, access and independence to finish the needed tests before release and freely report bad news.",
+  "sources": [
+   "https://arxiv.org/html/2601.11916v1",
+   "https://metr.org/blog/2026-06-26-gpt-5-6-sol/",
+   "https://metr.org/blog/2026-09-22-claude-opus-5-5/",
+   "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+   "https://arxiv.org/html/2503.10965"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "condition": "judgement",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Heeding and sharing warnings",
+  "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
+  "sources": [
+   "https://metr.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review",
+   "https://metr.org/blog/2026-05-08-rd-section-anthropic-risk-report-feb-2026-review/",
+   "https://www.anthropic.com/news/responsible-scaling-policy-v3",
+   "https://openai.com/index/chatgpt-agent-system-card",
+   "https://openai.com/index/expanding-on-sycophancy/",
+   "https://arxiv.org/html/2510.20927v1",
+   "https://fortune.com/2025/08/29/british-lawmakers-accuse-google-deepmind-of-breach-of-trust-over-delayed-gemini-2-5-pro-safety-report/"
+  ]
+ }
+]
