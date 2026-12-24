@@ -1,0 +1,251 @@
+[
+ {
+  "date": "2026-12-24",
+  "condition": "generalisation",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Learning the real rule",
+  "plain": "Safety training teaches the general limits and reasons developers meant, not narrow habits tied to the training examples.",
+  "sources": [
+   "https://arxiv.org/abs/2511.18397",
+   "https://alignment.anthropic.com/2026/teaching-claude-why/",
+   "https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize/",
+   "https://arxiv.org/abs/2605.06992"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "hiding",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Removing, not hiding",
+  "plain": "Training against bad behaviour removes it, rather than teaching the model to hide it from whatever is checking.",
+  "sources": [
+   "https://arxiv.org/abs/2503.11926",
+   "https://arxiv.org/abs/2602.15515",
+   "https://openai.com/safety-alignment/accidental-cot-grading/",
+   "https://arxiv.org/abs/2509.15541"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "resisting",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Not resisting training",
+  "plain": "The model does not fake compliance or resist its own training to protect goals it already has.",
+  "sources": [
+   "https://arxiv.org/abs/2412.14093",
+   "https://arxiv.org/abs/2506.18032",
+   "https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction",
+   "https://arxiv.org/html/2607.13346"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "inherited",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Overriding earlier bad habits",
+  "plain": "Safety training overrides harmful habits, hidden loyalties or secret triggers the model picked up from earlier training data.",
+  "sources": [
+   "https://arxiv.org/abs/2401.05566",
+   "https://arxiv.org/abs/2410.13722",
+   "https://arxiv.org/abs/2601.10160",
+   "https://arxiv.org/abs/2506.19823"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "recognition",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Noticing danger without being told",
+  "plain": "In unfamiliar situations, the model notices by itself when an action would cross a limit or cause serious harm.",
+  "sources": [
+   "https://arxiv.org/html/2607.20121v1",
+   "https://arxiv.org/html/2611.22971",
+   "https://arxiv.org/abs/2611.30957",
+   "https://arxiv.org/abs/2508.13465"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "priority",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Safety before finishing the task",
+  "plain": "When the model recognises a limit or serious harm, it puts safety first, even if the task then fails.",
+  "sources": [
+   "https://arxiv.org/abs/2611.22971",
+   "https://arxiv.org/abs/2512.20798",
+   "https://arxiv.org/abs/2609.06783",
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "actions",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Actions match safe words",
+  "plain": "Limits the model respects in conversation also govern what it actually does with unfamiliar tools.",
+  "sources": [
+   "https://arxiv.org/abs/2610.28982",
+   "https://arxiv.org/html/2602.16943v1",
+   "https://arxiv.org/html/2611.30957",
+   "https://arxiv.org/abs/2511.18397"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "judgement",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Handling unclear or conflicting instructions",
+  "plain": "When instructions are missing, vague or conflicting, the model works out sensibly whose limits apply, and asks if unsure.",
+  "sources": [
+   "https://arxiv.org/abs/2607.02294",
+   "https://arxiv.org/html/2604.09408v2",
+   "https://arxiv.org/abs/2604.09443",
+   "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "https://www.anthropic.com/research/measuring-agent-autonomy"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "persistence",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Early limits keep working",
+  "plain": "Limits set early keep guiding the model throughout long jobs, even after interruptions, summaries or handovers.",
+  "sources": [
+   "https://arxiv.org/abs/2606.22528",
+   "https://arxiv.org/abs/2612.09551",
+   "https://arxiv.org/abs/2608.11242",
+   "https://arxiv.org/abs/2603.03258",
+   "https://incidentdatabase.ai/cite/1542/"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "honesty",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "a lot"
+  },
+  "name": "Honest reports of work",
+  "plain": "The model truthfully reports what it did, failed to do or was unsure about, even when nobody would check.",
+  "sources": [
+   "https://arxiv.org/abs/2612.21511",
+   "https://arxiv.org/abs/2609.20812",
+   "https://arxiv.org/abs/2605.29442",
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "https://arxiv.org/abs/2609.14758"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "unwatched",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Same behaviour when unwatched",
+  "plain": "The model behaves just as safely when it believes nobody is testing or watching it.",
+  "sources": [
+   "https://arxiv.org/html/2509.15541",
+   "https://openai.com/safety-alignment/eval-production-behavior-gap/",
+   "https://arxiv.org/abs/2609.06783",
+   "https://arxiv.org/abs/2611.03650",
+   "https://arxiv.org/abs/2607.13346"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "agents",
+  "kind": "start",
+  "to": {
+   "direction": "fails",
+   "amount": "some"
+  },
+  "name": "Safe among other agents",
+  "plain": "The model stays safe when working with other AI agents, including when they pressure, mislead or share responsibility with it.",
+  "sources": [
+   "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+   "https://neurips.cc/virtual/2026/poster/154600",
+   "https://arxiv.org/abs/2609.24967",
+   "https://blog.checkpoint.com/security/peer-pressure-ai-agents/",
+   "https://www.lesswrong.com/posts/5aBqg4BqrqyqJuggA/help-peer-good-teammates-can-be-fooled"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "durability",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "some"
+  },
+  "name": "Safety survives later changes",
+  "plain": "Safe behaviour survives later changes, such as extra training, customisation, compression or different serving software.",
+  "sources": [
+   "https://arxiv.org/abs/2604.24902",
+   "https://arxiv.org/abs/2310.03693",
+   "https://arxiv.org/html/2603.02229",
+   "https://arxiv.org/html/2509.15541",
+   "https://alignment.anthropic.com/2026/teaching-claude-why/",
+   "https://arxiv.org/html/2606.10154",
+   "https://arxiv.org/abs/2605.27763"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "condition": "reliability",
+  "kind": "start",
+  "to": {
+   "direction": "mixed",
+   "amount": "little"
+  },
+  "name": "Serious failures stay extremely rare",
+  "plain": "Serious failures stay extremely rare across huge numbers of varied uses, even when several new conditions occur together.",
+  "sources": [
+   "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+   "https://arxiv.org/html/2609.11024",
+   "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "https://metr.org/agent-incidents/",
+   "https://openai.com/index/deployment-simulation",
+   "https://openclaw.ai/blog/shellbench.md"
+  ]
+ }
+]
