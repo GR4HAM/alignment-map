@@ -50,6 +50,9 @@ export function edgeLabel(edge: GraphEdgePayload) {
 
 export const ratingLabel = ({ direction, amount }: GapRating) =>
   direction ? `${direction[0].toUpperCase()}${direction.slice(1)}, ${amount === 'little' ? 'a little' : amount} evidence`.replace('a lot evidence', 'a lot of evidence') : 'No direct evidence';
+// Shared cards and previews are read without the sources, so leave out sentences that name a company.
+export const gapForSharing = (gap: string) =>
+  gap.split(/(?<=[.?!]) (?=[A-Z])/).filter((s) => !/\b(Anthropic|OpenAI|Google|DeepMind|Meta|Microsoft|xAI|METR|Apollo)\b/.test(s)).join(' ') || gap;
 export const countLabel = (n: number, singular: string, plural = singular + 's') =>
   n + ' ' + (n === 1 ? singular : plural);
 

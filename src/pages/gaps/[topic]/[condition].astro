@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Condition from '../../../components/gaps/Condition.astro';
+import { gapForSharing, ratingLabel } from '../../../lib/presentation';
+import { withBase } from '../../../site.config';
+export async function getStaticPaths() {
+  return (await getCollection('gaps')).flatMap(({ id, data }) =>
+    data.conditions.map((c) => ({ params: { topic: id, condition: c.id }, props: { t: data, c } })));
+}
+const { t, c } = Astro.props;
+const { topic: topicId } = Astro.params;
+const card = `${topicId}/${c.id}`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const lead = `For AI to be safe, this has to be true: “${c.plain}”`;
+const post = `https://x.com/intent/post?${new URLSearchParams({ text: lead, url })}`;
+const n = t.conditions.indexOf(c);
+const [before, after] = [t.conditions[n - 1], t.conditions[n + 1]];
+---
+<BaseLayout title={c.name} description={`${lead} The critical gap: ${gapForSharing(c.gap)}`} activeNav="home" card={card} cardAlt={`${lead} What the evidence says, in AI's judgement: ${ratingLabel(c.rating)}. The critical gap: ${gapForSharing(c.gap)}`}>
+  <div class="container page gap-page gap-alone">
+    <p><a href={withBase('/')}>Critical gaps</a> / <a href={withBase(`/gaps/${topicId}/`)}>{t.title}</a></p>
+    <p>{t.who} <strong>{t.claim}</strong> For that to hold, this has to be true:</p>
+    <p class="gap-actions gap-share">
+      <a class="btn btn-sm btn-primary" href={post}>Share on X</a>
+      <button class="btn btn-sm" type="button" data-copy={url}>Copy link</button>
+      <a class="btn btn-sm" href={withBase(`/cards/${card}.png`)} download={`${topicId}-${c.id}.png`}>Download card</a>
+    </p>
+    <Condition topic={t} topicId={topicId} condition={c} alone />
+    <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
+    <nav aria-label="Other things that must be true">
+      <p>{before && <>Previous: <a href={withBase(`/gaps/${topicId}/${before.id}/`)}>{before.name}</a><br /></>}
+      {after && <>Next: <a href={withBase(`/gaps/${topicId}/${after.id}/`)}>{after.name}</a><br /></>}
+      <a href={withBase(`/gaps/${topicId}/`)}>See all {t.conditions.length} together</a></p>
+    </nav>
+  </div>
+</BaseLayout>
+<script>
+  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Link copied';
+    } catch {
+      button.textContent = 'Copy the address bar instead';
+    }
+  });
+</script>

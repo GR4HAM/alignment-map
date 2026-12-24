@@ -1,8 +1,8 @@
 ---
 import type { GapProject, GapTopic } from '../../lib/schema';
 import { SITE_CONFIG, getGapFormUrl } from '../../site.config';
-interface Props { project: GapProject; topic: GapTopic; topicId: string }
-const { project: p, topic, topicId } = Astro.props;
+interface Props { project: GapProject; topic: GapTopic; topicId: string; topicPage?: string }
+const { project: p, topic, topicId, topicPage = '' } = Astro.props;
 const also = p.conditions.slice(1).map((id) => topic.conditions.find((c) => c.id === id)!);
 const item = { id: `${topicId}/${p.id}`, name: p.title };
 const short = [['Why it matters', p.why], ['What we know', p.known], ['How to test it', p.test], ['What could change', p.change], ['How it could mislead', p.watch], ['Who could run it', p.who]];
@@ -14,7 +14,7 @@ const full = [['Question', p.full.question], ['Background', p.full.background], 
   <details>
     <summary>Read the project</summary>
     {short.map(([h, t]) => <><h5>{h}</h5><p>{t}</p></>)}
-    {also.length > 0 && <p class="note">Also bears on: {also.map((c, i) => <>{i > 0 && ', '}<a href={'#' + c.id}>{c.name.toLowerCase()}</a></>)}.</p>}
+    {also.length > 0 && <p class="note">Also bears on: {also.map((c, i) => <>{i > 0 && ', '}<a href={`${topicPage}#${c.id}`}>{c.name.toLowerCase()}</a></>)}.</p>}
     <details>
     <summary>Full design and {p.sources.length} sources</summary>
     {full.map(([h, t]) => <><h5>{h}</h5>{t.split('\n\n').map((x) => <p>{x}</p>)}</>)}

@@ -1,0 +1,38 @@
+---
+// One thing that must be true. Used on the topic page and, with `alone`, on the condition's own page.
+import type { GapTopic } from '../../lib/schema';
+import Project from './Project.astro';
+import Rating from './Rating.astro';
+import History from './History.astro';
+import { SITE_CONFIG, getGapFormUrl, withBase } from '../../site.config';
+interface Props { topic: GapTopic; topicId: string; condition: GapTopic['conditions'][number]; alone?: boolean }
+const { topic: t, topicId, condition: c, alone = false } = Astro.props;
+const Title = alone ? 'h1' : 'h2';
+const topicPage = alone ? withBase(`/gaps/${topicId}/`) : '';
+const projects = t.projects.filter((p) => p.conditions[0] === c.id);
+const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
+---
+<section class="gap-condition" id={c.id} aria-labelledby={`${c.id}-title`}>
+  <header>
+    <div class="spread"><span class="gap-kicker">Must be true · {t.conditions.indexOf(c) + 1} of {t.conditions.length}</span><span class="gap-evidence">What the evidence says: <Rating rating={c.rating} full /></span></div>
+    <Title id={`${c.id}-title`}>{c.name}</Title>
+    <p class="gap-lead">{c.plain}</p>
+  </header>
+  <dl class="gap-facts">
+    <div><dt>If it is not true</dt><dd>{c.if_false}</dd></div>
+    <div><dt>What we know</dt><dd>{c.known}
+      <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
+    </dd></div>
+    <div class="gap-box"><dt>The critical gap</dt><dd>{c.gap}</dd></div>
+  </dl>
+  <div class="gap-projects">
+    <h3>{projects.length > 0 ? `Research that could help close this gap (${projects.length})` : 'Research that could help close this gap'}</h3>
+    {projects.map((project) => <Project project={project} topic={t} topicId={topicId} topicPage={topicPage} />)}
+    {projects.length === 0 && <p>No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={`${topicPage}#${p.id}`}>{p.title}</a></>)}</>}</p>}
+  </div>
+  <History topicId={topicId} condition={c} />
+  <p class="gap-correct">
+    {!alone && <a href={withBase(`/gaps/${topicId}/${c.id}/`)} aria-label={`Share: ${c.name}`}>Share this</a>}
+    {SITE_CONFIG.githubRepo && <a href={getGapFormUrl('gap-correction', `[Correction or study] ${c.name}`, { id: `${topicId}/${c.id}`, name: c.name })}>Suggest a correction or study</a>}
+  </p>
+</section>
