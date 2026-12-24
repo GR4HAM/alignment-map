@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import assert from 'node:assert/strict';
 import yaml from 'js-yaml';
+import sharp from 'sharp';
 
 const base = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const paths = readdirSync('dist', { recursive: true }).filter((name) => name.endsWith('.html'));
@@ -90,8 +91,28 @@ for (const file of readdirSync('content/gaps').filter((n) => n.endsWith('.json')
   assert(html, 'Missing gap topic ' + path);
   for (const { id } of [...topic.conditions, ...topic.projects]) assert(html.includes('id="' + id + '"'), 'Missing ' + id + ' on ' + path);
   for (const { id } of topic.conditions) assert(pages.get('/').includes('href="' + base + path + '#' + id + '"'), 'Front page does not link to ' + id);
+  for (const { id } of topic.conditions) {
+    const own = path + id + '/';
+    assert(pages.get(own)?.includes('/cards' + path.slice(5, -1) + '/' + id + '.png"'), 'Missing own page or card for ' + own);
+    assert(html.includes('href="' + base + own + '"'), 'No share link to ' + own);
+  }
   for (const { id } of topic.projects) assert(pages.get('/projects/')?.includes('href="' + base + path + '#' + id + '"'), 'Projects page does not link to ' + id);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'), 'Broken link to #' + id + ' on ' + path);
 }
 for (const [path, html] of pages) for (const [, form] of html.matchAll(/issues\/new\?template=([a-z-]+\.yml)/g))
   assert(existsSync(join('.github/ISSUE_TEMPLATE', form)), 'Missing form ' + form + ' linked on ' + path);
+
+// Every page has a preview image that exists.
+for (const [path, html] of pages) {
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert(image && existsSync(join('dist', new URL(image).pathname.slice(base.length))), 'Missing preview image on ' + path);
+}
+
+// Text that does not fit runs into the edge of a card, so the edges must be plain background.
+await Promise.all(readdirSync('dist/cards', { recursive: true }).filter((n) => n.endsWith('.png')).map(async (name) => {
+  const { data, info } = await sharp(join('dist/cards', name)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert(info.width === 1200 && info.height === 630, 'Wrong card size ' + name);
+  const near = (x, y) => [0, 1, 2].every((k) => Math.abs(data[(y * info.width + x) * info.channels + k] - data[k]) < 12);
+  for (let y = 0; y < 630; y++) for (let x = 0; x < 1200; x++)
+    if (x >= 1160 || y >= 610) assert(near(x, y), 'Text does not fit on card ' + name);
+}));

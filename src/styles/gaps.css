@@ -142,6 +142,7 @@
   background: var(--ink);
   color: #d9dcf0;
 }
+.gap-condition h1,
 .gap-condition h2 {
   margin: 6px 0 4px;
   color: white;
@@ -243,6 +244,9 @@
   font-weight: 600;
 }
 .gap-page .gap-correct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--md);
   max-width: none;
   margin: 0;
   padding: var(--sm) var(--gap-pad);
@@ -359,4 +363,13 @@
 .projects .result .match {
   color: var(--limits);
   font-weight: 600;
+}
+.gap-alone {
+  max-width: 900px;
+}
+.gap-share {
+  margin: var(--md) 0;
+}
+.gap-alone .gap-condition {
+  margin-bottom: var(--lg);
 }

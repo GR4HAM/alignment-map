@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Project from '../../components/gaps/Project.astro';
-import Rating from '../../components/gaps/Rating.astro';
-import History from '../../components/gaps/History.astro';
-import { SITE_CONFIG, getGapFormUrl, withBase } from '../../site.config';
+import Condition from '../../components/gaps/Condition.astro';
+import { withBase } from '../../site.config';
 export async function getStaticPaths() {
   return (await getCollection('gaps')).map(({ id, data }) => ({ params: { topic: id }, props: { t: data } }));
 }
@@ -12,7 +10,7 @@ const { t } = Astro.props;
 const topicId = Astro.params.topic;
 const total = t.conditions.length;
 ---
-<BaseLayout title={t.title} description={t.claim} activeNav="home">
+<BaseLayout title={t.title} description={t.claim} activeNav="home" card={topicId}>
   <div class="container page gap-page">
     <header>
       <p><a href={withBase('/')}>Critical gaps</a></p>
@@ -29,31 +27,7 @@ const total = t.conditions.length;
         </details>
       </nav>
       <div>
-        {t.conditions.map((c, n) => {
-          const projects = t.projects.filter((p) => p.conditions[0] === c.id);
-          const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
-          return <section class="gap-condition" id={c.id} aria-labelledby={`${c.id}-title`}>
-            <header>
-              <div class="spread"><span class="gap-kicker">Must be true · {n + 1} of {total}</span><span class="gap-evidence">What the evidence says: <Rating rating={c.rating} full /></span></div>
-              <h2 id={`${c.id}-title`}>{c.name}</h2>
-              <p class="gap-lead">{c.plain}</p>
-            </header>
-            <dl class="gap-facts">
-              <div><dt>If it is not true</dt><dd>{c.if_false}</dd></div>
-              <div><dt>What we know</dt><dd>{c.known}
-                <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
-              </dd></div>
-              <div class="gap-box"><dt>The critical gap</dt><dd>{c.gap}</dd></div>
-            </dl>
-            <div class="gap-projects">
-              <h3>{projects.length > 0 ? `Research that could help close this gap (${projects.length})` : 'Research that could help close this gap'}</h3>
-              {projects.map((project) => <Project project={project} topic={t} topicId={topicId} />)}
-              {projects.length === 0 && <p>No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={'#' + p.id}>{p.title}</a></>)}</>}</p>}
-            </div>
-            <History topicId={topicId} condition={c} />
-            {SITE_CONFIG.githubRepo && <p class="gap-correct"><a href={getGapFormUrl('gap-correction', `[Correction or study] ${c.name}`, { id: `${topicId}/${c.id}`, name: c.name })}>Suggest a correction or study</a></p>}
-          </section>;
-        })}
+        {t.conditions.map((c) => <Condition topic={t} topicId={topicId} condition={c} />)}
       </div>
     </div>
   </div>

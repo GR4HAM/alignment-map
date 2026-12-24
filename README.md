@@ -32,7 +32,7 @@ Run `python3 -m pipeline.maintenance weekly --offline` to check the local index 
 ## Repository structure
 
 - `content/` — Published records (the Git-backed database):
-  - `content/gaps/<topic>.json` — One safety claim per file: what must be true, the evidence, the critical gaps and proposed projects. These make up the front page.
+  - `content/gaps/<topic>.json` — One safety claim per file: what must be true, the evidence, the critical gaps and proposed projects. These make up the front page. Each condition also has its own page and preview image at `/gaps/<topic>/<condition id>/`, so changing an id breaks links people have shared.
   - `content/claims/<topic>.json` — What each factual sentence on a gap page was checked against: the source, its version, an exact quote and the date. The build fails if a sentence is added or edited without a new check.
   - `content/history/<topic>.json` — Dated reasons for every change to a condition's rating, sources, name or definition. Published entries are only added to, never edited. The build fails if a change has no entry. The format is explained in `scripts/history.mjs`.
   - `content/hypotheses/H-xxx.md`

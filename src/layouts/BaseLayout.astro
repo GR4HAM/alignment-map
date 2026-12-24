@@ -6,8 +6,13 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: 'home' | 'projects' | 'method' | 'questions' | 'graph' | 'directory' | 'about' | 'experiments';
+  /** Preview image shown when the page is shared: a path under /cards/ without the extension. */
+  card?: string;
+  cardAlt?: string;
 }
-const { title, description = SITE_CONFIG.subtitle, activeNav } = Astro.props;
+const { title, description = SITE_CONFIG.subtitle, activeNav, card = 'home', cardAlt = title } = Astro.props;
+const fullTitle = activeNav === 'home' && Astro.url.pathname === withBase('/') ? SITE_CONFIG.title : `${title} · ${SITE_CONFIG.title}`;
+const absolute = (path: string) => new URL(path, Astro.site).href;
 const pages = [
   ['home', '/', 'Critical gaps'],
   ['projects', '/projects/', 'Browse projects'],
@@ -31,7 +36,17 @@ const inMap = !['home', 'projects', 'method'].includes(activeNav ?? '');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" href={withBase('/mark.svg')} />
-    <title>{activeNav === 'home' && Astro.url.pathname === withBase('/') ? SITE_CONFIG.title : `${title} · ${SITE_CONFIG.title}`}</title>
+    <title>{fullTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(Astro.url.pathname)} />
+    <meta property="og:image" content={absolute(withBase(`/cards/${card}.png`))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
