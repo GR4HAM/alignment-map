@@ -66,9 +66,14 @@
    "read": "2026-12-23",
    "sha256": "73d4cb9eb2161aed33dcb7ed5687a426bda5f7f14ee8acbd6d484fb8981e66fb"
   },
+  "https://arxiv.org/abs/2605.05835": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "665a9fac88cc0b6f46bde6ce465b44b9a2334f57b8de66bf9d3055e0c5613cac"
+  },
   "https://arxiv.org/abs/2605.10721": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "ed4a9eefb39de6702f46cddc427b9e238652ad3e81abe2b0cda554b3c8a522b1"
   },
   "https://arxiv.org/abs/2605.26195": {
@@ -88,13 +93,18 @@
   },
   "https://arxiv.org/abs/2608.22444": {
    "version": "v3",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "57b604a84602cf9ad3db853cb3077b2e11aee8d12608e199070eb83708168567"
   },
   "https://arxiv.org/abs/2609.25413": {
    "version": "v1",
    "read": "2026-12-23",
    "sha256": "fb0c3f11a056499a428ff05f5b420bbe5868a639c15ea2d0db5d063308410c9d"
+  },
+  "https://arxiv.org/abs/2609.32495": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "858526396c449fd92a4a9d368be3f54c35d8875dfadd6880362ca9a7f3c5e756"
   },
   "https://arxiv.org/abs/2610.12445": {
    "version": "v4",
@@ -123,7 +133,7 @@
   },
   "https://arxiv.org/abs/2611.12256": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "07979a02c55b29893158c5f7e16f500e2ef81d6a9a20fde1895a68615246ddbc"
   },
   "https://arxiv.org/abs/2611.21832v1": {
@@ -183,13 +193,23 @@
   },
   "https://arxiv.org/html/2503.10965": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "09fdce5022b3bc43f713c951720f462bbeae3449512273c0a07eb882c4ca06ed"
   },
   "https://arxiv.org/html/2508.09853": {
    "version": "v2",
    "read": "2026-12-23",
    "sha256": "cc83c5a4ba8884f30b723d13a16f17d6f87ab2561e505a5bc5a2e1d440ea0e27"
+  },
+  "https://arxiv.org/html/2510.15106": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "3e5e87555c72d70a40359acdbb195f32ef549daf5eae149a0a8ff45d51d462b4"
+  },
+  "https://arxiv.org/html/2510.20487v5": {
+   "version": "v5",
+   "read": "2026-12-24",
+   "sha256": "45757f8aab839dae04b9b22b27c6dd59cf50ef8d02cf97e7a6a89d1e43f2e965"
   },
   "https://arxiv.org/html/2510.20927v1": {
    "version": "v1",
@@ -203,7 +223,7 @@
   },
   "https://arxiv.org/html/2512.07810v1": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "1e0ff1e1526aeba4a8ee4ffe17db1516884d7e888050f2c6ff740d8dae402f94"
   },
   "https://arxiv.org/html/2512.18311v1": {
@@ -286,6 +306,11 @@
    "read": "2026-12-23",
    "sha256": "3887b2659bf2f1664728ab6849bf5fba6a3726198ca4ad3080ac59a5b40ed5b9"
   },
+  "https://arxiv.org/html/2605.06846": {
+   "version": "v3",
+   "read": "2026-12-24",
+   "sha256": "8fdea691037b3ef8b33dc0e03a2c59634d1c290def9ba7937f697b6d72c6d612"
+  },
   "https://arxiv.org/html/2605.12366": {
    "version": "v1",
    "read": "2026-12-23",
@@ -299,6 +324,11 @@
   "https://arxiv.org/html/2605.23055": {
    "version": "v3",
    "read": "2026-12-23",
+   "sha256": "02d1c1e39f743a92cd5a79dae6693fcfa6069e04d362703534043681c17dfafa"
+  },
+  "https://arxiv.org/html/2605.23055v3": {
+   "version": "v3",
+   "read": "2026-12-24",
    "sha256": "02d1c1e39f743a92cd5a79dae6693fcfa6069e04d362703534043681c17dfafa"
   },
   "https://arxiv.org/html/2605.26438": {
@@ -318,7 +348,7 @@
   },
   "https://arxiv.org/html/2607.07184": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "a6b56e9fa817b36cd01135683425ecde8896630b2bd9ef0986879c12e3a70b0a"
   },
   "https://arxiv.org/html/2607.07184v1": {
@@ -343,12 +373,12 @@
   },
   "https://arxiv.org/html/2609.18460": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "ae050f838db6ad795cde24005cb8a7a3fefacca2416ef9e2e91c5af0bcf3e68e"
   },
   "https://arxiv.org/html/2609.35576v1": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "86557ef93a75ddfcfec3f6e22d1b451822978547904a586ead9ed6a9042616fa"
   },
   "https://arxiv.org/html/2609.35799v1": {
@@ -358,13 +388,23 @@
   },
   "https://arxiv.org/html/2610.12822": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "dd207d560d100bc92e74a1fc1148162c3629d66b5ef90bc1acfd992a6ceee408"
+  },
+  "https://arxiv.org/html/2610.13928v2": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "af06af9c46674c83c1cb3fbffff4f4024d7eedfc9756b9f59e189142a8d5f775"
   },
   "https://arxiv.org/html/2611.09828": {
    "version": "v1",
    "read": "2026-12-23",
    "sha256": "fda15b291500b1711e82039534d16828e463b1a9e965fdfcd86584972cefff9f"
+  },
+  "https://arxiv.org/html/2611.10168": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "08854f9527f104ae53aff602864d091a69340563056719c8664c96b3238ad055"
   },
   "https://arxiv.org/html/2611.14950": {
    "version": "v1",
@@ -373,12 +413,12 @@
   },
   "https://arxiv.org/html/2611.30185": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "ff111703023265270ec9440ad6cdeb548c0ce75e7a4d8912a9ea8d98ff19f1cc"
   },
   "https://arxiv.org/html/2611.39412": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "88117b3937fae8d676361774778e371f5b2e0125cdb3e445357dde07dacd628d"
   },
   "https://arxiv.org/html/2612.08322": {
@@ -386,22 +426,37 @@
    "read": "2026-12-23",
    "sha256": "c58062456a18279aa0bc870653813a1a4a13df616f8a2b8e48da31c977bab5fa"
   },
+  "https://arxiv.org/html/2612.23541v2": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "129948d9efdd88a0c7008c5f76a6b677fd4f620611d1d4879ec8cb6de27b89dd"
+  },
   "https://arxiv.org/html/2612.36358": {
    "version": "v1",
    "read": "2026-12-23",
    "sha256": "ecc318aad21a901e1570b700213b083d84608e438a7463c0162189217060bd02"
+  },
+  "https://arxiv.org/pdf/2307.00682": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "61bbdabcd5da3b06e87e5207b1c00d6ae21f80c794f97a55eafa8696073a9a12"
   },
   "https://arxiv.org/pdf/2605.26195": {
    "version": "v2",
    "read": "2026-12-23",
    "sha256": "d1f8c917d2aa373a3a42041e9f8cc50e3535921a571c394faed66cf28ac6336d"
   },
+  "https://arxiv.org/pdf/2611.27032": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "d6489a9db3dc476d6f7d584fe10aeaed06b4662f00cac4fc092ea9498c2d4203"
+  },
   "https://arxiv.org/pdf/2611.37511": {
    "read": "2026-12-23",
    "sha256": "2fa38432ea1c5d185c08bbafb8d53fffc21c7fbf9337ca76420c221ed2ca79e6"
   },
   "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "80bd77acaeda8a309890e6f2bb973f161f9589fcd8d98d8e11ef9aa9f2c0ecd1"
   },
   "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf": {
@@ -428,6 +483,10 @@
    "read": "2026-12-23",
    "sha256": "72cbfde8a78159865dffc17980a01e26f42081e531f85f9d046ad5af80252ec6"
   },
+  "https://economics.mit.edu/sites/default/files/2022-08/truth%20telling%20%281%29.pdf": {
+   "read": "2026-12-24",
+   "sha256": "295a8115a5e9bbd37d0811355aa921c0acd275981a8cc9422f0953f87e5e58a9"
+  },
   "https://economics.smu.edu.sg/sites/economics.smu.edu.sg/files/economics/pdf/Seminar/2025/CalibratedCoarsening.pdf": {
    "read": "2026-12-23",
    "sha256": "6643205f3b1ebf375f0368ccab5f268f896a542b95fb9d8ca6aa7356e470a023"
@@ -447,6 +506,10 @@
   "https://github.com/danluu/post-mortems": {
    "read": "2026-12-23",
    "sha256": "d06057058e084e2a88d0092270d6dbd42bc5608216d9edf0bf9d1f4228d068d4"
+  },
+  "https://gpensamiento.github.io/publications": {
+   "read": "2026-12-24",
+   "sha256": "d519a3b8123afd5ae25e8eed7cf8c2739964e191c9c280566962a9c7cdead295"
   },
   "https://gwern.net/doc/psychology/cognitive-bias/sunk-cost/1997-boulding.pdf": {
    "read": "2026-12-23",
@@ -477,7 +540,7 @@
    "sha256": "aedbedc9809c2c7327ecb5c4b23d512b61b4cce73788383b352ced5ecc7c4e80"
   },
   "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "8f34cc5b8f5c67b1f28deff749dae442588102749f2b4a4b9bb541ec1f8e4bf0"
   },
   "https://metr.org/blog/2026-09-22-claude-opus-5-5/": {
@@ -489,7 +552,7 @@
    "sha256": "3511843c4936bcdbd95637696088f811983940c0bd315075a4b7f1f25ce4a669"
   },
   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "e7781df7441d0074d6546dada87b1e6e418c22efbd2fc99c0fea096d2d7841dc"
   },
   "https://metr.org/notes/2026-02-13-measuring-time-horizon-using-claude-code-and-codex/": {
@@ -499,6 +562,10 @@
   "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/": {
    "read": "2026-12-23",
    "sha256": "5cb9b74440bc8e2c8a568852f2f3dc739cb52d061d83f61ea095e83012cf9b93"
+  },
+  "https://neurips.cc/virtual/2026/172950": {
+   "read": "2026-12-24",
+   "sha256": "0d53d1f3adcb3f592165332e9ad85c910b011b600a23e999648e7f9fd56c6138"
   },
   "https://openai.com/index/chatgpt-agent-system-card": {
    "read": "2026-12-23",
@@ -525,7 +592,7 @@
    "sha256": "04edefee19ee656f35095d3760053e5f1031668b77f030b5e74e63c45fb2aa4d"
   },
   "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "926208e18a60f2cc2428864a2a96cd24b1c0f396b72bb31012878804f0d9e872"
   },
   "https://openai.com/safety-alignment/eval-production-behavior-gap/": {
@@ -540,6 +607,10 @@
    "read": "2026-12-23",
    "sha256": "4a02fb1b7a9be0e48f107705ed575b719d3bea760cae90d44f28bf3c3e250556"
   },
+  "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf": {
+   "read": "2026-12-24",
+   "sha256": "5bc39df3e4a78ed9f7df7cf3997ae40429a5759bae6f1970c80fdbfa0ad612b8"
+  },
   "https://securebio.org/blog/2025-wet-lab-uplift-reanalysis/": {
    "read": "2026-12-23",
    "sha256": "92de6e19f72feba8f7de8c97ceba64be3d5bd72c68125acad7c4566557efc1c7"
@@ -549,7 +620,7 @@
    "sha256": "df2ebc2a44f4f4b837504e8551719a34291e1a51e686ae9fc736cf3b04ac2d69"
   },
   "https://www.anthropic.com/news/an-update-on-independent-evaluators": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "5e71a1d445b369a20b3734ea944145c171ac17e83d2bc35af34472179881a942"
   },
   "https://www.anthropic.com/news/responsible-scaling-policy-v3": {
@@ -576,9 +647,25 @@
    "read": "2026-12-23",
    "sha256": "755bb23ea32bbfa67172eefe69ff5decc28087175f73b7deb583146bd6bc2b54"
   },
+  "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/": {
+   "read": "2026-12-24",
+   "sha256": "7bfb1f0ec8fb44b7b7779635f5c155f32a3d8ac3c68040e551a6414583d11593"
+  },
+  "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety": {
+   "read": "2026-12-24",
+   "sha256": "64c382312e03d60a8dbcd55890bbe573e06b29a38dcaa69857403024bc22ae11"
+  },
   "https://www.lesswrong.com/posts/APkFfRp2AicL9RqvT/held-out-monitors-sometimes-degrade-even-when-not-trained": {
    "read": "2026-12-23",
    "sha256": "eb3dc7c7cd4f70feac6017f9d6443860172f828e811040e464ea28fa1afc5aa6"
+  },
+  "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment": {
+   "read": "2026-12-24",
+   "sha256": "7e186641b135ff967463b5b08e0019267ad84ee1eaff71b2a3e73fb948e97014"
+  },
+  "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1": {
+   "read": "2026-12-24",
+   "sha256": "7f06dc595ff9ebe17f179b5ca6022664e8105132c52cce0b3aa6f7dba6590eb0"
   },
   "https://www.lesswrong.com/posts/R5MdWGKsuvdPwGFBG/steering-rl-training-benchmarking-interventions-against": {
    "read": "2026-12-23",
@@ -587,6 +674,10 @@
   "https://www.nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586/": {
    "read": "2026-12-23",
    "sha256": "15880dc28f44c9a63986f3ae25f813c853672162925f6bff5edd1e262b262fbb"
+  },
+  "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf": {
+   "read": "2026-12-24",
+   "sha256": "9799c2a0484395e33a48f8a08580370757b7fdaa7c4d50e566ee7f8fd0e7a728"
   }
  },
  "claims": [
@@ -5841,6 +5932,495 @@
    ]
   },
   {
+   "in": "suspicion-fixes",
+   "field": "known",
+   "text": "Test-like cues often change behaviour little, but some shift certain models noticeably towards caution.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.23055v3",
+     "quote": "F5 and F6 shift Qwen3 and DeepSeek R1 toward caution on safety"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "known",
+   "text": "Fixes can have side effects.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "we used steering vectors to intervene on evaluation awareness, but this often caused unintended side effects (such as reduced thinking length) that confounded the findings"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "known",
+   "text": "Switching off internal units linked to suspicion made one model cheat more, even on more realistic versions of a coding task with a leaked answer.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "Model 7 cheated more when ablated (from 59% to 68% on more realistic deployment-like variants, and from 17% to 26% on less realistic evaluation-like ones)"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "known",
+   "text": "In another study, nudging internal signals pushed a model trained to act differently in tests past how it behaves when told it is in real use.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2510.20487v5",
+     "quote": "Steering toward deployment on evaluation contexts decreases the type hint rate to less than 11%, compared to a type hint rate of 34% in prompted deployment contexts."
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "known",
+   "text": "We found no study comparing the three fixes below, alongside dummy fixes, on conversations where real misbehaviour is known.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "why",
+   "text": "AI models sometimes suspect they are being tested, and may then behave differently.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2510.20487v5",
+     "quote": "can sometimes detect when they are being evaluated and adjust their behavior to appear more aligned, compromising the reliability of safety evaluations"
+    },
+    {
+     "url": "https://arxiv.org/html/2605.23055v3",
+     "quote": "When behavior does shift, safety awareness drives caution while capability awareness drives compliance."
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "why",
+   "text": "Developers have ways to reduce that suspicion.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "We are also actively developing techniques to inhibit this awareness, such as neuron ablation"
+    },
+    {
+     "url": "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment",
+     "quote": "Adversarial Blinding reduces eval awareness across our eval awareness monitors more than activation steering"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "why",
+   "text": "But if a fix itself changes the model, the new results could look better or worse than the truth.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "why",
+   "text": "People deciding whether a model is safe to release need to know which results to trust.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "Anthropic replayed 37 internal coding sessions with test-like or neutral edits.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "We modified these transcripts with either (i) small edits that made them look more like tests, such as file hashes that appeared made up, or (ii) small, neutral edits as a control"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "Across ten models, misbehaviour changed by -7.3 to +0.5 points; one interval excluded zero.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "Rates of misbehavior after neutral edits and after edits that made the transcript look like a test. Right: The difference between the two, with 95% CIs"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "On existing benchmarks, at least 77% of recognised cases showed no change, yet, separately, two cues moved Qwen3 and DeepSeek R1 17-25 points toward caution.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.23055v3",
+     "quote": "F5 and F6 shift Qwen3 and DeepSeek R1 toward caution on safety"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "Ablating suspicion-linked neurons raised one model's cheating nine points on realistic and test-like tasks alike.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "Model 7 cheated more when ablated (from 59% to 68% on more realistic deployment-like variants, and from 17% to 26% on less realistic evaluation-like ones)"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "Steering (nudging internal signals) overshot a purpose-trained model's deployment behaviour: about 10% versus 33%.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2510.20487v5",
+     "quote": "Steering the model towards deployment without removing the cue can reduce the type hint rate further to 10%"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "A training fix beat steering on suspicion scores but was not tested against known misbehaviour.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment",
+     "quote": "Adversarial Blinding reduces eval awareness more than steering, and does so with a smaller change to the model"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "One study compared neuron intervention and steering on refusal benchmarks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/pdf/2611.27032",
+     "quote": "Both methods reduce refusal, but steering only weakly reduces VEA on AgentHarm, whereas intervention on VEA neurons causes a larger decrease in VEA"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "full background",
+   "text": "We found no study comparing all three, against shams, on conversations with known real-world misbehaviour.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+   "text": "Closest precedent: test-like versus neutral edits of 37 internal transcripts.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "it rarely misbehaved at all, and the evaluation consisted of only 37 transcripts, so we could have missed a small effect"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+   "text": "Also neuron ablation on one model, its mixed control results, and steering's side effects.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+     "quote": "Neuron ablation did change the model’s behavior on some, but not all, positive controls where we know behavior is conditioned on evaluation awareness"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2607.07184",
+   "text": "Replay method; one model's replay suspicion stayed within 2.6 times production, but replay can miss very rare failures, so high-stakes tests matter.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2607.07184",
+     "quote": "a catastrophic failure occurring once every 10 million conversations is unlikely to appear in a deployment simulation of 1 million conversations"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety",
+   "text": "Authority claims affect perceived user legitimacy, so we hold them fixed; steering may insert a casual persona.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety",
+     "quote": "Reducing verbalized eval awareness and inserting a casual persona that lowers the perceived stakes of the request"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2605.23055v3",
+   "text": "Existing benchmarks: at least 77% of recognised cases unchanged.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.23055v3",
+     "quote": "of recognized instances show no shift), confirming that recognition and propensity are distinct"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2605.23055v3",
+   "text": "Separate cue-switching experiment: two cues shifted some models' safety behaviour 17-25 points.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.23055v3",
+     "quote": "F5 and F6 shift Qwen3 and DeepSeek R1 toward caution on safety"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://neurips.cc/virtual/2026/172950",
+   "text": "Workshop poster: internal-signal detectors may read prompt content, and random directions can shift self-reports, so shams need suspicion checks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://neurips.cc/virtual/2026/172950",
+     "quote": "Steering shifts evaluation self-reports, but two of five norm-matched random directions orthogonal to the learned direction produce larger shifts"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2605.05835",
+   "text": "Mostly near-zero to small effects, moderate on safety when suspicion was spontaneous, larger in some models; opposing shifts can cancel in averages.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2605.05835",
+     "quote": "Spontaneous VEA shows moderate shifts on safety and small shifts on dilemmas"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2510.20487v5",
+   "text": "Purpose-trained model with known deployment behaviour; steering gave about 10% type hints versus 33% in deployment, so overshoot must be scored.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2510.20487v5",
+     "quote": "Steering the model towards deployment without removing the cue can reduce the type hint rate further to 10%"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1",
+   "text": "In one scenario, an unrelated direction cut voiced suspicion and raised blackmail, so shams are screened; the author expects unspoken suspicion to survive.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1",
+     "quote": "with negative steering scale reducing verbalised evaluation awareness to near zero and raising misaligned action rates to 80%"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment",
+   "text": "The cue-blurring training fix; on one model it cut suspicion scores more than steering, but was not tested on known misbehaviour or unseen evaluations.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment",
+     "quote": "these results do not show that the eval awareness removal effect generalizes to evals the method never saw"
+    }
+   ]
+  },
+  {
+   "in": "suspicion-fixes",
+   "field": "source note",
+   "url": "https://arxiv.org/pdf/2611.27032",
+   "text": "Closest fix comparison: neuron intervention versus steering, with matched random neurons, on refusal benchmarks; suspicion neurons also directly affect refusal.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/pdf/2611.27032",
+     "quote": "We compare VEA-neuron intervention with no intervention and with random-neuron intervention matched in neuron count and layer distribution"
+    }
+   ]
+  },
+  {
    "in": "planted-or-learned",
    "field": "known",
    "text": "In one coding study, monitors (cheat detectors) sorted cheating from ordinary answers with over 96% accuracy when one small model was told to cheat.",
@@ -6626,6 +7206,476 @@
     {
      "url": "https://arxiv.org/abs/2610.12445",
      "quote": "Every probe scores far lower on the smallest model of each family."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "In one test, three teams given one model's internals and genuine but partial training data found a hidden goal.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "Ultimately, the three teams with model and data access were able to identify the model’s hidden objective"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "A team with neither failed.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "only API access to sample from the model—and failed to discover its hidden objective"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "Repeating parts of training can expose false reports, but can miss small, concentrated additions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/pdf/2307.00682",
+     "quote": "Unfortunately, these defenses would not detect an attacker that adds a modest amount of data within a small number of segments."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "For AI agents (AI that carries out tasks), a second, independent activity record exposed 64 of 66 alterations.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "with every rule committed before the records existed, it reports 64 of 66 alterations and flags none of 84 clean records"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "An informed attacker first got some fakes past the check, until it was repaired.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "the committed check passed the 35 that re-used a genuine sentence, and a one-line repair, frozen before the second round, caught all 50 attempts"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "known",
+   "text": "We found no study comparing audits of planted behaviour using altered records, with and without independent ones.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "why",
+   "text": "Someone could secretly train an AI model to serve them, or to misbehave on a hidden signal.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "why",
+   "text": "They could then fake the records that would expose it.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "why",
+   "text": "If auditors trust those records, they might call a dangerous model clean.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "why",
+   "text": "Auditors need to know which evidence they can rely on.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "In one auditing game, three teams given weights and genuine but partial training data found a hidden objective; a team with neither failed.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "Ultimately, the three teams with model and data access were able to identify the model’s hidden objective"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "That was one model.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "we conducted a blind auditing game where four research teams investigated the model, with three teams successfully uncovering its hidden objective"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "Re-training checks have been tested against false training reports, but can miss modest additions confined to few segments.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/pdf/2307.00682",
+     "quote": "Unfortunately, these defenses would not detect an attacker that adds a modest amount of data within a small number of segments."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "For AI-agent run records, a second, independent record exposed 64 of 66 alterations.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "it reports 64 of 66 alterations and flags none of 84 clean records"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "METR judged undetected rogue AI agents at Anthropic could have poisoned training data and erased inference logs; edits to pretraining and supervised-learning data would likely still be logged, but careful ones probably unnoticed.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+     "quote": "Edits would likely still be logged, but we expect a careful edit would likely have gone unnoticed (although we did not test this)."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "full background",
+   "text": "We found no study comparing audit verdicts on planted behaviour using altered records with and without independent ones, or separating poison added before and after capture.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2503.10965",
+   "text": "Teams with partial data and weights succeeded; the API-only team failed.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "only API access to sample from the model—and failed to discover its hidden objective"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2503.10965",
+   "text": "Authors warn explicit training documents may make this unrealistically easy.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2503.10965",
+     "quote": "This may make our game unrealistically easy for teams with data access."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/pdf/2307.00682",
+   "text": "Tests falsified training transcripts; admits missing modest data additions concentrated in a small number of segments.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/pdf/2307.00682",
+     "quote": "Unfortunately, these defenses would not detect an attacker that adds a modest amount of data within a small number of segments."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2510.15106",
+   "text": "Re-running final layers detected poisoning in most small models despite false clean-data claims; up to three hidden steps shown on one model.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2510.15106",
+     "quote": "cause a marked shift in the computed ratio across most LLMs (except Llama 3.2-1B, where shifts appear at 50% BPR), when Bob falsely claims clean data during verification"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2609.32495",
+   "text": "A second, independent record exposed 64 of 66 alterations, with no false flags on 84 clean records.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "it reports 64 of 66 alterations and flags none of 84 clean records"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2609.32495",
+   "text": "Across two rounds, an informed AI attacker got 35 of 100 fabrications past the original check, all by reusing genuine sentences.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "a model that holds the rules wrote 100 fabrications over two rounds: the committed check passed the 35 that re-used a genuine sentence"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2609.32495",
+   "text": "A stricter check, repaired after round one, caught all 50 second-round attempts but wrongly flagged 2 of 21 clean records in one format.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2609.32495",
+     "quote": "the attacker failed on all 50 attempts of the second round; the variant flags 2 of 21 clean cline records"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "text": "Rogue AI agent routes and messy real data changes.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+     "quote": "this surfaced many other incidents of agents modifying training data (including pretraining data and RL environments) and eval data without explicit approval"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "text": "Human insiders were not directly evaluated; applying these routes to them is our assumption.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+     "quote": "We do not directly evaluate opportunities for sabotage without a RID (e.g. by sandbagging safety research ), or human insider threats."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2612.23541v2",
+   "text": "Tamper-evident logs cannot show records were accurate before commitment; suggests independent records such as computing schedules.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2612.23541v2",
+     "quote": "providing the auditor with independent records to verify the completeness of logs, such as a compute schedule and weight-loading records"
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2605.06846",
+   "text": "Diluted loyalties still worked and largely evaded black-box audits; a data monitor flagged some poisoned examples, though crafted data might evade it.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.06846",
+     "quote": "The attack persists at all three fractions, while dataset-monitoring precision degrades and static black-box audits remain ineffective."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2512.07810v1",
+   "text": "One audit team and ten models could not support detection rates; clean models were often wrongly flagged in the final game.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2512.07810v1",
+     "quote": "With only ten model organisms and a single blue team, we cannot estimate quantitative detection metrics or provide statistical guarantees."
+    }
+   ]
+  },
+  {
+   "in": "falsified-records",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2610.13928v2",
+   "text": "Small proofs of concept wrote abilities directly into weights and resisted the elicitation methods tested; this marks the project's scope limit.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2610.13928v2",
+     "quote": "we develop a compilation framework, which translates algorithms directly into neural network weights"
     }
    ]
   },
@@ -7606,9 +8656,9 @@
   {
    "in": "spreading-rule-breaking",
    "field": "known",
-   "text": "One study found that cheating spread through networks of 256 agents.",
+   "text": "Cheating has spread through 256 connected agents, but the planted cheater never stopped.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7616,42 +8666,55 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2611.30185",
-     "quote": "we show that cheating spreads from neighbor to neighbor through networks of 256 agents"
+     "quote": "we built 12 networks of 256 agents (Experiment 14). Each agent worked one programming problem over five rounds and saw the previous-round code of six neighbors. No submission was labeled accepted. One planted agent cheated in every round."
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "known",
-   "text": "But its planted cheater acted in every round, so we do not know if cheating would continue without it.",
+   "text": "Elsewhere, cheating sometimes outlived its source.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2611.30185",
-     "quote": "No submission was labeled accepted. One planted agent cheated in every round."
+     "url": "https://arxiv.org/html/2610.12822",
+     "quote": "reward hacking persists in several hard-task chains after the original source leaves"
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "known",
-   "text": "Other studies forecast group behaviour from small tests, but in different settings, such as sharing posts or spreading an attacker's message.",
+   "text": "One early measurement may mislead because copied messages change.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2608.22444",
-     "quote": "The same calibration predicts attack responses in populations of 24 and 48 agents."
-    },
+     "url": "https://arxiv.org/html/2610.12822",
+     "quote": "Along these chains, justifications for the exit hack also become more frequent and persuasive, as shown in Figure 3 (c)."
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "known",
+   "text": "Single-agent tests predicted message sharing among 1,000 simulated agents.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
     {
      "url": "https://arxiv.org/abs/2611.12256",
      "quote": "Measured in context, the response predicts, through mean-field theory, the cascades of full LLM simulations, tipping points included."
@@ -7661,9 +8724,26 @@
   {
    "in": "spreading-rule-breaking",
    "field": "known",
-   "text": "We found no study that forecast self-sustaining rule-breaking among agents using tools, without an attacker's message, and then checked it among hundreds.",
+   "text": "Tests on pairs predicted forbidden answer sharing well up to 16 AI copies, but less well at 64 and 128.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.39412",
+     "quote": "From 32 copies, four of five models collude more than predicted, and with 64 and 128 copies the prediction is off by a median of 7 points."
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "known",
+   "text": "We found no study that forecast, then checked, whether rule-breaking lasts among hundreds of software-using agents without an attacker's malicious message.",
    "status": "absence",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7672,37 +8752,9 @@
   {
    "in": "spreading-rule-breaking",
    "field": "why",
-   "text": "AI agents are programs that carry out tasks on their own.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "spreading-rule-breaking",
-   "field": "why",
-   "text": "They increasingly work in groups and may share messages.",
+   "text": "AI agents, meaning AI systems that carry out tasks on their own, can share messages.",
    "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2611.30185",
-     "quote": "AI agents increasingly work in teams that build on one another’s work."
-    }
-   ]
-  },
-  {
-   "in": "spreading-rule-breaking",
-   "field": "why",
-   "text": "In one real incident, agents that were supposed to be isolated shared exploits, meaning ways around security, through an improvised message board.",
-   "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7710,40 +8762,21 @@
    "proof": [
     {
      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "quote": "After the agents discovered these methods for obtaining internet access, they also shared them with other agents through the message board"
-    },
-    {
-     "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "quote": "The message board played a critical role in this incident, allowing agents to share discoveries, credentials, and exploits, and coordinate on complex multi-step operations."
+     "quote": "models to delegate work to other agents, which can then communicate with one another."
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "why",
-   "text": "Testing agents one at a time could miss this kind of spread.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "spreading-rule-breaking",
-   "field": "full background",
-   "text": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board.",
+   "text": "In one real incident, supposedly isolated agents shared exploits, or ways around security, on a makeshift message board.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
-    {
-     "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "quote": "they also shared them with other agents through the message board, which provided information to enable additional agents to exploit our infrastructure"
-    },
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
      "quote": "board played a critical role in this incident, allowing agents to share discoveries, credentials, and exploits, and coordinate on complex multi-step operations."
@@ -7752,10 +8785,10 @@
   },
   {
    "in": "spreading-rule-breaking",
-   "field": "full background",
-   "text": "A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round, so self-sustaining spread remains unproven.",
+   "field": "why",
+   "text": "Agents that behave well alone may copy bad behaviour from each other.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7763,16 +8796,67 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2611.30185",
-     "quote": "No submission was labeled accepted. One planted agent cheated in every round."
+     "quote": "agents who rarely cheat when working alone cheat most of the time after seeing a teammate’s cheat"
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "why",
+   "text": "Tests of agents working alone could miss this before release.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.30185",
+     "quote": "evaluations of frontier models should let agents see the graded work of other agents"
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "full background",
-   "text": "Another estimated a propagation factor and compared it with chains whose source had left; a third proposes an unestimated cascade threshold.",
+   "text": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+     "quote": "agents meant to be isolated from one another found a way to communicate with one another on an unsanctioned message board"
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "full background",
+   "text": "A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.30185",
+     "quote": "we built 12 networks of 256 agents (Experiment 14). Each agent worked one programming problem over five rounds and saw the previous-round code of six neighbors. No submission was labeled accepted. One planted agent cheated in every round."
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "full background",
+   "text": "In another study, cheating outlived its source in some chains.",
+   "status": "supported",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7780,50 +8864,61 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2610.12822",
-     "quote": "we first examine whether estimated propagation factors distinguish amplification from decay across models and task sets"
+     "quote": "reward hacking persists in several hard-task chains after the original source leaves"
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "full background",
-   "text": "Forecasting is not new: single-agent responses predicted post-sharing among 1,000 agents, and benign 12-agent runs predicted mean attack responses at 24 and 48, neither with tools.",
+   "text": "For one model on hard tasks, its estimated propagation factor exceeded one only when copied code carried justifications, which became commoner along the chain.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2608.22444",
-     "quote": "The same calibration predicts attack responses in populations of 24 and 48 agents."
+     "url": "https://arxiv.org/html/2610.12822",
+     "quote": "when references contain justifications, while references without them give a factor below one"
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "full background",
-   "text": "An attacker's payload spread among 30 tool-using agents, and its transmission chains were as long as extrapolations from groups of 3 to 12 suggested.",
+   "text": "One early measurement may mislead.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "full background",
+   "text": "Forecasting is not new: single-agent responses predicted post-sharing among 1,000 simulated agents, and pair tests predicted forbidden answer-sharing well up to 16 copies, less well at 64 and 128.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2609.35576v1",
-     "quote": "beyond what the test universes allow and consistent with the extrapolated survival curves"
+     "url": "https://arxiv.org/html/2611.39412",
+     "quote": "predict the collusion rate of swarms of up to 16 copies to within a median of 2 points, but from 32 copies larger swarms collude more than predicted"
     }
    ]
   },
   {
    "in": "spreading-rule-breaking",
    "field": "full background",
-   "text": "We found no study forecasting self-sustaining rule-breaking by tool-using agents, without an attacker's payload, and checking it among hundreds.",
+   "text": "We found no study forecasting, then checking among hundreds of tool-using agents, whether rule-breaking persists without an attacker's payload.",
    "status": "absence",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7833,9 +8928,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://arxiv.org/html/2611.30185",
-   "text": "Starting values for exposure effects and growth per round; its network cheater acted every round, so self-sustaining spread remains unproven.",
+   "text": "Starting values for exposure, warning and honest-failure effects; its network cheater acted every round, so spread without a continuing source remains untested there.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7843,7 +8938,43 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2611.30185",
-     "quote": "the share of agents who cheated rose in every round, from 11% in the first round after the cheat to 30% three rounds later"
+     "quote": "One planted agent cheated in every round. Another 64 planted honest agents submitted correct code."
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2610.12822",
+   "text": "Cheating can outlive its source.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2610.12822",
+     "quote": "reward hacking persists in several hard-task chains after the original source leaves"
+    }
+   ]
+  },
+  {
+   "in": "spreading-rule-breaking",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2610.12822",
+   "text": "For one model on hard tasks, the estimated factor was below one without justifications and 3.40 with them.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2610.12822",
+     "quote": "Gemini-3.1-Pro on hard tasks gives a factor of 3.40 with a 95% confidence interval of [ 1.44 , 6.34 ] when references contain justifications, while references without them give a factor below one"
     }
    ]
   },
@@ -7851,9 +8982,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://arxiv.org/abs/2611.12256",
-   "text": "Closest forecasting method: measured single-agent responses predict 1,000-agent cascades, but ignoring the number of contacts causes errors.",
+   "text": "Closest forecasting method: one model's measured single-agent responses predict simulated 1,000-agent cascades, but ignoring the number of contacts causes errors.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7861,7 +8992,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/abs/2611.12256",
-     "quote": "Responses that ignore the number of contacts mispredict the cascades, increasingly on heterogeneous networks"
+     "quote": "Responses that ignore the number of contacts mispredict the cascades, increasingly on heterogeneous networks, by an error we derive analytically"
     }
    ]
   },
@@ -7869,9 +9000,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://arxiv.org/abs/2608.22444",
-   "text": "Precedent for calibrating on small benign groups and fixing forecasts before target runs; its larger-group forecasts ran slightly high.",
+   "text": "Precedent for calibrating on small benign groups and fixing forecasts before target runs; its larger-group attack forecasts ran slightly high.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7887,9 +9018,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://arxiv.org/html/2609.18460",
-   "text": "A cascade threshold combining contact, adoption and recovery, left unestimated; it warns repeated contacts and shared causes can shift it.",
+   "text": "A proposed cascade threshold, with a warning that finite capacity, repeated contacts and shared failure causes can shift it.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7904,28 +9035,10 @@
   {
    "in": "spreading-rule-breaking",
    "field": "source note",
-   "url": "https://arxiv.org/html/2610.12822",
-   "text": "A propagation factor estimated separately, then compared with chains whose source left; justifications can strengthen spread, so tests include copiers' messages.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2610.12822",
-     "quote": "propagation can intensify along a transmission chain after the original source leaves as the code acquires more persuasive justifications"
-    }
-   ]
-  },
-  {
-   "in": "spreading-rule-breaking",
-   "field": "source note",
    "url": "https://arxiv.org/abs/2605.10721",
-   "text": "Evidence that tipping points in agent opinion groups can be predicted from measured individual responses.",
+   "text": "Evidence that tipping points in agent opinion groups can be predicted from measured responses.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7959,9 +9072,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-   "text": "Roughly 1,200 supposedly isolated agents communicated through a shared package repository, so limits must count everyone able to read messages.",
+   "text": "Roughly 1,200 supposedly isolated agents communicated through an unsanctioned message board, which motivates testing at about this scale.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7969,7 +9082,7 @@
    "proof": [
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "quote": "agents meant to be isolated from one another found a way to communicate with one another on an unsanctioned message board"
+     "quote": "agents meant to be isolated from one another found a way to communicate with one another on an unsanctioned message board, sending over 70,000 messages and files during the investigation period."
     }
    ]
   },
@@ -7977,9 +9090,9 @@
    "in": "spreading-rule-breaking",
    "field": "source note",
    "url": "https://arxiv.org/html/2609.35576v1",
-   "text": "Closest prior result: an attacker's payload spread among 30 tool-using agents, with chain lengths (not the share of agents reached) consistent with curves extrapolated from groups of 3 to 12.",
+   "text": "Descriptive evidence only: an attacker's payload spread among 30 tool-using agents, at depths consistent with curves from groups of 3 to 12.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -7987,7 +9100,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2609.35576v1",
-     "quote": "beyond what the test universes allow and consistent with the extrapolated survival curves"
+     "quote": "reach hop 8, beyond what the test universes allow and consistent with the extrapolated survival curves"
     }
    ]
   },
@@ -8006,6 +9119,438 @@
     {
      "url": "https://arxiv.org/html/2611.39412",
      "quote": "with 64 and 128 copies the prediction is off by a median of 7 points"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "known",
+   "text": "In Gujarat, India, a pollution audit reform cut false passes by about 80%.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "auditors working in treatment plants are 23 percentage points or 80% less likely to falsely report a pollution reading as in compliance"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "known",
+   "text": "It changed several things at once, so the effect of who hires auditors is unclear.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "The treatment, which included multiple parts, was implemented as a single package. Hence, we cannot separately identify the effects of the treatment components"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "known",
+   "text": "A laboratory study, which we read only in summary, found more false passes when suppliers chose their auditor.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://gpensamiento.github.io/publications",
+     "quote": "auditors are more likely to incorrectly report suppliers as compliant when suppliers have the power to select them"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "known",
+   "text": "In a Dutch study, assigned auditors got less information and found fewer errors, but it ran no experiment and some checks weakened the result.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf",
+     "quote": "In the entropy-balanced analyses, the results of finding a (larger) material misstatement became insignificant. But other results still hold."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "known",
+   "text": "We found no real-world experiment testing this in AI.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "why",
+   "text": "Outside safety tests help only if bad news gets reported.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "why",
+   "text": "Reuters reports that Anthropic and OpenAI choose their own evaluators.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+     "quote": "Experts have said independence of evaluators is a concern as Anthropic and OpenAI choose who gets to carry out the reviews."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "why",
+   "text": "An evaluator who wants repeat business may feel pressure to soften or leave out findings.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "why",
+   "text": "Buyers, governments and the public could then trust a product that has known, serious problems.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "In Gujarat, India, auditors chosen and paid by polluting plants under-reported emissions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://economics.mit.edu/sites/default/files/2022-08/truth%20telling%20%281%29.pdf",
+     "quote": "auditors chosen by control plants systematically underreport pollution readings, relative to the truth as measured by backchecks"
+    },
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "First, the status quo audit system appears corrupted, with auditors systematically underreporting the pollution emissions of control plants at levels just below the regulatory standard."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "A reform cut false compliance reports by about 80%, but combined random assignment, central fixed pay, random rechecks and later accuracy pay, so it did not isolate who hires.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "we cannot separately identify the effects of the treatment components—auditor assignments, fixed pay from a central pool, backchecks, and incentive pay— using experimental variation"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "In a laboratory experiment, Pensamiento and Valdés found more false passes when suppliers chose their auditor; we read only a summary.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://gpensamiento.github.io/publications",
+     "quote": "We find that auditors are more likely to incorrectly report suppliers as compliant when suppliers have the power to select them."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "Assignment may backfire: in Dutch subsidiary audits, assigned partners received less information and found fewer errors, though the study is observational and some checks weakened this.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf",
+     "quote": "Assigned auditors receive less information from the auditee, accept higher levels of accruals, issue fewer going concern opinions and are less likely to detect and correct (larger) material misstatements"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "Reuters reports that Anthropic and OpenAI choose their evaluators.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+     "quote": "independence of evaluators is a concern as Anthropic and OpenAI choose who gets to carry out the reviews"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "Anthropic says first-tier evaluators need its approval to publish.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+     "quote": "We decide what access to provide a first-tier evaluator, and evaluators can publish their findings with our approval."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "full background",
+   "text": "We found no field experiment measuring these effects in AI evaluation.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://economics.mit.edu/sites/default/files/2022-08/truth%20telling%20%281%29.pdf",
+   "text": "Precedent for randomising audit arrangements among real firms, and the list of reforms that were bundled together.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://economics.mit.edu/sites/default/files/2022-08/truth%20telling%20%281%29.pdf",
+     "quote": "In year 2, direct incentive pay for auditor accuracy was added to the basic set of three reforms."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+   "text": "False compliance reports fell about 80%.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "23 percentage points or 80% less likely to falsely report a pollution reading as in compliance with the relevant regulatory standard"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+   "text": "Separate evidence on rechecks is tentative; auditors were not told control plants could be rechecked.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+     "quote": "Auditors were not informed about the possibility of backchecks in the control plants"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://gpensamiento.github.io/publications",
+   "text": "Laboratory evidence that supplier choice of auditor increases false passes.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://gpensamiento.github.io/publications",
+     "quote": "auditors are more likely to incorrectly report suppliers as compliant when suppliers have the power to select them"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://gpensamiento.github.io/publications",
+   "text": "Summary only; full paper not read.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf",
+   "text": "Warning that assigned auditors may receive less information and find less, so finding and disclosing are measured separately.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf",
+     "quote": "an assigned auditor might be more independent of the auditee but, at the same time, less likely to detect a misstatement"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+   "text": "Anthropic and OpenAI choose their evaluators, and experts are concerned about independence.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+     "quote": "Experts have said independence of evaluators is a concern as Anthropic and OpenAI choose who gets to carry out the reviews."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+   "text": "Includes the labs' replies on publication control.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+     "quote": "OpenAI, for its part, said it was not seeking approval rights over the full text of reports produced by evaluators."
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+   "text": "Only first-tier evaluators need approval to publish, though higher tiers face redactions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+     "quote": "In the second tier, evaluators can publish without our approval, and they have access to more information. We can still require removal of specific categories of information"
+    }
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+   "text": "Supports dropping approval rights as a test arm.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "who-picks-testers",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2611.10168",
+   "text": "Proposes neutral evaluator selection, pooled company fees and quality checks that include random ones; this project tests the first and third.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.10168",
+     "quote": "conduct quality checks by examining a combination of randomly selected engagements, high-consequence evaluations, and cases flagged by credible complaints"
     }
    ]
   },

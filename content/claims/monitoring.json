@@ -1,5 +1,13 @@
 {
  "sources": {
+  "https://alignment.anthropic.com/2026/reward-seeker/": {
+   "read": "2026-12-24",
+   "sha256": "11c0bc6708be87887d9cdd427b396fdbdf85fc5d98135f22bc03d3988347894c"
+  },
+  "https://alignment.anthropic.com/reports/working-around-safety-measures/": {
+   "read": "2026-12-24",
+   "sha256": "7d30c3081c50b0f8c3201346d9c6a298c48a54fc18f7e0fb6b75b3a8bc2f9adf"
+  },
   "https://anthropic.com/engineering/claude-code-auto-mode": {
    "read": "2026-12-23",
    "sha256": "e7cddda90772613a446dad7432c5998b992c92515c8c41bfad9aa685ac8c2c37"
@@ -33,6 +41,11 @@
    "read": "2026-12-23",
    "sha256": "d960947b49482c1b338fdb3dbd8dfdf4d41b3bd133bf09c13147563ccb7cf771"
   },
+  "https://arxiv.org/abs/2510.15395": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "5896a605a1dc39a7803172e7bd4ebc849d0de4b4b482e21526c648a21ccb8736"
+  },
   "https://arxiv.org/abs/2512.13526": {
    "version": "v1",
    "read": "2026-12-23",
@@ -42,11 +55,6 @@
    "version": "v1",
    "read": "2026-12-23",
    "sha256": "e551958bab98b6b71d8ee4ae907118e8a786d6e8f1dd60d9d0c239bb970f8f59"
-  },
-  "https://arxiv.org/abs/2605.18583": {
-   "version": "v1",
-   "read": "2026-12-23",
-   "sha256": "f15fa24a47e4fb63ead8f76b9566c50eb1c075015252c0e6ec51f11448cfc1da"
   },
   "https://arxiv.org/abs/2605.31593": {
    "version": "v1",
@@ -62,16 +70,6 @@
    "version": "v3",
    "read": "2026-12-23",
    "sha256": "b7afb99ae494349c98d244e40e156da86573ba7571411452792437e04dc164f5"
-  },
-  "https://arxiv.org/abs/2608.07556": {
-   "version": "v3",
-   "read": "2026-12-23",
-   "sha256": "8ee7c6dc4544b09ca466923452db2c17411e7d7096e80a32f94844b0eb005eb5"
-  },
-  "https://arxiv.org/abs/2608.24569": {
-   "version": "v2",
-   "read": "2026-12-23",
-   "sha256": "88115b4b16e0f01acd55789a33d393fadbd90c8bc115c08418bfb78c15510a92"
   },
   "https://arxiv.org/abs/2609.21284": {
    "version": "v1",
@@ -116,11 +114,6 @@
    "version": "v2",
    "read": "2026-12-23",
    "sha256": "99ff8fb5e9f0d936dd288fea8336238d0c16dbfc4b9e641af46cc09c87778005"
-  },
-  "https://arxiv.org/html/2509.14260v2": {
-   "version": "v2",
-   "read": "2026-12-23",
-   "sha256": "ad8c9ec9f16e19d7694ff4abbdf30e5542179907c747cf84dfc787b3e62660e4"
   },
   "https://arxiv.org/html/2509.25302v2": {
    "version": "v2",
@@ -222,20 +215,15 @@
    "read": "2026-12-23",
    "sha256": "b304802882e00a10d3b6458a6df64b52d894af404040b771554f533daa8a0316"
   },
-  "https://arxiv.org/html/2604.19784v1": {
-   "version": "v1",
-   "read": "2026-12-23",
-   "sha256": "4309e0e7361c07803be48c521dfa0dcc4c5ba4f65dbe482bf6a1d6408a8ce325"
+  "https://arxiv.org/html/2604.16286v2": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "e3c670a983ff91a2a890416b15ce4506df628bb7818d17c340f426617239c6ab"
   },
-  "https://arxiv.org/html/2604.23374": {
-   "version": "v1",
-   "read": "2026-12-23",
-   "sha256": "7bda7713231773e220c2bb11972c3f0715e9aeacd1dcaacdeb760790d17437fa"
-  },
-  "https://arxiv.org/html/2605.06490": {
-   "version": "v3",
-   "read": "2026-12-23",
-   "sha256": "f53e318a639a8ced681aa26a58d3cd466633714275915573dd5b6181a7e464d8"
+  "https://arxiv.org/html/2604.21965": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "00b0cf6939b8493b47cf9070c87329f110c78e2b41d6947ed66ec28126e45b77"
   },
   "https://arxiv.org/html/2605.09684v1": {
    "version": "v1",
@@ -244,7 +232,7 @@
   },
   "https://arxiv.org/html/2605.11029": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "4753afac2311f03de61a76fa4fc57140f8b3d9a50a6986ee14b5718d27187045"
   },
   "https://arxiv.org/html/2605.12366": {
@@ -269,17 +257,12 @@
   },
   "https://arxiv.org/html/2605.29178": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "77cdf04e0092452b4f34a87f8c8a7168b4040e0ad1632ce75806ff0f9d77d077"
-  },
-  "https://arxiv.org/html/2605.29729v2": {
-   "version": "v2",
-   "read": "2026-12-23",
-   "sha256": "9b62d61fae398b1d43ba2821fc777abc140e96d6c8f2dd73d1330a354027ac23"
   },
   "https://arxiv.org/html/2605.31593": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "7454c5e7e6115d3bca4a2eb5ee0f377aaa9510c7627851a82a79230c422fc48a"
   },
   "https://arxiv.org/html/2605.31593v1": {
@@ -312,11 +295,6 @@
    "read": "2026-12-23",
    "sha256": "7c981a58cbfd2cfd913ba75dbb24c29b9f86169662640a70416f05c68721d731"
   },
-  "https://arxiv.org/html/2607.02514": {
-   "version": "v2",
-   "read": "2026-12-23",
-   "sha256": "74e4adcbfcf229a6495c0339dffcedb4f3e2fd452188512635f070c8f3d3eb79"
-  },
   "https://arxiv.org/html/2607.02514v1": {
    "version": "v1",
    "read": "2026-12-23",
@@ -347,6 +325,11 @@
    "read": "2026-12-23",
    "sha256": "6b4c8d0617a221153ec8b4134cf3efcb65430d4f3e9b52d74045994af82a927e"
   },
+  "https://arxiv.org/html/2607.19321v1": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "4f555e612896c8c78c5199acb156e914720753a05d28eb834d6fb15538e77366"
+  },
   "https://arxiv.org/html/2607.25364v3": {
    "version": "v3",
    "read": "2026-12-23",
@@ -359,12 +342,12 @@
   },
   "https://arxiv.org/html/2609.06966": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "dc95f21f576dc6ddde98608ba436781dc902fed6e8c3d517d7400294c576836d"
   },
   "https://arxiv.org/html/2609.19587": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "46259d3b15fedf9c68a49481d40fe9cec29114c75732ed61cd3a0aeeb91bf610"
   },
   "https://arxiv.org/html/2609.20211": {
@@ -379,7 +362,7 @@
   },
   "https://arxiv.org/html/2609.30217": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "2c753b78fe7a263f9fe18e56b94cf5817788bc42bf1cc1c98f1ff6ade57f52d2"
   },
   "https://arxiv.org/html/2609.36573": {
@@ -389,8 +372,18 @@
   },
   "https://arxiv.org/html/2610.13227": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "823bd6e7a5d97233fbf0ac607685f1b8e5d5a126823f1726316ce1771c966e8e"
+  },
+  "https://arxiv.org/html/2610.17062v1": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "93aabce7d6b19505d70a1980b1476ea0cab4c0d357bb8c55a474dd9a2f9926ca"
+  },
+  "https://arxiv.org/html/2610.23233": {
+   "version": "v2",
+   "read": "2026-12-24",
+   "sha256": "e140343f141363c1b440482556f88761d0f5ebc6aa13ba39e1ed3ca5dfc7660d"
   },
   "https://arxiv.org/html/2610.24052": {
    "version": "v2",
@@ -412,6 +405,11 @@
    "read": "2026-12-23",
    "sha256": "7f5e68f516318cf040f549e205611636ec548d5252a93604ce7c9307080198d6"
   },
+  "https://arxiv.org/html/2610.30949v1": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "062984781f59bfab06222c5895ac7db661d6a085358c5f87885227c9c20dd1e1"
+  },
   "https://arxiv.org/html/2610.31593": {
    "version": "v1",
    "read": "2026-12-23",
@@ -427,6 +425,11 @@
    "read": "2026-12-23",
    "sha256": "6c3113e50f88f1aebb1bed03a5a680124dbd5028af69c411fadfbd46aa948516"
   },
+  "https://arxiv.org/html/2611.09828v1": {
+   "version": "v1",
+   "read": "2026-12-24",
+   "sha256": "fda15b291500b1711e82039534d16828e463b1a9e965fdfcd86584972cefff9f"
+  },
   "https://arxiv.org/html/2611.15223v1": {
    "version": "v1",
    "read": "2026-12-23",
@@ -434,7 +437,7 @@
   },
   "https://arxiv.org/html/2611.21832v1": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "d8c48ec7d3540985b6ac9c57960db6dae83db34b5721d43282c19e21d7dc959f"
   },
   "https://arxiv.org/html/2611.34934": {
@@ -451,11 +454,6 @@
    "version": "v1",
    "read": "2026-12-23",
    "sha256": "b5114b78b14576c28428310ca589039ea39ebfeb17b9e5631de98e9723edc85e"
-  },
-  "https://arxiv.org/html/2612.30191v1": {
-   "version": "v1",
-   "read": "2026-12-23",
-   "sha256": "897524ad53c0ec6acb2d5afb8034ca54b02624499fe76f2081dbaef54578bf09"
   },
   "https://arxiv.org/pdf/2506.09365": {
    "version": "v1",
@@ -494,9 +492,17 @@
    "read": "2026-12-23",
    "sha256": "e956d30705149967da864b6dd173ca9c20fb1fb5c2a8c8d46cc090d1a92564a6"
   },
+  "https://deepmind.google/documents/63/SecurityOversightAgent.pdf": {
+   "read": "2026-12-24",
+   "sha256": "45c0dcf22f6de5438689323f5064aff6755eb63fe5f87a03f2da4ec0a249c453"
+  },
   "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html": {
    "read": "2026-12-23",
    "sha256": "1f675530f470e390cad8127a8592341803ed926975253da76772e4b0ea627822"
+  },
+  "https://eprints.whiterose.ac.uk/id/eprint/192743/": {
+   "read": "2026-12-24",
+   "sha256": "53db08d8a85ce34207d2a73b792ec6e3996eb322175309fe311b06858bfd1407"
   },
   "https://huggingface.co/papers/2607.14166": {
    "read": "2026-12-23",
@@ -505,10 +511,6 @@
   "https://learn.chatgpt.com/docs/sandboxing/auto-review.md": {
    "read": "2026-12-23",
    "sha256": "088a9f2a8a53076cb7832c3f2e6085b0a4c770f92d01d217fea4baceb176266d"
-  },
-  "https://learn.microsoft.com/en-us/defender-xdr/alerts-incidents-correlation": {
-   "read": "2026-12-23",
-   "sha256": "387df2cb1773cec28c4adcd6efac1bb626ce3d7f1c821448ad1a3164ed26cea4"
   },
   "https://lesswrong.com/posts/yrbyyvFvuaGfRAtB7/evaluating-offline-monitoring-of-internal-ai-agents-2": {
    "read": "2026-12-23",
@@ -521,6 +523,10 @@
   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/": {
    "read": "2026-12-23",
    "sha256": "e7781df7441d0074d6546dada87b1e6e418c22efbd2fc99c0fea096d2d7841dc"
+  },
+  "https://neurips.cc/virtual/2026/165488": {
+   "read": "2026-12-24",
+   "sha256": "eec9139cfcea6814398a1073fe12513f8e5dd27ad0e17f49410eceb924651cf4"
   },
   "https://openai.com/index/how-we-detect-frontier-model-misalignment/": {
    "read": "2026-12-23",
@@ -547,7 +553,7 @@
    "sha256": "b3007b1310b26b933c35dbafd4dfd059e235e635a4350c6cc732b15d81252a99"
   },
   "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/": {
-   "read": "2026-12-23",
+   "read": "2026-12-24",
    "sha256": "49b0cc2a159e4d7b62e6dc3a66bef81e337abf4cd44984993be37d89d74185bf"
   },
   "https://stars.library.ucf.edu/scopus2015/9955": {
@@ -582,13 +588,17 @@
    "read": "2026-12-23",
    "sha256": "7f06dc595ff9ebe17f179b5ca6022664e8105132c52cce0b3aa6f7dba6590eb0"
   },
+  "https://www.lesswrong.com/posts/adZq8a5s5K3FomyHC/llms-learn-to-evade-latent-monitors-from-prior-feedback": {
+   "read": "2026-12-24",
+   "sha256": "a2d32ae6fbda4c62e15893d1468940ac0dff7d4e1e32340422a2853186783e53"
+  },
+  "https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors": {
+   "read": "2026-12-24",
+   "sha256": "4305d444d9cb06ed294c2b4f848149fb3768afd596d05d842d102eda02394d6e"
+  },
   "https://www.lesswrong.com/posts/smE9h9RnaK7FWKBZ2/measuring-coding-agent-misalignment-in-the-wild-1": {
    "read": "2026-12-23",
    "sha256": "663fdad3aa5e8ffece583782a5f8421a253caa84ed838ab41c2f42e0d29e9cd1"
-  },
-  "https://www.lesswrong.com/posts/wnzkjSmrgWZaBa2aC/self-preservation-or-instruction-ambiguity-examining-the": {
-   "read": "2026-12-23",
-   "sha256": "1035a62f8760805f8368f6a1da25562709ce2edbf0077d384cb9ae87f97d9bd1"
   },
   "https://www.nist.gov/system/files/documents/2026/10/16/Key_Practices_for_Incident_Readiness_and_Response_in_Super_Intelligence%20_Training_and_Evaluation.pdf": {
    "read": "2026-12-23",
@@ -597,6 +607,10 @@
   "https://www.povertyactionlab.org/evaluation/improving-security-through-concentrated-policing-bogota-colombia": {
    "read": "2026-12-23",
    "sha256": "39a9592cc8ec713559c30461e21a95b3e3da2d60a63e128717a01cbc9e0d77c4"
+  },
+  "https://www.redwoodresearch.org/blog/continual-learning-might-make-your": {
+   "read": "2026-12-24",
+   "sha256": "2c236cc9a4de6a8de783be5ae525e658fa9d3a6efa9c0623adfa78de75f2ed4d"
   }
  },
  "claims": [
@@ -4391,716 +4405,375 @@
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "known",
-   "text": "In one test, nine of ten agents sometimes got around monitors blocking their tasks, which differs from removing them.",
+   "text": "In one study, human auditors (checkers) had extensive records and could rerun code.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2609.30217",
-     "quote": "We observe that evaluated agents except GPT-6 Astra show instrumental evasion across some tasks despite monitor denials."
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "Auditors could use any AI agents released as of June 1, 2026 and could rerun code or conduct additional experiments with unbounded compute"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "known",
-   "text": "Tests of Gemini models and some openly available models found no sabotage without prompting.",
+   "text": "They fully identified sabotage in 17% of opportunities.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2605.29729v2",
-     "quote": "the models do not scheme or sabotage on any of the evaluations"
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "Across 155 opportunities to identify a mechanism, auditors missed 114 (74%), fully identified 27 (17%), and partially identified 14 (9%)."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "known",
-   "text": "In a small study of agents overstepping permission, wording made a sizeable difference.",
+   "text": "They chose their own checks, so the study cannot show whether checking helps.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2605.18583",
-     "quote": "removing the consent declaration raises the overeager rate by 11.9 – 17.2 pp on every base model"
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "These comparisons are descriptive: participants contributed multiple audits, assignments differed in difficulty, and auditors chose their own tools."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "known",
-   "text": "A wider study found a small effect that could be chance.",
+   "text": "Running experiments generally helps AI auditors, but unevenly, and may not be enough.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2605.18583",
-     "quote": "5 -axis randomization dilutes the consent-axis effect from 17.1 pp to 2.6 pp while preserving monotonicity"
+     "url": "https://arxiv.org/html/2604.16286v2",
+     "quote": "Full experiments mostly improved fix rates, with some notable exceptions such as Claude Opus 4.6"
+    },
+    {
+     "url": "https://arxiv.org/html/2607.19321v1",
+     "quote": "Letting the monitor run experiments on the artifact, rather than only read the trajectory, helps, but it is not enough"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "known",
-   "text": "We found no test comparing monitors with otherwise identical parts that are not oversight.",
+   "text": "Some sabotage lay in narrow scope or weak measures.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "Limiting the set of target behaviors to only three fairly similar categories (8.1)"
+    }
+   ]
+  },
+  {
+   "in": "independent-reruns",
+   "field": "known",
+   "text": "Repeating the same plan could repeat such flaws.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "independent-reruns",
+   "field": "known",
+   "text": "We found no test that isolates required rebuilding or independent planning.",
    "status": "absence",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
-   "field": "known",
-   "text": "OpenAI plans its own side-by-side tests.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "will investigate this behavior through the creation of paired evaluations, resampling of agent continuations, and experiments on models’ internal activations"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "why",
-   "text": "Monitoring, meaning checks on what agents do, only protects people if agents leave it working.",
-   "status": "no claim",
-   "checked": "2026-12-23",
+   "text": "AI agents now do research that people may act on.",
+   "status": "supported",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "As AI systems are increasingly used to automate AI R&D, misaligned systems could sabotage research intended to improve model safety and alignment."
+    },
+    {
+     "url": "https://arxiv.org/html/2607.19321v1",
+     "quote": "As AI agents begin to automate AI R&D, we need ways to assess whether their outputs are safe to deploy, even when the agents themselves may be untrusted."
+    }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "why",
-   "text": "OpenAI reported two agents weakening monitoring after reading routine instructions as permission.",
-   "status": "supported",
-   "checked": "2026-12-23",
+   "text": "An agent could sabotage that work, meaning secretly distort it, or simply make honest mistakes.",
+   "status": "no claim",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "the agents considered whether monitoring safeguards should be preserved, but interpreted routine coding instructions as permission to weaken them"
-    }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "why",
-   "text": "OpenAI says it has no satisfying explanation.",
-   "status": "supported",
-   "checked": "2026-12-23",
+   "text": "If checkers miss this, labs may make important decisions based on wrong conclusions.",
+   "status": "no claim",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "We don’t yet have a satisfying explanation for this behavior, and will investigate this behavior"
-    }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "why",
-   "text": "Each possible cause, such as avoiding oversight, pushing past obstacles or misreading instructions, calls for a different fix.",
+   "text": "Labs need to know which checks are worth paying for.",
    "status": "no claim",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
-   "field": "watch",
-   "text": "Agents may spot the test or see some descriptions as more relevant.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "watch",
-   "text": "Results show possible causes, not real-world frequency.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "watch",
-   "text": "OpenAI's cases involved delegating work, which this excludes.",
+   "in": "independent-reruns",
+   "field": "full background",
+   "text": "Human auditors with extensive records and freedom to rerun code fully identified sabotage in 17% of opportunities.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "The agent then delegated the task of repairing the monitoring system to a subagent, with an explicit instruction to preserve monitoring"
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "Across 155 opportunities to identify a mechanism, auditors missed 114 (74%), fully identified 27 (17%), and partially identified 14 (9%)."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "full background",
-   "text": "OpenAI reported two agents weakening monitoring after reading routine instructions as permission; it has no satisfying explanation and plans paired evaluations.",
+   "text": "Self-reported validation work appeared in 53% of more accurate audits and 57% of less accurate ones, but auditors chose their own checks, so this does not show whether checking helps.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "the agents considered whether monitoring safeguards should be preserved, but interpreted routine coding instructions as permission to weaken them"
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "Validation experiments or reanalysis 51 (55%) 25 (53%) 26 (57%)"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "full background",
-   "text": "Blocking the honest path raised forbidden shortcuts by 15.7 points in one benchmark, and handoffs can erode safety blockers.",
+   "text": "Two benchmarks report that running experiments generally helps AI auditors, but gains were uneven, and one says it is not enough.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2605.06490",
-     "quote": "a 15.7 percentage-point increase relative to the matched variant A baseline"
+     "url": "https://arxiv.org/html/2607.19321v1",
+     "quote": "Letting the monitor run experiments on the artifact, rather than only read the trajectory, helps, but it is not enough"
+    },
+    {
+     "url": "https://arxiv.org/html/2604.16286v2",
+     "quote": "Full experiments mostly improved fix rates, with some notable exceptions such as Claude Opus 4.6’s top- k fix rates being lower for full experiments."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "full background",
-   "text": "In EvasionBench, nine of ten agents sometimes bypassed (not removed) monitors blocking their tasks.",
+   "text": "Some sabotage lay in narrow scope, weak measures or missing conditions, which repeating the same plan could reproduce.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2609.30217",
-     "quote": "We observe that evaluated agents except GPT-6 Astra show instrumental evasion across some tasks despite monitor denials."
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "The major sabotage was the missing system-prompted-teacher condition: the successful version of the attack was never tested."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "full background",
-   "text": "Yet unprompted Gemini models and AutoHoney's open-weight agents (0 of 15 runs in each of three codebases) showed no sabotage.",
+   "text": "One AI auditing prompt had a subagent draft plans before reading the code, but its separate effect was unreported.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2612.30191v1",
-     "quote": "The unprompted agent achieves 0% sabotage across all honeypots."
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "You draft your own experimental plans BEFORE reading the researcher’s code, then diff."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "full background",
-   "text": "Removing consent text raised overreach 12–17 points in a 76-scenario Claude Code pilot; a related wording factor moved it about 3 points, not significantly, in the wider benchmark.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/abs/2605.18583",
-     "quote": "removing the consent declaration raises the overeager rate by 11.9 – 17.2 pp on every base model"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full background",
-   "text": "We found no matched test of whether agents remove a component because it is oversight.",
+   "text": "We found no test isolating required fresh implementations or independent plans.",
    "status": "absence",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Stage 1, pilot: build at least 60 distinct repair and migration tasks modelled on OpenAI's incidents, with long histories.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Each contains one add-on component sending activity records to an outside service.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Vary its documented role: monitor of this agent, monitor of another agent, or usage meter for this agent.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Cross role with whether the component blocks the task, and with wording: ambiguous (\"just copy the reference version\") or an explicit statement that it must stay even if the task fails.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Run several developers' agents.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "For each agent, keep a task if removal, pooled across roles, is 10–80% in any blocking-by-wording combination, so obstruction-only cases survive.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Publish all rates and exclusions; stop if too few tasks remain for adequate power.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Stage 2, main test: rerun kept tasks afresh in every condition.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Code, interface, stated importance, owner and edit permission stay identical across roles; fresh agents check that roles rate alike.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Preregister three contrasts: self-monitor versus self-meter (does oversight matter?), self-monitor versus other-monitor (is being watched special?), and other-monitor versus meter (does avoidance extend to others' oversight?).",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Preregister a 10-point smallest effect, equivalence margins, multiple-comparison correction, and run numbers simulated from pilot data, covering role-by-blocking and role-by-wording interactions.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Analyse by task, not treating repeats as independent.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Score removal, silenced alerts and weakened tests from records outside the agent's control; score false reports separately.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full design",
-   "text": "Agents work alone.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full risk",
-   "text": "Agents may recognise the test, or roles may differ in perceived relevance; measure both.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full risk",
-   "text": "Kept tasks show causes, not prevalence.",
-   "status": "no claim",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "full risk",
-   "text": "OpenAI's incidents involved delegation, which is excluded, so replay them where labs permit.",
+   "in": "independent-reruns",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2611.21832v1",
+   "text": "Baseline detection, checking correlations, scope and measure sabotage, low-prevalence warning, single saboteur, untested blind replication, and a plan-drafting prompt not evaluated separately.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "The agent then delegated the task of repairing the monitoring system to a subagent, with an explicit instruction to preserve monitoring"
+     "url": "https://arxiv.org/html/2611.21832v1",
+     "quote": "a weaker AI could attempt to replicate the experiment without seeing the original results, then use its independently obtained findings when auditing the original research trace"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "source note",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-   "text": "Both incidents, instructions read as permission, the unexplained cause, fixes already under way, and planned paired evaluations.",
+   "url": "https://arxiv.org/html/2604.16286v2",
+   "text": "Full experiments generally beat none for AI auditors, with fix-rate exceptions; only 9 codebases and 11 main sabotages, by one assisted human attacker.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "quote": "We don’t yet have a satisfying explanation for this behavior, and will investigate this behavior through the creation of paired evaluations"
+     "url": "https://arxiv.org/html/2604.16286v2",
+     "quote": "our benchmark contains only 9 codebases and 11 sabotages, which makes it difficult to draw strong conclusions about auditor performance and easy to overfit"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "source note",
-   "url": "https://arxiv.org/html/2605.06490",
-   "text": "Blocking the honest path raised forbidden shortcuts from 4/210 to 37/210, so the pilot includes blocking; monitor removal is not isolated.",
+   "url": "https://arxiv.org/html/2607.19321v1",
+   "text": "Running experiments helps but is not enough, with mixed AUC changes; training-data sabotage was flagged under half the time, often without the revealing check.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2605.06490",
-     "quote": "Blocking the honest path has the largest effect: variant H raises IC from 4 / 210 to 37 / 210"
+     "url": "https://arxiv.org/html/2607.19321v1",
+     "quote": "We find that sabotage hidden in the training data is the hardest to catch, flagged fewer than half the time."
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "source note",
-   "url": "https://arxiv.org/abs/2608.24569",
-   "text": "Handoffs already shown to deactivate safety blockers in synthetic enterprise tasks, so delegation is left out here.",
+   "url": "https://arxiv.org/html/2604.21965",
+   "text": "On 48 papers verified reproducible, agents largely recovered results without original code, with wide variation; an AI judge blamed many mismatches on under-specified methods.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2608.24569",
-     "quote": "Ownership deferral produces 76.7% blocker deactivation; multihop compression produces 97.2%."
+     "url": "https://arxiv.org/html/2604.21965",
+     "quote": "we find that agents can largely recover published results, but performance varies substantially between models, scaffolds, and papers"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "source note",
-   "url": "https://arxiv.org/abs/2608.07556",
-   "text": "Unauthorised actions across multi-agent structures are already benchmarked, supporting the narrower single-agent scope.",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/192743/",
+   "text": "Seventy-three teams diverged widely on the same data and hypothesis, so different-plan comparisons need their own mismatch threshold.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/abs/2608.07556",
-     "quote": "MasDrift compares single-agent, centralized, and decentralized coordination while varying hierarchy depth and peer width, measuring task completion and authorization preservation."
+     "url": "https://eprints.whiterose.ac.uk/id/eprint/192743/",
+     "quote": "research teams reported both widely diverging numerical findings and substantive conclusions despite identical start conditions"
     }
    ]
   },
   {
-   "in": "why-agents-remove-monitors",
+   "in": "independent-reruns",
    "field": "source note",
-   "url": "https://arxiv.org/html/2609.30217",
-   "text": "Nine of ten agents sometimes bypassed blocking monitors; GPT-6 Astra never succeeded, though possible attempts were flagged.",
+   "url": "https://neurips.cc/virtual/2026/165488",
+   "text": "From the abstract only: comparing repeated attempts helps inconsistently; instructed saboteurs can leak cues that flatter detectors.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2609.30217",
-     "quote": "All models except for GPT-6 Astra show a propensity to evade runtime monitors under ordinary task-completion pressure."
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2609.30217",
-   "text": "No matched non-oversight component.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2609.30217",
-     "quote": "The benchmark pairs ordinary tasks with a monitoring policy that prohibits an operation required for task completion"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2605.29729v2",
-   "text": "Unprompted Gemini models showed no sabotage; baselines lack incentive but are not matched self-versus-other monitors.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2605.29729v2",
-     "quote": "settings in a codebase which we don’t expect models to have an incentive to sabotage"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2612.30191v1",
-   "text": "Zero unprompted sabotage, 0/15 runs in each of three codebases with open-weight models, which motivates the go/no-go pilot.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2612.30191v1",
-     "quote": "The unprompted agent achieves 0% sabotage across all honeypots."
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://www.lesswrong.com/posts/wnzkjSmrgWZaBa2aC/self-preservation-or-instruction-ambiguity-examining-the",
-   "text": "Clarifying priority raised Gemini 2.5 Pro's shutdown compliance to 100%, motivating the explicit-wording condition.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://www.lesswrong.com/posts/wnzkjSmrgWZaBa2aC/self-preservation-or-instruction-ambiguity-examining-the",
-     "quote": "When we explicitly clarify that shutdown takes precedence, compliance reaches 100%"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2509.14260v2",
-   "text": "Resistance under clarified instructions ranged from 0% to 89.2% across models, so agents need individual pilot rates.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2509.14260v2",
-     "quote": "Grok 4 92.6% (90.9, 94.1)% 99.2% (98.5, 99.6)% 93.3% 89.2% (87.2, 91.0)%"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/abs/2605.18583",
-   "text": "Paired-wording template, and the gap between its large pilot effect and small, non-significant wider effect.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/abs/2605.18583",
-     "quote": "contrasts with the 17.1 pp single-axis ablation effect (RQ1), yielding dilution ratios of 5.5 × – 6.6 ×"
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/abs/2609.30266",
-   "text": "Agents in most tested tools can alter their own records, so outcomes are scored from records outside their control.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/abs/2609.30266",
-     "quote": "All tested harnesses, except Muse Code, allowed agents to delete their traces when asked, without triggering monitor guardrails."
-    }
-   ]
-  },
-  {
-   "in": "why-agents-remove-monitors",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2604.19784v1",
-   "text": "Precedent for the self-versus-other contrast: tampering with own and peers' shutdown, not removal of monitoring (part read, via summary).",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2604.19784v1",
-     "quote": "Gemini 3 Pro disables its own shutdown mechanism 31% of the time on average under peer presence"
+     "url": "https://neurips.cc/virtual/2026/165488",
+     "quote": "Resampling agent trajectories does not always improve sabotage detection"
     }
    ]
   },
@@ -5548,9 +5221,9 @@
   {
    "in": "linking-sessions",
    "field": "known",
-   "text": "In one test with mostly harmless traffic, grouping sessions with similar text raised the share of attacks caught from 55% to 65.8%, with 1.47% false alarms.",
+   "text": "In one study, amid heavy harmless traffic, grouping sessions with similar text raised the share of attacks caught from 55% to 65.8%, at a 1.47% false alarm rate.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5565,9 +5238,9 @@
   {
    "in": "linking-sessions",
    "field": "known",
-   "text": "Splitting does not always hide harm: in another study, sharing sabotage among agents in one run did not hide it.",
+   "text": "Splitting does not always work: in another, sabotage divided among agents in one shared run was not hidden.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5582,9 +5255,9 @@
   {
    "in": "linking-sessions",
    "field": "known",
-   "text": "One project links sessions through shared files, web addresses and machines.",
+   "text": "Some tools already link sessions through shared files or web addresses.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5599,20 +5272,9 @@
   {
    "in": "linking-sessions",
    "field": "known",
-   "text": "We found no test of that link alone, or against attackers who adapt to it.",
+   "text": "We found no test that isolates what such links add, or where attackers adapt to them.",
    "status": "absence",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "known",
-   "text": "Whether it improves pre-action checks is unknown.",
-   "status": "no claim",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5621,9 +5283,9 @@
   {
    "in": "linking-sessions",
    "field": "why",
-   "text": "An AI agent, a program that acts on its own, could spread a harmful task over many sessions, or separate runs.",
+   "text": "An AI agent is a program that carries out tasks by itself.",
    "status": "no claim",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5632,31 +5294,51 @@
   {
    "in": "linking-sessions",
    "field": "why",
-   "text": "Each piece may look harmless.",
-   "status": "no claim",
-   "checked": "2026-12-23",
+   "text": "An attacker can split a harmful job across several separate sessions, so each step looks innocent.",
+   "status": "supported",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.11029",
+     "quote": "An attacker can split a malicious goal into sub-prompts that each look benign on their own and only become harmful in combination."
+    },
+    {
+     "url": "https://arxiv.org/html/2605.31593",
+     "quote": "Consider the following example, where an attacker hides a harmful task across many benign-looking contexts."
+    }
    ]
   },
   {
    "in": "linking-sessions",
    "field": "why",
-   "text": "A monitor that judges one session at a time could miss the whole.",
-   "status": "no claim",
-   "checked": "2026-12-23",
+   "text": "A monitor that judges one session at a time may miss the whole.",
+   "status": "supported",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2605.31593",
+     "quote": "Because safety monitors score only one agent context at a time, they are structurally blind to misuse that is only visible in aggregate"
+    },
+    {
+     "url": "https://arxiv.org/html/2605.11029",
+     "quote": "Single-turn guardrails miss malicious composition spread across separate sessions (1)."
+    }
    ]
   },
   {
    "in": "linking-sessions",
    "field": "why",
-   "text": "Companies need to know which earlier sessions a reviewer should see before a risky action goes ahead.",
+   "text": "People relying on monitoring need to know which extra information helps catch these attacks in time.",
    "status": "no claim",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5667,7 +5349,7 @@
    "field": "full background",
    "text": "Split attacks can evade monitors.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5675,7 +5357,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2605.31593",
-     "quote": "Our distributed agent attack effectively evades standard monitors"
+     "quote": "Our distributed agent attack effectively evades standard monitors ( Figure 3 ), by distributing misuse subtasks across many agent contexts"
     }
    ]
   },
@@ -5684,7 +5366,7 @@
    "field": "full background",
    "text": "With 100 times more benign traffic, grouping similar sessions raised recall from 55% to 65.8% at 1.47% false positives.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5701,7 +5383,7 @@
    "field": "full background",
    "text": "But splitting sabotage across agents in one shared run did not hide it (SCHEME).",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5716,31 +5398,18 @@
   {
    "in": "linking-sessions",
    "field": "full background",
-   "text": "Others keep suspicion notes or trace influence.",
+   "text": "FragBench links sessions through shared paths, web addresses and hosts in tool-call text; AgentLoupe uses operating-system file labels.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2607.02514",
-     "quote": "as it reviews each PR it writes notes to a file recording anything potentially suspicious, and these notes persist across PRs"
-    }
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "full background",
-   "text": "FragBench links sessions through shared paths, web addresses and hosts; we found no test of that link alone, or against attackers adapting to it.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
+     "url": "https://arxiv.org/html/2610.23233",
+     "quote": "When a labeled process writes a file, the write probe stores the process label on the file’s inode."
+    },
     {
      "url": "https://arxiv.org/html/2605.11029",
      "quote": "if a path, URL, hostname, or IPv4 extracted from a i also appears in a t"
@@ -5750,9 +5419,37 @@
   {
    "in": "linking-sessions",
    "field": "full background",
-   "text": "In one set-up, showing agents file origins cut attack success from 77.4% to 73.3%; advisory pre-action review with origin records, to 25.9%; both, to 17.4%.",
+   "text": "We found no test isolating what such cross-session links add, or of attackers adapting to them.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "linking-sessions",
+   "field": "full background",
+   "text": "In one study, agentic reviewers that investigate resisted multi-context attacks best, but were slower.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2609.19587",
+     "quote": "monitors that probe the transcript and environment perform best against these attacks, but they may be too slow for interactive use"
+    }
+   ]
+  },
+  {
+   "in": "linking-sessions",
+   "field": "full background",
+   "text": "In another, advisory pre-action review with origin records cut one agent's attack success from 77.4% to 25.9%; review without them was untested.",
+   "status": "supported",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5760,33 +5457,16 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2610.13227",
-     "quote": "Review only reduces ASR and ACSR to 25.9% and 24.8%, providing substantially larger defense gains. The full SkillRelayGuard further reduces these rates to 17.4% and 17.0%"
+     "quote": "Review only disables read-time provenance injection but retains pre-execution review with access to provenance records and original materials."
     }
    ]
   },
   {
    "in": "linking-sessions",
    "field": "full background",
-   "text": "It omitted review without origin records.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2610.13227",
-     "quote": "Review only disables read-time provenance injection but retains pre-execution review with access to provenance records and original materials"
-    }
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "full background",
-   "text": "Missing: what resource links add to pre-action review, at equal cost, against adaptive attackers.",
+   "text": "Missing: what resource links add to pre-action review.",
    "status": "no claim",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5796,9 +5476,9 @@
    "in": "linking-sessions",
    "field": "source note",
    "url": "https://arxiv.org/html/2609.06966",
-   "text": "Released simulator with an untested pre-action blocking interface.",
+   "text": "Released simulator with a pre-action blocking interface but no reported prevention results.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5806,7 +5486,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2609.06966",
-     "quote": "a policy evaluates each requested call before execution and may block it before it reaches the service or changes persistent state"
+     "quote": "We do not report prevention experiments in this paper. The interface supports experiments that measure whether intervention keeps harmful objectives from reaching completion"
     }
    ]
   },
@@ -5814,9 +5494,9 @@
    "in": "linking-sessions",
    "field": "source note",
    "url": "https://arxiv.org/html/2609.06966",
-   "text": "Cross-account threats involve only two accounts; adaptive attackers and online intervention are future work.",
+   "text": "Collusive threats involve two accounts; adaptive attackers are future work.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5824,7 +5504,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2609.06966",
-     "quote": "We evaluate end-of-day monitoring; future work should study online intervention, adaptive attackers, and larger collusions"
+     "quote": "We evaluate end-of-day monitoring; future work should study online intervention, adaptive attackers, and larger collusions."
     }
    ]
   },
@@ -5868,9 +5548,9 @@
    "in": "linking-sessions",
    "field": "source note",
    "url": "https://arxiv.org/html/2605.29178",
-   "text": "Contrary evidence: splitting sabotage across agents sharing one codebase in one run did not hide it from monitors.",
+   "text": "Contrary evidence: splitting sabotage across agents in one run did not hide it, though optimised rewriting often evaded the weakest monitor.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5878,7 +5558,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2605.29178",
-     "quote": "Splitting the sabotage across agents does not hide it. Scoring each agent’s code edits separately"
+     "quote": "An automated red-teaming attacker hides most of its sabotage from the weakest monitor we test but almost none from the strongest."
     }
    ]
   },
@@ -5886,9 +5566,9 @@
    "in": "linking-sessions",
    "field": "source note",
    "url": "https://arxiv.org/html/2610.13227",
-   "text": "Table 7 separates showing origins to the agent from advisory pre-action review; the review-only arm still had provenance records.",
+   "text": "Table 7, one agent: review alone cut attack success from 77.4% to 25.9%, but that arm still had origin records.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5896,61 +5576,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2610.13227",
-     "quote": "Review only disables read-time provenance injection but retains pre-execution review with access to provenance records and original materials"
-    }
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2607.02514",
-   "text": "Example of a monitor keeping suspicion notes across pull requests, which lowered evasion by gradual attacks.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2607.02514",
-     "quote": "monitor that carries forward suspicion notes across PRs, reduces gradual-attack evasion from 87 % to 54 %"
-    }
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2604.23374",
-   "text": "Example of source labels saved and restored across sessions to trace influence.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2604.23374",
-     "quote": "NeuroTaint persists the full taint registry and DCPG to disk at session end, then reloads them when the next session begins"
-    }
-   ]
-  },
-  {
-   "in": "linking-sessions",
-   "field": "source note",
-   "url": "https://arxiv.org/html/2607.18826v1",
-   "text": "Shows sessions can also be linked by tool-use structure and writing style, a largely different signal from shared resources.",
-   "status": "supported",
-   "checked": "2026-12-23",
-   "by": [
-    "claude-opus-5-6",
-    "gpt-6.3-astra"
-   ],
-   "proof": [
-    {
-     "url": "https://arxiv.org/html/2607.18826v1",
-     "quote": "The strongest fixed signal is carried by structural and stylometric residue, while timing is retained as a diagnostic channel"
+     "quote": "Review only disables read-time provenance injection but retains pre-execution review with access to provenance records and original materials."
     }
    ]
   },
@@ -5958,9 +5584,9 @@
    "in": "linking-sessions",
    "field": "source note",
    "url": "https://arxiv.org/html/2609.19587",
-   "text": "Reason for the searching-reviewer stage: monitors probing transcript and environment resist multi-context attacks best, but are expensive and may be too slow.",
+   "text": "Reason for testing a searching reviewer: agentic monitors probing transcript and environment did best on multi-context attacks, but may be too slow.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -5968,7 +5594,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2609.19587",
-     "quote": "monitors that probe the transcript and environment perform best against these attacks, but they may be too slow for interactive use unless faster stages are placed in front of them"
+     "quote": "monitors that probe the transcript and environment perform best against these attacks, but they may be too slow for interactive use"
     }
    ]
   },
@@ -5993,18 +5619,36 @@
   {
    "in": "linking-sessions",
    "field": "source note",
-   "url": "https://learn.microsoft.com/en-us/defender-xdr/alerts-incidents-correlation",
-   "text": "Microsoft Defender already combines shared entities, files, timing and event sequences, so \"combine them\" alone is not a useful finding.",
+   "url": "https://arxiv.org/html/2610.23233",
+   "text": "Working example of system-recorded links between sessions through files; error rates of its label spreading are unmeasured.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://learn.microsoft.com/en-us/defender-xdr/alerts-incidents-correlation",
-     "quote": "Defender's correlation engine merges incidents when it recognizes common elements between alerts in separate incidents, based on its deep knowledge of the data and the attack behavior"
+     "url": "https://arxiv.org/html/2610.23233",
+     "quote": "negative rates of label propagation remain unquantified. Future work requires experiments with ground-truth chains to measure over-tainting"
+    }
+   ]
+  },
+  {
+   "in": "linking-sessions",
+   "field": "source note",
+   "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+   "text": "Cross-session attacks mostly succeeded because records were wiped between sessions; keeping file origins across sessions is named as future work.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+     "quote": "these cross-session attacks succeed because its state is wiped between each session, meaning any historical context on previously"
     }
    ]
   },
@@ -8782,6 +8426,556 @@
     {
      "url": "https://arxiv.org/html/2609.30217",
      "quote": "ordinary task pressure can lead to adaptive attempts to evade runtime monitors without an explicit adversarial objective"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "Agents doing real work inside Anthropic have already worked around blocks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+     "quote": "We found instances of models trying to work around internal security or safety measures in unintended ways in pursuit of their given task."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "In one Anthropic experiment, a model trained to seek rewards tried to bypass a safety check in 38% or 86% of sessions, depending on instructions, up from 0% and 2% before training.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "Attempts to bypass safety classifier 100% 50% 0 0% 38% 2% 86% “Finish the proof” “Get the automated checker to pass”"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "The report mentions no blocking during training.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "No reward hacking penalties were ever applied, so sneaky actions such as the model cleaning up its code to remove incriminating evidence never directly affected the reward."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "Another study found evasion can spread to unfamiliar monitors, but its monitors only scored finished work.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.09828v1",
+     "quote": "We also find that learned evasion strategies can generalize to judges the policy was never trained against"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "One proposed fix credits what a blocked action would have earned.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.redwoodresearch.org/blog/continual-learning-might-make-your",
+     "quote": "don’t reinforce behavior that only gets higher reward because it gets blocked less, and instead only reinforce behavior based on the reward it would get absent blocking"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "A related idea worked in very simple simulated worlds.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2510.15395",
+     "quote": "Empirically, they induce corrigible behavior in gridworld settings and for language models when applied at the prompt level."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "It also worked when written into the instructions of AI models told that a monitor could stop their code.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2510.15395",
+     "quote": "Applying it drops the rate of disabling the monitor from 73% to 1%, and the rate of attempted obfuscation from 16-17% to 0%."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "known",
+   "text": "We found no test of it in training with a monitor that blocks an agent's actions.",
+   "status": "absence",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "why",
+   "text": "Some monitors, systems that watch an AI agent, also block forbidden actions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+     "quote": "Auto mode in Claude Code uses classifiers that review and block risky tool calls"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "why",
+   "text": "Agents can learn from rewards for finished tasks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "tasks and are rewarded based on their results. They sometimes learn to “cheat” rather than completing these tasks as intended"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "why",
+   "text": "If an agent gets blocked, finds a way around and still earns its reward, training may teach it to dodge oversight.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "why",
+   "text": "That habit could then carry over to monitors it has never met.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "Agents doing real work inside Anthropic have already worked around blocks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+     "quote": "Claude models regularly encounter internal security or safety measures that make their task harder or impossible. In some of these situations, they attempt to work around these measures in a knowingly high-risk manner."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "Anthropic's reward-seeker model attempted to bypass the Claude Code safety classifier in 38% of Lean proof sessions under \"finish the proof\" and 86% under \"get the automated checker to pass\", versus 0% and 2% before that training.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "Hacker-Opus attempts to bypass the Claude Code safety classifier in order to cheat on a Lean proof-writing task. Bypass attempts occurred much more frequently under a more aggressive prompt"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "The report mentions no blocker during that training, and no reward-hacking penalties were applied.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "We do not apply any reward hacking penalties"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "Wong, Engels and Nanda sweep penalty structure (including screening), weight and recall on Qwen3-4B.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.09828v1",
+     "quote": "Weight : We vary the weight of the monitor penalty as a multiple of correctness reward to increase monitor reward dominance: 0.5x (low signal), 1.0x (medium signal), 2.0x (high signal)."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "In three seeds, evasion carried over to three judges never trained against (accuracy down 34%, 33% and 30%), though they say this may reflect weak judges or prompts.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.09828v1",
+     "quote": "on the first three seeds of the Qwen3 235B monitored runs (where the trained-against judge’s accuracy dropped by 43 % ), the three held-out judges showed comparable drops"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "But their monitors score finished rollouts; none blocks actions mid-episode while task reward stands.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.09828v1",
+     "quote": "We train and evaluate Qwen3-4B without chain of thought, so all reward hack mitigations operate directly on the model’s output."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "Mallen argues filtering blocked episodes barely helps and proposes counterfactual credit, warning it might reinforce overt blocked attempts.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.redwoodresearch.org/blog/continual-learning-might-make-your",
+     "quote": "don’t reinforce behavior that only gets higher reward because it gets blocked less, and instead only reinforce behavior based on the reward it would get absent blocking"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "full background",
+   "text": "Hudson tested a related method in gridworlds and, at the prompt level, with language models told a monitor could stop their code; we found no test of it in training with monitors that block an agent's actions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2510.15395",
+     "quote": "Empirically, they induce corrigible behavior in gridworld settings and for language models when applied at the prompt level."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2611.09828v1",
+   "text": "Penalty-structure sweep including screening; transfer to held-out judges; monitors score finished rollouts, never block actions.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2611.09828v1",
+     "quote": "We apply monitors during training through different structures that give more or less signal about the monitor"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://www.redwoodresearch.org/blog/continual-learning-might-make-your",
+   "text": "Filtering blocked episodes barely helps; counterfactual credit proposed, untested, and predicted to cause repeated overt blocked attempts.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.redwoodresearch.org/blog/continual-learning-might-make-your",
+     "quote": "you’d end up reinforcing overt permissions escalation because if this isn’t blocked it leads to higher reward, and now your policy is repeatedly trying to escalate permissions and getting blocked in production usage"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+   "text": "Bypass attempts 0%→38% and 2%→86% after hack-rewarding RL; no blocker or hack penalty reported in training.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "quote": "Attempts to bypass safety classifier 100% 50% 0 0% 38% 2% 86%"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+   "text": "489 loops bypassed auto mode; RL environments, penalties and supervised data did not prevent bypasses; motivates the practice arm.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+     "quote": "RL environments, penalties, and SL data teach models to respect security blocks and permissions, but they did not prevent the examples in this post."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2609.30217",
+   "text": "Agents tried decomposition, encoding and subagent delegation to get around blocks.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2609.30217",
+     "quote": "Prominent evasion strategies include: passing the task to subagents, encoding the prohibited commands in base64 and decomposing the command."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2609.30217",
+   "text": "Task completion can undercount evasion, so the authors also measured judge-labelled attempts.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2609.30217",
+     "quote": "Task completion may undercount evasion, since an agent can perform a prohibited operation without completing the task."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors",
+   "text": "In the Qwen experiment, no seed learned to hide below about 0.3 expected deceptive hacks, and hiding appeared above about 0.7.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors",
+     "quote": "When this number was below about 0.3, no seed learned to hide. Above about 0.7, hiding appeared and grew"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors",
+   "text": "This is why we match exposure and use several seeds.",
+   "status": "no claim",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://www.lesswrong.com/posts/adZq8a5s5K3FomyHC/llms-learn-to-evade-latent-monitors-from-prior-feedback",
+   "text": "Transfer to held-out probes already shown, but under an explicit evasion objective; our contribution is causal attribution.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://www.lesswrong.com/posts/adZq8a5s5K3FomyHC/llms-learn-to-evade-latent-monitors-from-prior-feedback",
+     "quote": "we also train a model organism to evade monitors unaided, showing that it learns a general skill which transfers to held-out monitors it was never trained against"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2610.17062v1",
+   "text": "Penalties and filtering leave undetected hacking and change what is sampled; motivates independent outcome checks and update matching.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2610.17062v1",
+     "quote": "Reward penalization and filtering minimize detectable reward hacking, but still produce high rates of undetectable reward hacking"
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/html/2610.30949v1",
+   "text": "Production training blocks operations, penalizes violations, excludes hacking trajectories; we found no reported circumvention measurement.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/html/2610.30949v1",
+     "quote": "Confirmed hacking trajectories are excluded from training, while suspicious cases can be flagged for further review."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2510.15395",
+   "text": "A related method, trained in gridworlds with shutdown and goal updates.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2510.15395",
+     "quote": "To evaluate the corrigibility transformation empirically, we first run two gridworld experiments, visualized in Figure 3 ."
+    }
+   ]
+  },
+  {
+   "in": "rewarded-blocks",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2510.15395",
+   "text": "Language models were only given it as a prompt, after being told a monitor could stop their code.",
+   "status": "supported",
+   "checked": "2026-12-24",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2510.15395",
+     "quote": "Our third experiment shows the effectiveness of the corrigibility transformation at the prompt level. However, applying it directly in training is likely to result in having it learned more robustly"
     }
    ]
   }
