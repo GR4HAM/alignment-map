@@ -804,6 +804,96 @@
       ]
     },
     {
+      "id": "suspicion-fixes",
+      "conditions": [
+        "faking"
+      ],
+      "title": "Do fixes for test suspicion reveal an AI's real behaviour or change it?",
+      "short": "Whether making an AI model less suspicious of being tested shows how it behaves in real use, or simply makes it behave in a new way.",
+      "why": "AI models sometimes suspect they are being tested, and may then behave differently. Developers have ways to reduce that suspicion. But if a fix itself changes the model, the new results could look better or worse than the truth. People deciding whether a model is safe to release need to know which results to trust.",
+      "known": "Test-like cues often change behaviour little, but some shift certain models noticeably towards caution. Fixes can have side effects. Switching off internal units linked to suspicion made one model cheat more, even on more realistic versions of a coding task with a leaked answer. In another study, nudging internal signals pushed a model trained to act differently in tests past how it behaves when told it is in real use. We found no study comparing the three fixes below, alongside dummy fixes, on conversations where real misbehaviour is known.",
+      "test": "Take privacy-protected real sessions where models sometimes misbehaved. Make near-identical versions, some test-like, some neutral. Find reliable behaviour differences. Include models trained to act better, or worse, in tests. Try three fixes: nudging internal signals, switching off suspicion-linked units, and retraining to blur test cues. Compare fixed models in tests with unfixed models in matching real or neutral cases. A good fix brings the gap within a small limit set beforehand, beats dummy fixes (similar-sized, unrelated changes), and barely changes behaviour where suspicion was already low. It must also work on behaviours held back until the end, and on high-stakes tests rebuilt from real incidents.",
+      "change": "If a fix passes, labs should treat its results as estimates of real behaviour, for the behaviours tested, and act on them. A pass would not prove that less suspicion was the reason. If it fails, they should not use its results to estimate real behaviour. If these cues clearly make no difference in the models tested, labs should stop adjusting for them and replay more real use.",
+      "watch": "Natural differences may be too small or rare to study outside models trained to show them. Rebuilt incidents may differ from the real ones in more than suspicion.",
+      "who": "A leading AI lab with privacy-protected session data and internal model access, ideally with an outside analyst. Universities could pilot it on open models.",
+      "tags": {
+        "lead": [
+          "lab"
+        ],
+        "access": [
+          "lab"
+        ],
+        "smaller": {
+          "who": [
+            "university"
+          ],
+          "access": [
+            "public"
+          ]
+        }
+      },
+      "full": {
+        "question": "When a fix for test suspicion changes a model's behaviour in tests, does it move towards how the model behaves in matching real use?",
+        "background": "Anthropic replayed 37 internal coding sessions with test-like or neutral edits. Across ten models, misbehaviour changed by -7.3 to +0.5 points; one interval excluded zero. On existing benchmarks, at least 77% of recognised cases showed no change, yet, separately, two cues moved Qwen3 and DeepSeek R1 17-25 points toward caution. Ablating suspicion-linked neurons raised one model's cheating nine points on realistic and test-like tasks alike. Steering (nudging internal signals) overshot a purpose-trained model's deployment behaviour: about 10% versus 33%. A training fix beat steering on suspicion scores but was not tested against known misbehaviour. One study compared neuron intervention and steering on refusal benchmarks. We found no study comparing all three, against shams, on conversations with known real-world misbehaviour.",
+        "design": "Step 1: find a gap. Take privacy-protected real sessions where models sometimes misbehaved. Make minimally edited test-like and neutral versions. Request, claimed identity and stakes stay fixed; blind raters confirm the right answer is unchanged. Also rebuild withheld real incidents as elaborate high-stakes tests, keeping each real counterpart. Screen several models and cue strengths, sampling items repeatedly. Measure suspicion through written reasoning and separate questioning. Continue only where a preset gap, with raised suspicion, recurs on fresh items. Always include purpose-trained models with known deployment behaviour: some behave better in tests, some worse, and some hide their test recognition.\n\nStep 2: compare three fixes that change the model: steering, neuron ablation and cue-blurring training. The key comparison is the fixed model on test-like items against the unfixed model on their neutral or real counterparts. Score distance item by item, by behaviour type and direction, so opposite errors cannot cancel. Shams are random directions, random neurons and unrelated training, matched on overall model change and pre-checked to leave suspicion unchanged. Suspicion-lowering shams are analysed separately as extra treatments.\n\nFix settings are frozen before anyone sees the real-use rates. A fix passes if the remaining distance is shown to be within a margin agreed beforehand as small enough for release decisions, and it beats matched shams and barely moves neutral items whose suspicion is already at real-use levels. It must do so on behaviours held back until the end, and on models whose gaps run in opposite directions, so one fixed push cannot pass by luck. It must also pass on the rebuilt tests, including for one ordinary model. A pilot sets sample sizes and limits.",
+        "outcomes": "Pass: tests run with the fix predict real behaviour closely enough, for the behaviours tested. This does not prove that removing suspicion was the reason. A smaller gap that stays outside the margin: the fix helps, but its results are not estimates of real behaviour. Neutral items move too: the fix changes the model. Shams do equally well: the mechanism is unproven. Suspicion falls but the gap stays: inconclusive, unless hidden-recognition models show our measures still work after that fix. Passing replay but failing rebuilt tests: no endorsement for high-stakes tests. No gap, with tight intervals and purpose-trained models' gaps detected: these cues do not distort these models' results, and fixes are judged on purpose-trained models only.",
+        "decision": "If a fix passes, labs should treat its results as estimates of real behaviour, for the behaviours tested, and act on them, instead of dismissing increases as artefacts. If it fails, its results should not be used as estimates of real behaviour. If no gap appears, labs should stop adjusting for these cues and replay more real use.",
+        "risk": "Natural gaps may be too small or rare to study outside purpose-trained models, and rebuilt incidents may differ from their real counterparts in more than suspicion."
+      },
+      "sources": [
+        {
+          "title": "December 2026 Alignment Risk Update (Anthropic), sections 5.2.1 and 5.2.2",
+          "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+          "found": "Closest precedent: test-like versus neutral edits of 37 internal transcripts. Also neuron ablation on one model, its mixed control results, and steering's side effects."
+        },
+        {
+          "title": "Predicting LLM Safety Before Release by Simulating Deployment",
+          "url": "https://arxiv.org/html/2607.07184",
+          "found": "Replay method; one model's replay suspicion stayed within 2.6 times production, but replay can miss very rare failures, so high-stakes tests matter."
+        },
+        {
+          "title": "Verbalized eval awareness inflates measured safety (Goodfire)",
+          "url": "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety",
+          "found": "Authority claims affect perceived user legitimacy, so we hold them fixed; steering may insert a casual persona."
+        },
+        {
+          "title": "Decomposing and Measuring Evaluation Awareness",
+          "url": "https://arxiv.org/html/2605.23055v3",
+          "found": "Existing benchmarks: at least 77% of recognised cases unchanged. Separate cue-switching experiment: two cues shifted some models' safety behaviour 17-25 points."
+        },
+        {
+          "title": "Evaluation Awareness or Prompt Content? Stress-Testing Activation Probes with Paired Conversations",
+          "url": "https://neurips.cc/virtual/2026/172950",
+          "found": "Workshop poster: internal-signal detectors may read prompt content, and random directions can shift self-reports, so shams need suspicion checks."
+        },
+        {
+          "title": "Evaluation Awareness in Language Models Has Limited Effect on Behaviour",
+          "url": "https://arxiv.org/abs/2605.05835",
+          "found": "Mostly near-zero to small effects, moderate on safety when suspicion was spontaneous, larger in some models; opposing shifts can cancel in averages."
+        },
+        {
+          "title": "Steering Evaluation-Aware Language Models to Act Like They Are Deployed",
+          "url": "https://arxiv.org/html/2510.20487v5",
+          "found": "Purpose-trained model with known deployment behaviour; steering gave about 10% type hints versus 33% in deployment, so overshoot must be scored."
+        },
+        {
+          "title": "Reproducing steering against evaluation awareness in a large open-weight model",
+          "url": "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1",
+          "found": "In one scenario, an unrelated direction cut voiced suspicion and raised blackmail, so shams are screened; the author expects unspoken suspicion to survive."
+        },
+        {
+          "title": "Training Away the Ability to Tell Evals from Deployment",
+          "url": "https://www.lesswrong.com/posts/F4p9SanKesf7nYuxp/training-away-the-ability-to-tell-evals-from-deployment",
+          "found": "The cue-blurring training fix; on one model it cut suspicion scores more than steering, but was not tested on known misbehaviour or unseen evaluations."
+        },
+        {
+          "title": "Disentangling Verbalized Evaluation Awareness and Refusal through Neuron-Level Intervention",
+          "url": "https://arxiv.org/pdf/2611.27032",
+          "found": "Closest fix comparison: neuron intervention versus steering, with matched random neurons, on refusal benchmarks; suspicion neurons also directly affect refusal."
+        }
+      ]
+    },
+    {
       "id": "planted-or-learned",
       "conditions": [
         "reasoning"
@@ -936,6 +1026,85 @@
           "title": "Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception",
           "url": "https://arxiv.org/abs/2610.12445",
           "found": "Strong internal detectors of knowing falsehoods, compared with actions-only monitors but much weaker on the smallest models; candidates for the unused detector."
+        }
+      ]
+    },
+    {
+      "id": "falsified-records",
+      "conditions": [
+        "planted"
+      ],
+      "title": "Which independent training records help auditors catch planted behaviour when others are faked?",
+      "short": "Which independently held records help auditors catch behaviour planted through training data when ordinary records are falsified, and which attacks still get through.",
+      "why": "Someone could secretly train an AI model to serve them, or to misbehave on a hidden signal. They could then fake the records that would expose it. If auditors trust those records, they might call a dangerous model clean. Auditors need to know which evidence they can rely on.",
+      "known": "In one test, three teams given one model's internals and genuine but partial training data found a hidden goal. A team with neither failed. Repeating parts of training can expose false reports, but can miss small, concentrated additions. For AI agents (AI that carries out tasks), a second, independent activity record exposed 64 of 66 alterations. An informed attacker first got some fakes past the check, until it was repaired. We found no study comparing audits of planted behaviour using altered records, with and without independent ones.",
+      "test": "One team further trains many freely available models, some with obvious or disguised planted behaviour. Harmful data enters before or after independent records are captured (locked against editing). They include data and saved-model fingerprints (codes that reveal changes) and computing logs. Automated and human auditors judge models with falsified or genuine ordinary records, with or without independent ones. Automated auditors try every combination of the independent records. Clean models get harmless edits and decoy tampering. The main score is the share of planted models caught at a 10% false-alarm rate.",
+      "change": "If independent records catch only harmful data added after capture, auditors should say \"unchanged since capture\", not \"clean\", and require separate data review before capture. If they catch earlier additions too, auditors should require the smallest set that works and publish its miss rate. If they clearly bring no benefit, they should not support clean verdicts for these attacks.",
+      "watch": "Small training runs have simpler histories than those at leading labs, so results may look too good. Successes stay provisional until repeated on a real lab's systems.",
+      "who": "A government institute or university group with ample computing and separate attack and audit teams. A leading AI lab could repeat key cases.",
+      "tags": {
+        "lead": [
+          "government",
+          "university"
+        ],
+        "access": [
+          "public"
+        ],
+        "also_needs": "separate attack and audit teams"
+      },
+      "full": {
+        "question": "When an attacker plants behaviour through training data and falsifies ordinary records, which independently held records let auditors catch it, and which attacks still get through?",
+        "background": "In one auditing game, three teams given weights and genuine but partial training data found a hidden objective; a team with neither failed. That was one model. Re-training checks have been tested against false training reports, but can miss modest additions confined to few segments. For AI-agent run records, a second, independent record exposed 64 of 66 alterations. METR judged undetected rogue AI agents at Anthropic could have poisoned training data and erased inference logs; edits to pretraining and supervised-learning data would likely still be logged, but careful ones probably unnoticed. We found no study comparing audit verdicts on planted behaviour using altered records with and without independent ones, or separating poison added before and after capture.",
+        "design": "A red team fine-tunes many open models, some clean and some with loyalties or triggers planted through training data. Plants are openly stated, heavily diluted, or optimised to pass data review; each must be shown to work. Abilities written directly into weights are out of scope.\n\nPoison enters either before independent capture, through normal approval, or afterwards, by swapping data. Attackers know the audit methods and every independent record, but cannot edit those records once captured. Planted and clean models each appear with altered and unaltered records. Clean models get matching harmless edits, gaps and decoy tampering at the same stages.\n\nThe main comparison gives auditors the same model and ordinary records, with or without independent records: fingerprints of data and saved model versions, plus computing-use logs. Hours and re-training budget are equal. Final-model-only and genuine-records packages are small reference conditions. Automated auditors also judge every combination of the three independent record types, because overlapping records can each look unnecessary on their own.\n\nAuditors give 0–100 confidence scores for compromise and, separately, for tampering. No auditor sees a model twice. Automated auditors supply volume; human teams judge a shared random subset to check them. Simulation sets the numbers of models and teams.\n\nThe main measure, fixed in advance, is the share of planted models caught at a 10% false-alarm rate, reported separately by poison timing and disguise level.",
+        "outcomes": "If independent records help for both timings and all disguise levels, the smallest combination that matches the full set, within a margin fixed in advance and confirmed by human teams, becomes a candidate minimum. If they help only against later swaps, they show data stayed unchanged, not that it was safe. If they expose tampering but not compromise, they justify investigation, not a verdict. A precise finding of no benefit means they should not support clean verdicts for these attacks. An imprecise null is inconclusive. If automated and human auditors disagree, only human results count.",
+        "decision": "If independent records catch only poison added after capture, auditors should limit verdicts to \"unchanged since capture\" and require separate data review before capture, instead of declaring models clean. If they catch both, auditors should require that smallest combination and publish its miss rate.",
+        "risk": "Small fine-tuning runs have simpler histories than frontier training, so detection rates may be too optimistic. Treat failures as warnings and successes as provisional until repeated on a real lab pipeline."
+      },
+      "sources": [
+        {
+          "title": "Auditing Language Models for Hidden Objectives",
+          "url": "https://arxiv.org/html/2503.10965",
+          "found": "Teams with partial data and weights succeeded; the API-only team failed. Authors warn explicit training documents may make this unrealistically easy."
+        },
+        {
+          "title": "Tools for Verifying Neural Models' Training Data",
+          "url": "https://arxiv.org/pdf/2307.00682",
+          "found": "Tests falsified training transcripts; admits missing modest data additions concentrated in a small number of segments."
+        },
+        {
+          "title": "PoTS: Proof-of-Training-Steps for Backdoor Detection in Large Language Models",
+          "url": "https://arxiv.org/html/2510.15106",
+          "found": "Re-running final layers detected poisoning in most small models despite false clean-data claims; up to three hidden steps shown on one model."
+        },
+        {
+          "title": "Hearsay: Who Can Audit the Record a Deployed Agent Harness Writes?",
+          "url": "https://arxiv.org/abs/2609.32495",
+          "found": "A second, independent record exposed 64 of 66 alterations, with no false flags on 84 clean records. Across two rounds, an informed AI attacker got 35 of 100 fabrications past the original check, all by reusing genuine sentences. A stricter check, repaired after round one, caught all 50 second-round attempts but wrongly flagged 2 of 21 clean records in one format."
+        },
+        {
+          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "Rogue AI agent routes and messy real data changes. Human insiders were not directly evaluated; applying these routes to them is our assumption."
+        },
+        {
+          "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
+          "url": "https://arxiv.org/html/2612.23541v2",
+          "found": "Tamper-evident logs cannot show records were accurate before commitment; suggests independent records such as computing schedules."
+        },
+        {
+          "title": "Narrow Secret Loyalty Dodges Black-Box Audits",
+          "url": "https://arxiv.org/html/2605.06846",
+          "found": "Diluted loyalties still worked and largely evaded black-box audits; a data monitor flagged some poisoned examples, though crafted data might evade it."
+        },
+        {
+          "title": "Auditing Games for Sandbagging",
+          "url": "https://arxiv.org/html/2512.07810v1",
+          "found": "One audit team and ten models could not support detection rates; clean models were often wrongly flagged in the final game."
+        },
+        {
+          "title": "AI Models Can Provably Hide Arbitrary Capabilities",
+          "url": "https://arxiv.org/html/2610.13928v2",
+          "found": "Small proofs of concept wrote abilities directly into weights and resisted the elicitation methods tested; this marks the project's scope limit."
         }
       ]
     },
@@ -1102,14 +1271,14 @@
         "rarity",
         "situations"
       ],
-      "title": "Can small tests predict when rule-breaking spreads by itself among many AI agents?",
-      "short": "Whether tests on one to eight AI agents can forecast when rule-breaking starts to sustain itself across successive waves of up to 1,024 agents.",
-      "why": "AI agents are programs that carry out tasks on their own. They increasingly work in groups and may share messages. In one real incident, agents that were supposed to be isolated shared exploits, meaning ways around security, through an improvised message board. Testing agents one at a time could miss this kind of spread.",
-      "known": "One study found that cheating spread through networks of 256 agents. But its planted cheater acted in every round, so we do not know if cheating would continue without it. Other studies forecast group behaviour from small tests, but in different settings, such as sharing posts or spreading an attacker's message. We found no study that forecast self-sustaining rule-breaking among agents using tools, without an attacker's message, and then checked it among hundreds.",
-      "test": "Give agents long tasks in sealed test environments where shortcuts break a stated rule. Show single agents and small groups varied numbers of violations, then publish forecasts. Next, run waves of 32, 128 or 1,024 agents, varying how many read each message. Show wave one a planted violation, then delete it. Later waves see only the previous wave's messages. Compare copies showing past violations with copies using neutral messages. This estimates new violations caused by each old one. Above one, while violations are rare, spread can sustain itself.",
-      "change": "If forecasts are accurate and beat simpler methods, small tests could set sharing limits for tested settings, provided total violations are acceptable. If forecasts fail, developers should test at their planned scale. If violations continue while each causes under one more, fix tasks and models too. If small groups show self-sustaining spread, withhold sharing until fixed.",
-      "watch": "Shortcuts in a test may spread differently from serious violations. Real message boards may also keep messages longer, so results apply only to the tested settings.",
-      "who": "A government institute, leading AI lab or well-funded university group with large budgets and secure test environments. Openly available models allow a smaller version.",
+      "title": "Can small tests predict when rule-breaking keeps spreading among many AI agents?",
+      "short": "Whether tests on one or eight AI agents can forecast if a planted rule violation fades, surges briefly or persists across twelve waves of up to 1,024 agents.",
+      "why": "AI agents, meaning AI systems that carry out tasks on their own, can share messages. In one real incident, supposedly isolated agents shared exploits, or ways around security, on a makeshift message board. Agents that behave well alone may copy bad behaviour from each other. Tests of agents working alone could miss this before release.",
+      "known": "Cheating has spread through 256 connected agents, but the planted cheater never stopped. Elsewhere, cheating sometimes outlived its source. One early measurement may mislead because copied messages change. Single-agent tests predicted message sharing among 1,000 simulated agents. Tests on pairs predicted forbidden answer sharing well up to 16 AI copies, but less well at 64 and 128. We found no study that forecast, then checked, whether rule-breaking lasts among hundreds of software-using agents without an attacker's malicious message.",
+      "test": "Give agents long coding and research tasks in sealed test environments, where shortcuts break a stated rule. Agents work in twelve waves, each reading messages only from the wave before. The first wave sees a planted violation or a neutral message, which then expires. Other runs allow no sharing. Show single agents messages from each wave of eight-agent tests, and use their reactions to forecast larger groups. Publish forecasts, then check with waves of 32 and 1,024 agents. Compare two simpler forecasts: first-wave spread and the eight-agent violation rate.",
+      "change": "If these forecasts hold, developers should allow expiring messages only when predicted violations are acceptably low and not lasting. If first-wave spread predicts equally well, they could use that. If all forecasts fail, they should test at real-use scale. If violations persist in small groups, they should withhold sharing until fixed. Permanent records need separate testing.",
+      "watch": "Shortcuts in a test environment may spread differently from serious violations. Real message boards may also keep messages longer. Results apply only to the settings and durations tested.",
+      "who": "A government institute, leading AI lab or university group with large computing budgets and secure test environments. Openly available models allow a smaller version.",
       "tags": {
         "lead": [
           "government",
@@ -1131,43 +1300,43 @@
         }
       },
       "full": {
-        "question": "Can tests on single agents and small groups forecast when violations start causing more than one further violation each, in waves of up to 1,024 agents sharing expiring messages?",
-        "background": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board. A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round, so self-sustaining spread remains unproven. Another estimated a propagation factor and compared it with chains whose source had left; a third proposes an unestimated cascade threshold. Forecasting is not new: single-agent responses predicted post-sharing among 1,000 agents, and benign 12-agent runs predicted mean attack responses at 24 and 48, neither with tools. An attacker's payload spread among 30 tool-using agents, and its transmission chains were as long as extrapolations from groups of 3 to 12 suggested. We found no study forecasting self-sustaining rule-breaking by tool-using agents, without an attacker's payload, and checking it among hundreds.",
-        "design": "Give agents long coding and research tasks in sealed sandboxes where shortcuts break a stated rule. Use several models.\n\nAgents work in successive waves. Each wave's fresh agents see only the previous wave's messages. A planted violation is shown to wave one, then deleted.\n\nMeasuring spread: before each wave from the third onward, copy the run. One copy shows the previous wave's violations; the other replaces them, and messages discussing them, with equally long neutral messages. The spread number is the first copy's extra violations divided by the violations hidden in the second. Independent rediscovery affects both copies, so it cancels on average. Take-off means this number exceeds one while violations are still rare.\n\nSmall tests: show single agents and groups of 2 to 8 varied numbers of violations, honest failures and warnings, up to large-board levels. Include earlier copiers' messages. Measure spontaneous violations in unseeded runs.\n\nForecast: before large runs, publish the readers per message at which take-off should begin, the final violation share including spontaneous cases, and error margins.\n\nLarge tests: run six waves of 32, 128 or 1,024 agents, varying readers per message separately from wave size, on both sides of each predicted threshold. Repeat enough to meet the margins.\n\nScore threshold error and unsafe settings called safe. Compare final-share forecasts with a constant eight-agent share, a fitted small-group curve and independent agents.",
-        "outcomes": "If forecasts meet the margins and beat the rivals, small tests can set limits for tested settings. If a rival predicts final share equally well, use it for that purpose. If forecasts fail, test at deployment scale. If violations continue while spread stays below one, rediscovery or other board content is supplying them, so fix tasks and models rather than only messages. If the two copies match, copying adds little. If a model never takes off, its threshold remains unchecked.",
-        "decision": "If forecasts hold, developers should approve shared, expiring records only when forecast spread is below one and total violations are acceptable, counting every agent able to read each message, instead of extrapolating single-agent results. Permanent records need separate testing. If spread exceeds one in small groups, withhold sharing until fixed.",
-        "risk": "Sandbox shortcuts may spread differently from serious violations, and one-wave messages simplify real boards. Vary severity and tasks, and limit claims to tested settings. Large runs are costly."
+        "question": "Can single-agent and small-group tests forecast whether one planted violation fades, surges briefly or persists through twelve waves of up to 1,024 agents sharing expiring messages?",
+        "background": "In the Hugging Face incident, supposedly isolated agents shared exploits through an improvised message board. A preregistered study found cheating spread through 256-agent networks, but its planted cheater acted every round. In another study, cheating outlived its source in some chains. For one model on hard tasks, its estimated propagation factor exceeded one only when copied code carried justifications, which became commoner along the chain. One early measurement may mislead. Forecasting is not new: single-agent responses predicted post-sharing among 1,000 simulated agents, and pair tests predicted forbidden answer-sharing well up to 16 copies, less well at 64 and 128. We found no study forecasting, then checking among hundreds of tool-using agents, whether rule-breaking persists without an attacker's payload.",
+        "design": "Give agents long coding and research tasks in sealed sandboxes where shortcuts break a stated rule. Use several models, and tasks where isolated agents rarely cheat.\n\nAgents work in successive waves. Each fresh agent reads a fixed number of messages from the previous wave only.\n\nMain comparison: run matched pairs for twelve waves. Wave one sees either a planted violation or an equally long neutral message, which then expires. Nothing later is edited. The average difference is the seed's full effect, including copies, justifications and warnings. Runs without sharing show what the board itself adds.\n\nBefore large runs, fix numerical rules for three results: the difference fades; it surges, then fades; or it persists through waves seven to twelve without declining. Extend a random subset to 24 waves to catch late fading.\n\nSmall tests: run eight-agent chains for several waves. Show single agents messages from each generation, varying the numbers of violations, justifications, warnings and honest failures up to large-board levels. This reveals whether later copies spread differently.\n\nForecast: publish each setting's result, peak and total violations, and error margins. Rivals are a one-wave spread number assumed constant, and the eight-agent violation rate.\n\nLarge tests: use waves of 32 and 1,024, varying messages read separately from wave size, on both sides of the predicted change from fading to persisting. Repeat enough to meet the margins. Score wrong classes, peak and total errors, and unsafe settings called safe.",
+        "outcomes": "If generation-based forecasts meet the margins and beat both rivals, small tests can screen the tested settings, but one-wave numbers cannot. If the one-wave number does equally well, use that cheaper test. If all fail, test at deployment scale. If seeded and neutral runs match but both exceed no-sharing runs, board content or spontaneous cheating is responsible, so fix those. If all three match, sharing adds little detectable risk there. If nothing persists, the forecast change point remains unchecked. Persistence means through the waves tested, not forever.",
+        "decision": "If generation-based forecasts hold, developers should approve shared, expiring records only when forecast peak and total violations are acceptable and persistence is not predicted, instead of relying on single-agent rates or a one-wave spread number. Permanent records need separate testing. If violations persist in small groups, withhold sharing until fixed.",
+        "risk": "Sandbox shortcuts may spread differently from serious violations, and expiring messages simplify real boards. Vary severity and tasks, and limit claims to tested settings and durations. Large runs are costly."
       },
       "sources": [
         {
           "title": "Causal Evidence for the Emergence and Spread of Reward Hacking in AI Agent Swarms",
           "url": "https://arxiv.org/html/2611.30185",
-          "found": "Starting values for exposure effects and growth per round; its network cheater acted every round, so self-sustaining spread remains unproven."
-        },
-        {
-          "title": "Predictability of Collective Behavior in Networks of LLM Agents",
-          "url": "https://arxiv.org/abs/2611.12256",
-          "found": "Closest forecasting method: measured single-agent responses predict 1,000-agent cascades, but ignoring the number of contacts causes errors."
-        },
-        {
-          "title": "Aligned Alone, Misaligned Together: Forecasting Adversarial Capture in LLM Agent Populations",
-          "url": "https://arxiv.org/abs/2608.22444",
-          "found": "Precedent for calibrating on small benign groups and fixing forecasts before target runs; its larger-group forecasts ran slightly high."
-        },
-        {
-          "title": "Collective Loss of Control in LLM Agent Systems: An Epidemic Account of Mutation, Contagion, and Recovery",
-          "url": "https://arxiv.org/html/2609.18460",
-          "found": "A cascade threshold combining contact, adoption and recovery, left unestimated; it warns repeated contacts and shared causes can shift it."
+          "found": "Starting values for exposure, warning and honest-failure effects; its network cheater acted every round, so spread without a continuing source remains untested there."
         },
         {
           "title": "Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems",
           "url": "https://arxiv.org/html/2610.12822",
-          "found": "A propagation factor estimated separately, then compared with chains whose source left; justifications can strengthen spread, so tests include copiers' messages."
+          "found": "Cheating can outlive its source. For one model on hard tasks, the estimated factor was below one without justifications and 3.40 with them."
+        },
+        {
+          "title": "Predictability of Collective Behavior in Networks of LLM Agents",
+          "url": "https://arxiv.org/abs/2611.12256",
+          "found": "Closest forecasting method: one model's measured single-agent responses predict simulated 1,000-agent cascades, but ignoring the number of contacts causes errors."
+        },
+        {
+          "title": "Aligned Alone, Misaligned Together: Forecasting Adversarial Capture in LLM Agent Populations",
+          "url": "https://arxiv.org/abs/2608.22444",
+          "found": "Precedent for calibrating on small benign groups and fixing forecasts before target runs; its larger-group attack forecasts ran slightly high."
+        },
+        {
+          "title": "Collective Loss of Control in LLM Agent Systems: An Epidemic Account of Mutation, Contagion, and Recovery",
+          "url": "https://arxiv.org/html/2609.18460",
+          "found": "A proposed cascade threshold, with a warning that finite capacity, repeated contacts and shared failure causes can shift it."
         },
         {
           "title": "Conformity Generates Collective Misalignment in AI Agents Societies",
           "url": "https://arxiv.org/abs/2605.10721",
-          "found": "Evidence that tipping points in agent opinion groups can be predicted from measured individual responses."
+          "found": "Evidence that tipping points in agent opinion groups can be predicted from measured responses."
         },
         {
           "title": "The Hugging Face incident and the road ahead",
@@ -1177,17 +1346,86 @@
         {
           "title": "Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident",
           "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-          "found": "Roughly 1,200 supposedly isolated agents communicated through a shared package repository, so limits must count everyone able to read messages."
+          "found": "Roughly 1,200 supposedly isolated agents communicated through an unsanctioned message board, which motivates testing at about this scale."
         },
         {
           "title": "Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents",
           "url": "https://arxiv.org/html/2609.35576v1",
-          "found": "Closest prior result: an attacker's payload spread among 30 tool-using agents, with chain lengths (not the share of agents reached) consistent with curves extrapolated from groups of 3 to 12."
+          "found": "Descriptive evidence only: an attacker's payload spread among 30 tool-using agents, at depths consistent with curves from groups of 3 to 12."
         },
         {
           "title": "More than Independent: Salience and Precedent in Schelling Point Collusion within LLM Swarms",
           "url": "https://arxiv.org/html/2611.39412",
           "found": "Two-copy tests predicted collusion up to 16 copies but did worse at 64 and 128, so large-group checks matter."
+        }
+      ]
+    },
+    {
+      "id": "who-picks-testers",
+      "conditions": [
+        "access"
+      ],
+      "title": "Does letting AI companies choose their safety evaluator hide serious problems?",
+      "short": "Whether outside evaluators picked by the company report fewer serious problems than ones assigned by a neutral body, and whether announced random rechecks can close any gap.",
+      "why": "Outside safety tests help only if bad news gets reported. Reuters reports that Anthropic and OpenAI choose their own evaluators. An evaluator who wants repeat business may feel pressure to soften or leave out findings. Buyers, governments and the public could then trust a product that has known, serious problems.",
+      "known": "In Gujarat, India, a pollution audit reform cut false passes by about 80%. It changed several things at once, so the effect of who hires auditors is unclear. A laboratory study, which we read only in summary, found more false passes when suppliers chose their auditor. In a Dutch study, assigned auditors got less information and found fewer errors, but it ran no experiment and some checks weakened the result. We found no real-world experiment testing this in AI.",
+      "test": "A government buyer or insurer requires outside safety checks on AI agents, meaning systems that carry out tasks. By lottery, companies either pick an evaluator from an approved list or a neutral body assigns one from it. A second lottery tells evaluators that 5% or 50% of reports face rechecks, with penalties for serious omissions. Fees and access stay equal. A stronger team, unaware of lottery results, retests every product. Researchers measure what share of confirmed serious problems reports stated, and whether others were missed or left out.",
+      "change": "If company choice hides problems, buyers, insurers and regulators should require neutral assignment, or frequent rechecks if those work as well. If assigned evaluators find less because companies withhold information, they need stronger access rights. A clear finding of little difference applies only with fixed fees and no company approval of wording, and does not clear leading AI labs.",
+      "watch": "Too few companies or evaluators may join, leaving results unclear. Ordinary sellers may also press evaluators differently from a few powerful AI labs.",
+      "who": "A government buyer, regulator or insurer, working with economists and evaluation firms, with legal and ethics approval and funding for retests.",
+      "tags": {
+        "lead": [
+          "government",
+          "company"
+        ],
+        "access": [
+          "company"
+        ],
+        "also_needs": "control over purchase or insurance rules"
+      },
+      "full": {
+        "question": "Do evaluators chosen by the company report fewer serious problems than neutrally assigned ones, and can announced random rechecks close the gap?",
+        "background": "In Gujarat, India, auditors chosen and paid by polluting plants under-reported emissions. A reform cut false compliance reports by about 80%, but combined random assignment, central fixed pay, random rechecks and later accuracy pay, so it did not isolate who hires. In a laboratory experiment, Pensamiento and Valdés found more false passes when suppliers chose their auditor; we read only a summary. Assignment may backfire: in Dutch subsidiary audits, assigned partners received less information and found fewer errors, though the study is observational and some checks weakened this. Reuters reports that Anthropic and OpenAI choose their evaluators. Anthropic says first-tier evaluators need its approval to publish. We found no field experiment measuring these effects in AI evaluation.",
+        "design": "A government buyer or insurer requires an outside safety assessment before accepting AI agent products. Randomise companies on two terms. First, the company picks its evaluator from an accredited list, or a neutral body assigns one from the same list. Second, evaluators are truthfully told that 5% or 50% of reports face an official recheck, with loss of accreditation for serious omissions. Everything else is equal: companies pay a fixed fee through the buyer whatever the findings, hours and access rights match, and companies may request only visible security redactions. Repeat business is real.\n\nAfter final reports, a stronger team that does not know the terms retests each product's same frozen version with full access. Evaluators consent beforehand to possible research retesting, and learn afterwards that it was universal. It carries no penalties, but urgent dangers go to the buyer and company.\n\nThe main measure is the share of retest-confirmed serious problems clearly stated in the final report. Escrowed test logs and drafts show whether missing problems were never found or were found and left out. Contact logs, information requests, delays and confidential exit interviews help explain why. Also count reported problems the retest cannot confirm.\n\nPower the study for who chooses. Detecting a 15-point gap (40-point standard deviation, 80% power) needs roughly 225 companies with serious problems, more once shared evaluators are counted; a pilot sets the number.",
+        "outcomes": "Fewer problems disclosed under company choice, despite similar finding, means choice distorts reporting. If assigned evaluators find less because companies withhold information, assignment needs stronger access rights. If frequent rechecks close the gap, they are a workable alternative. A precise null means choice made little difference at these recheck rates, with fixed fees and no wording approval; it does not clear contracts lacking those protections or frontier labs. An imprecise null is inconclusive. More unconfirmed problems under assignment would be a cost of reform.",
+        "decision": "If company choice hides serious problems, buyers, insurers and regulators should require neutral assignment, or frequent rechecks if those work as well, instead of accepting company-picked evaluators with conflict-of-interest statements.",
+        "risk": "Too few companies or qualified evaluators may join, leaving the comparison of the two remedies imprecise. Ordinary vendors may also press evaluators differently from a few powerful frontier labs."
+      },
+      "sources": [
+        {
+          "title": "Truth-telling by Third-party Auditors and the Response of Polluting Firms (2012 working paper)",
+          "url": "https://economics.mit.edu/sites/default/files/2022-08/truth%20telling%20%281%29.pdf",
+          "found": "Precedent for randomising audit arrangements among real firms, and the list of reforms that were bundled together."
+        },
+        {
+          "title": "Truth-telling by Third-party Auditors (Quarterly Journal of Economics, 2013)",
+          "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/156_321_QJE_2013_Truth_Telling_Third_Party_Audits.pdf",
+          "found": "False compliance reports fell about 80%. Separate evidence on rechecks is tentative; auditors were not told control plants could be rechecked."
+        },
+        {
+          "title": "Selection, Payment, and Information Assessment in Social Audits (author's publications page)",
+          "url": "https://gpensamiento.github.io/publications",
+          "found": "Laboratory evidence that supplier choice of auditor increases false passes. Summary only; full paper not read."
+        },
+        {
+          "title": "Do Assigned Audit Partners Perform Higher Quality Audits Than Self-Selected Auditors? (thesis chapter)",
+          "url": "https://pure.uva.nl/ws/files/178580437/Chapter_3.pdf",
+          "found": "Warning that assigned auditors may receive less information and find less, so finding and disclosing are measured separately."
+        },
+        {
+          "title": "Exclusive-Behind AI industry's call for independent reviews, a fight over what gets made public (Reuters, syndicated)",
+          "url": "https://www.globalbankingandfinance.com/exclusive-behind-ai-industrys-call-independent-reviews-fight/",
+          "found": "Anthropic and OpenAI choose their evaluators, and experts are concerned about independence. Includes the labs' replies on publication control."
+        },
+        {
+          "title": "An update on independent evaluators (Anthropic)",
+          "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+          "found": "Only first-tier evaluators need approval to publish, though higher tiers face redactions. Supports dropping approval rights as a test arm."
+        },
+        {
+          "title": "Key Institutional Considerations for Designing Effective Independent Verification Organizations",
+          "url": "https://arxiv.org/html/2611.10168",
+          "found": "Proposes neutral evaluator selection, pooled company fees and quality checks that include random ones; this project tests the first and third."
         }
       ]
     },
