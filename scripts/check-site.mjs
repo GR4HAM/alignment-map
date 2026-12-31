@@ -90,13 +90,17 @@ for (const file of readdirSync('content/gaps').filter((n) => n.endsWith('.json')
   const html = pages.get(path);
   assert(html, 'Missing gap topic ' + path);
   for (const { id } of [...topic.conditions, ...topic.projects]) assert(html.includes('id="' + id + '"'), 'Missing ' + id + ' on ' + path);
-  for (const { id } of topic.conditions) assert(pages.get('/').includes('href="' + base + path + '#' + id + '"'), 'Front page does not link to ' + id);
+  for (const { id } of topic.conditions) assert(pages.get('/').includes('href="' + base + path + id + '/"'), 'Front page does not link to ' + id);
   for (const { id } of topic.conditions) {
     const own = path + id + '/';
     assert(pages.get(own)?.includes('/cards' + path.slice(5, -1) + '/' + id + '.png"'), 'Missing own page or card for ' + own);
     assert(html.includes('href="' + base + own + '"'), 'No share link to ' + own);
   }
-  for (const { id } of topic.projects) assert(pages.get('/projects/')?.includes('href="' + base + path + '#' + id + '"'), 'Projects page does not link to ' + id);
+  for (const { id } of topic.projects) {
+    const own = '/projects' + path.slice(5) + id + '/';
+    assert(pages.get(own)?.includes('/cards' + own.slice(0, -1) + '.png"'), 'Missing own page or card for ' + own);
+    for (const from of ['/projects/', path]) assert(pages.get(from)?.includes('href="' + base + own + '"'), from + ' does not link to ' + own);
+  }
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'), 'Broken link to #' + id + ' on ' + path);
 }
 for (const [path, html] of pages) for (const [, form] of html.matchAll(/issues\/new\?template=([a-z-]+\.yml)/g))
@@ -107,6 +111,28 @@ for (const [path, html] of pages) {
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
   assert(image && existsSync(join('dist', new URL(image).pathname.slice(base.length))), 'Missing preview image on ' + path);
 }
+
+// Search engines: every page is in the sitemap, names itself as canonical, and has its own title, a description and valid structured data.
+const sitemap = readdirSync('dist').filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => readFileSync(join('dist', n), 'utf8')).join('');
+const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url));
+const titles = new Map();
+for (const [path, html] of pages) {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert(canonical && new URL(canonical).pathname === base + path, 'Wrong canonical address on ' + path);
+  assert(listed.has(canonical), 'Not in the sitemap: ' + path);
+  assert.equal(html.match(/<h1[ >]/g).length, 1, 'More than one main heading on ' + path);
+  assert.match(html, /<meta name="description" content="[^"]{20,}"/, 'Missing description on ' + path);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert(title && !titles.has(title), 'Same title on ' + path + ' and ' + titles.get(title));
+  titles.set(title, path);
+  const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json));
+  if (/^\/(gaps|projects)\/./.test(path)) assert.deepEqual(data.map((d) => d['@type']), ['BreadcrumbList', 'Article'], 'Missing structured data on ' + path);
+}
+assert.equal(listed.size, pages.size, 'The sitemap lists pages that do not exist');
+const origin = new URL([...listed][0]).origin;
+assert(readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: ' + origin + base + '/sitemap-index.xml'), 'robots.txt does not name the sitemap');
+for (const [, url] of readFileSync('dist/llms.txt', 'utf8').matchAll(/\]\(([^)]+)\)/g))
+  assert(existsSync(join('dist', new URL(url).pathname.slice(base.length))), 'Broken link in llms.txt to ' + url);
 
 // Text that does not fit runs into the edge of a card, so the edges must be plain background.
 await Promise.all(readdirSync('dist/cards', { recursive: true }).filter((n) => n.endsWith('.png')).map(async (name) => {

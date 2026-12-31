@@ -10,6 +10,7 @@
       "id": "coverage",
       "name": "Every harm is covered",
       "plain": "Safeguards protect against every serious route to biological, chemical, cyber and fraud harm, not just the best-studied ones.",
+      "question": "Do AI misuse safeguards cover every serious route to harm?",
       "if_false": "People could get dangerous help through a less protected route, such as hacking or scams, even while biology requests are blocked.",
       "rating": {
         "direction": "fails",
@@ -44,6 +45,7 @@
       "id": "industry",
       "name": "No weak company",
       "plain": "Every company running a highly capable model has strong enough safeguards, so attackers cannot simply pick the weakest.",
+      "question": "Do all companies with highly capable AI models have strong safeguards?",
       "if_false": "A person refused by one company could take the same request to another company with weaker protection.",
       "rating": {
         "direction": "fails",
@@ -78,6 +80,7 @@
       "id": "deployment",
       "name": "Switched on everywhere",
       "plain": "The safeguards are switched on and working in every product, language and access route, including partners and resellers.",
+      "question": "Are AI safeguards switched on in every product, language and access route?",
       "if_false": "Someone could reach the same powerful model through a route where the protections are missing, weaker or broken.",
       "rating": {
         "direction": "fails",
@@ -117,6 +120,7 @@
       "id": "intent",
       "name": "Spotting hidden bad intent",
       "plain": "Safeguards can tell harmful requests from legitimate ones, even when they look alike and people hide their purpose.",
+      "question": "Can AI safeguards tell harmful requests from legitimate ones?",
       "if_false": "Attackers with a good cover story get help, while honest researchers and security workers get blocked.",
       "rating": {
         "direction": "fails",
@@ -151,6 +155,7 @@
       "id": "resistance",
       "name": "Blocks withstand skilled attackers",
       "plain": "Refusals and filters hold against skilled, persistent attackers who adapt their methods and share what works.",
+      "question": "Can AI refusals and filters hold up against skilled attackers?",
       "if_false": "Skilled people could get harmful help from a protected model, and could pass their method on to others.",
       "rating": {
         "direction": "fails",
@@ -185,6 +190,7 @@
       "id": "splitting",
       "name": "Spotting split-up projects",
       "plain": "Monitoring recognises a harmful project even when it is split into innocent-looking requests across conversations or accounts.",
+      "question": "Can AI companies spot harmful projects split into innocent-looking requests?",
       "if_false": "Someone could gather dangerous help piece by piece, and no single request would raise an alarm.",
       "rating": {
         "direction": "mixed",
@@ -219,6 +225,7 @@
       "id": "identity",
       "name": "Keeping dangerous users out",
       "plain": "Account checks and bans keep dangerous people out, even if they use false, new, stolen, shared or resold accounts.",
+      "question": "Can account checks and bans keep dangerous people off AI models?",
       "if_false": "A banned person could simply return, and the company might not know who is really using its model.",
       "rating": {
         "direction": "fails",
@@ -253,6 +260,7 @@
       "id": "exemptions",
       "name": "Trusted users stay trustworthy",
       "plain": "People given looser safeguards, including staff, are who they claim to be, use that access properly and keep accounts secure.",
+      "question": "Do trusted users with looser AI safeguards stay trustworthy?",
       "if_false": "One dishonest insider or stolen account could open the most capable tools with fewer safeguards in the way.",
       "rating": {
         "direction": "fails",
@@ -287,6 +295,7 @@
       "id": "retraining",
       "name": "Retraining cannot strip safeguards",
       "plain": "Customers cannot use a company's retraining service to remove a model's safeguards or teach it harmful tasks.",
+      "question": "Do AI safeguards survive fine-tuning by customers?",
       "if_false": "A paying customer could turn a protected model into one that helps with weapons, cyberattacks or fraud, while the company still runs it.",
       "rating": {
         "direction": "fails",
@@ -321,6 +330,7 @@
       "id": "copying",
       "name": "Models cannot be copied",
       "plain": "Attackers cannot steal a company's model, or copy its abilities into another model that lacks its safeguards.",
+      "question": "Can AI companies stop attackers stealing or copying their models?",
       "if_false": "Someone could run a similar model with no filters, no monitoring and no bans, so the original company could not step in.",
       "rating": {
         "direction": "fails",
@@ -355,6 +365,7 @@
       "id": "speed",
       "name": "Companies step in quickly",
       "plain": "When prevention fails, the company notices and steps in before the person has enough help to cause serious harm.",
+      "question": "Do AI companies step in fast enough when misuse gets past safeguards?",
       "if_false": "A ban arrives after the data is stolen or the dangerous knowledge is gained. It limits the next attack, not this one.",
       "rating": {
         "direction": "fails",
@@ -394,6 +405,7 @@
       "id": "leftovers",
       "name": "Remaining help stays harmless",
       "plain": "The help a model still gives cannot enable serious harm, even combined with other models, tools or expertise.",
+      "question": "Is the help AI models still give too limited to enable serious harm?",
       "if_false": "A person could collect harmless-looking answers from one model, fill the gaps elsewhere, and finish the job without breaking any safeguard.",
       "rating": {
         "direction": "mixed",
@@ -428,6 +440,7 @@
       "id": "durability",
       "name": "Safeguards stay strong over time",
       "plain": "Safeguards stay at least as strong after release, despite updates, new features, business pressure, faults and new attacks.",
+      "question": "Do AI safeguards stay as strong after a model is released?",
       "if_false": "A model that passed its safety tests could later become easier to misuse, and the public might not know.",
       "rating": {
         "direction": "mixed",
@@ -462,6 +475,7 @@
       "id": "evidence",
       "name": "Tests reveal real failures",
       "plain": "Safeguard tests and misuse reports reflect real attackers and would reveal serious failures, including misuse nobody noticed.",
+      "question": "Would AI safeguard tests and misuse reports reveal serious failures?",
       "if_false": "Companies and governments could trust good scores and quiet reports while serious misuse goes unseen.",
       "rating": {
         "direction": "fails",

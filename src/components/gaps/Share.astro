@@ -1,0 +1,22 @@
+---
+import { withBase } from '../../site.config';
+interface Props { url: string; lead: string; card: string }
+const { url, lead, card } = Astro.props;
+const post = `https://x.com/intent/post?${new URLSearchParams({ text: lead, url })}`;
+---
+<p class="gap-actions gap-share">
+  <a class="btn btn-sm btn-primary" href={post}>Share on X</a>
+  <button class="btn btn-sm" type="button" data-copy={url}>Copy link</button>
+  <a class="btn btn-sm" href={withBase(`/cards/${card}.png`)} download={`${card.replaceAll('/', '-')}.png`}>Download card</a>
+</p>
+<script>
+  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Link copied';
+    } catch {
+      button.textContent = 'Copy the address bar instead';
+    }
+  });
+</script>

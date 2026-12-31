@@ -6,11 +6,15 @@ export const SITE_CONFIG = {
   githubRepo: import.meta.env.PUBLIC_GITHUB_REPOSITORY || '',
   githubBranch: 'main',
   staleThresholdDays: 90,
+  // Visitor counts. The script only records visits to the domain named here, so previews and forks are left out.
+  umami: { id: '08dc15f2-90cb-4e6d-ab50-e5076d543301', domain: 'alignmentmap.org' },
 } as const;
 
 export function getRepoUrl(): string {
   return `https://github.com/${SITE_CONFIG.githubRepo}`;
 }
+
+export const CONTENT_LICENCE = 'https://creativecommons.org/licenses/by/4.0/';
 
 export interface ReviewTarget {
   id: string;

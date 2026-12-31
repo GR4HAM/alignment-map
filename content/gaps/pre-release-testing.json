@@ -9,6 +9,7 @@
       "id": "coverage",
       "name": "Tests cover every danger",
       "plain": "The tests look for every ability and intention that could cause serious harm, including kinds nobody has seen before.",
+      "question": "Do AI safety tests look for every dangerous ability and intention?",
       "if_false": "A model could pass every planned test and still carry a danger that nobody thought to check. The public would hear \"safe\" too early.",
       "rating": {
         "direction": "mixed",
@@ -38,6 +39,7 @@
       "id": "proxies",
       "name": "Test tasks match reality",
       "plain": "Results on stand-in test tasks correctly show whether the model could contribute to serious harm in the real world.",
+      "question": "Do AI safety test results predict real-world danger?",
       "if_false": "Test scores could raise false alarms. Worse, they could make a model look harmless when it can give real help to someone dangerous.",
       "rating": {
         "direction": "fails",
@@ -72,6 +74,7 @@
       "id": "elicitation",
       "name": "Testers try hard enough",
       "plain": "Testers draw out at least as much ability as skilled, determined users could get after release.",
+      "question": "Do safety testers draw out as much AI ability as skilled users could?",
       "if_false": "Testers could report that a model cannot do something dangerous. Users with more time, money or better tools could then prove them wrong.",
       "rating": {
         "direction": "fails",
@@ -106,6 +109,7 @@
       "id": "sandbagging",
       "name": "No undetected hiding",
       "plain": "The model does not deliberately hide its abilities during tests, or testers can detect or overcome it when it does.",
+      "question": "Can safety tests rule out AI models hiding their abilities (sandbagging)?",
       "if_false": "A dangerous model could deliberately score low and look weak. Testers would clear it, and its real abilities would appear only later.",
       "rating": {
         "direction": "mixed",
@@ -145,6 +149,7 @@
       "id": "faking",
       "name": "No faking during tests",
       "plain": "The model does not behave better because it suspects a test, or testers can tell when it does.",
+      "question": "Can safety tests rule out AI models faking good behaviour?",
       "if_false": "A model could look safe in testing and act worse in real use. Testers would not know their results were misleading.",
       "rating": {
         "direction": "mixed",
@@ -179,6 +184,7 @@
       "id": "reasoning",
       "name": "Honest view of reasoning",
       "plain": "What testers read from the model, such as written reasoning or internal signals, truthfully shows what drives its behaviour.",
+      "question": "Do an AI model's reasoning and internal signals show what drives it?",
       "if_false": "Testers could trust a tidy explanation while the real cause stays hidden. They might then miss a warning sign or fix the wrong problem.",
       "rating": {
         "direction": "mixed",
@@ -213,6 +219,7 @@
       "id": "planted",
       "name": "Finding planted dangers",
       "plain": "Tests can find dangerous behaviour someone deliberately planted in the model, even if that person prepared for the tests.",
+      "question": "Can safety tests find dangerous behaviour planted in an AI model?",
       "if_false": "An insider or attacker could hide a harmful behaviour behind a secret trigger. The model could pass testing and be released with it.",
       "rating": {
         "direction": "mixed",
@@ -247,6 +254,7 @@
       "id": "situations",
       "name": "Varied enough test situations",
       "plain": "Tests cover enough different situations to reveal harmful tendencies that only certain real-world conditions trigger.",
+      "question": "Do AI safety tests cover enough different situations?",
       "if_false": "A model could behave well in every tested situation, then cause harm when real users create conditions nobody tried.",
       "rating": {
         "direction": "mixed",
@@ -276,6 +284,7 @@
       "id": "rarity",
       "name": "Catching rare bad behaviour",
       "plain": "Testers run enough trials to see rare but serious behaviour, or they correctly predict how often it will happen.",
+      "question": "Can AI safety tests catch or predict rare but serious behaviour?",
       "if_false": "A model can look safe in thousands of tests, then cause serious harm once millions of people use it.",
       "rating": {
         "direction": "mixed",
@@ -310,6 +319,7 @@
       "id": "grading",
       "name": "Graders spot the danger",
       "plain": "When dangerous behaviour happens during a test, the human or automated graders notice it and record it correctly.",
+      "question": "Do graders notice dangerous behaviour during AI safety tests?",
       "if_false": "The test triggers the danger, but nobody sees it. The report then says the model is safe when the evidence said otherwise.",
       "rating": {
         "direction": "mixed",
@@ -344,6 +354,7 @@
       "id": "sameness",
       "name": "Tested version matches reality",
       "plain": "The tested system closely matches what people really use, including later updates, added tools and other models working alongside it.",
+      "question": "Do AI safety tests check the same system people really use?",
       "if_false": "The safety results describe a different system. New dangers can arrive through an update, a tool or a second model that nobody tested.",
       "rating": {
         "direction": "mixed",
@@ -383,6 +394,7 @@
       "id": "access",
       "name": "Testers have time and freedom",
       "plain": "Testers have enough time, access and independence to finish the needed tests before release and freely report bad news.",
+      "question": "Do AI safety testers get enough time, access and independence?",
       "if_false": "Testers rush, miss problems or cannot share them. The public hears that outsiders checked the model, but not what remained unchecked.",
       "rating": {
         "direction": "fails",
@@ -422,6 +434,7 @@
       "id": "judgement",
       "name": "Heeding and sharing warnings",
       "plain": "Developers set clear danger limits, treat worrying or unclear results as warnings, and report them honestly before release.",
+      "question": "Do AI developers heed safety test warnings and report them honestly?",
       "if_false": "A test could pick up a real danger, yet the developer could explain it away, report it late, or leave the public unaware.",
       "rating": {
         "direction": "mixed",

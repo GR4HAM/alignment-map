@@ -373,3 +373,33 @@
 .gap-alone .gap-condition {
   margin-bottom: var(--lg);
 }
+.gap-design {
+  padding: var(--md) var(--gap-pad);
+}
+.gap-condition .gap-design h2 {
+  margin: var(--md) 0 0;
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+.gap-condition .gap-design h2:first-child {
+  margin-top: 0;
+}
+.gap-design h3 {
+  margin: var(--md) 0 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.gap-design h3 + p {
+  margin-top: 2px;
+}
+.gap-cite {
+  margin-bottom: var(--lg);
+  font-size: 0.92rem;
+}
+.gap-cite h2 {
+  font-size: 1.2rem;
+}
+.gap-url {
+  overflow-wrap: anywhere;
+}

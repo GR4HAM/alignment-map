@@ -9,10 +9,13 @@ interface Props {
   /** Preview image shown when the page is shared: a path under /cards/ without the extension. */
   card?: string;
   cardAlt?: string;
+  /** Structured data for search engines, from src/lib/structured-data.ts. */
+  data?: object[];
 }
-const { title, description = SITE_CONFIG.subtitle, activeNav, card = 'home', cardAlt = title } = Astro.props;
-const fullTitle = activeNav === 'home' && Astro.url.pathname === withBase('/') ? SITE_CONFIG.title : `${title} · ${SITE_CONFIG.title}`;
+const { title, description = SITE_CONFIG.subtitle, activeNav, card = 'home', cardAlt = title, data = [] } = Astro.props;
+const fullTitle = activeNav === 'home' && Astro.url.pathname === withBase('/') ? SITE_CONFIG.title : `${title} · ${SITE_CONFIG.name}`;
 const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname.replace(/\/?$/, '/')); // the same form as in the sitemap
 const pages = [
   ['home', '/', 'Critical gaps'],
   ['projects', '/projects/', 'Browse projects'],
@@ -37,16 +40,20 @@ const inMap = !['home', 'projects', 'method'].includes(activeNav ?? '');
     <meta name="description" content={description} />
     <link rel="icon" href={withBase('/mark.svg')} />
     <title>{fullTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={absolute(Astro.url.pathname)} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absolute(withBase(`/cards/${card}.png`))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={cardAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {data.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...item }).replaceAll('<', '\\u003c')} />)}
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={SITE_CONFIG.umami.id} data-domains={SITE_CONFIG.umami.domain}></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

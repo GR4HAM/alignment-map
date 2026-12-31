@@ -4,6 +4,7 @@ import type { GapTopic } from '../../lib/schema';
 import Project from './Project.astro';
 import Rating from './Rating.astro';
 import History from './History.astro';
+import { shortAnswer } from '../../lib/presentation';
 import { SITE_CONFIG, getGapFormUrl, withBase } from '../../site.config';
 interface Props { topic: GapTopic; topicId: string; condition: GapTopic['conditions'][number]; alone?: boolean }
 const { topic: t, topicId, condition: c, alone = false } = Astro.props;
@@ -14,21 +15,22 @@ const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
 ---
 <section class="gap-condition" id={c.id} aria-labelledby={`${c.id}-title`}>
   <header>
-    <div class="spread"><span class="gap-kicker">Must be true · {t.conditions.indexOf(c) + 1} of {t.conditions.length}</span><span class="gap-evidence">What the evidence says: <Rating rating={c.rating} full /></span></div>
-    <Title id={`${c.id}-title`}>{c.name}</Title>
-    <p class="gap-lead">{c.plain}</p>
+    <div class="spread"><span class="gap-kicker">Must be true · {t.conditions.indexOf(c) + 1} of {t.conditions.length}{alone && ` · ${c.name}`}</span><span class="gap-evidence">What the evidence says: <Rating rating={c.rating} full /></span></div>
+    <Title id={`${c.id}-title`}>{alone ? c.question : c.name}</Title>
+    <p class="gap-lead">{alone && <strong>What must be true: </strong>}{c.plain}</p>
   </header>
   <dl class="gap-facts">
+    {alone && <div><dt>Short answer</dt><dd>{shortAnswer(c.rating)} This is an AI judgement.</dd></div>}
     <div><dt>If it is not true</dt><dd>{c.if_false}</dd></div>
     <div><dt>What we know</dt><dd>{c.known}
-      <details><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
+      <details open={alone}><summary>{c.sources.length} sources</summary><ul class="gap-sources">{c.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul></details>
     </dd></div>
     <div class="gap-box"><dt>The critical gap</dt><dd>{c.gap}</dd></div>
   </dl>
   <div class="gap-projects">
     <h3>{projects.length > 0 ? `Research that could help close this gap (${projects.length})` : 'Research that could help close this gap'}</h3>
     {projects.map((project) => <Project project={project} topic={t} topicId={topicId} topicPage={topicPage} />)}
-    {projects.length === 0 && <p>No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={`${topicPage}#${p.id}`}>{p.title}</a></>)}</>}</p>}
+    {projects.length === 0 && <p>No project proposed yet.{related.length > 0 && <> Related: {related.map((p, i) => <>{i > 0 && ' · '}<a href={alone ? withBase(`/projects/${topicId}/${p.id}/`) : `#${p.id}`}>{p.title}</a></>)}</>}</p>}
   </div>
   <History topicId={topicId} condition={c} />
   <p class="gap-correct">

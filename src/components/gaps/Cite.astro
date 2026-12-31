@@ -1,0 +1,13 @@
+---
+// How far to trust a page and how to cite it.
+import { longDate } from '../../lib/presentation';
+import { CONTENT_LICENCE, SITE_CONFIG, getRepoUrl, withBase } from '../../site.config';
+interface Props { title: string; url: string; updated: string; topicId: string }
+const { title, url, updated, topicId } = Astro.props;
+---
+<section class="gap-cite" aria-labelledby="cite">
+  <h2 id="cite">Review status and citation</h2>
+  <p>Last updated {longDate(updated)}. AI did the research and writing, and no person has yet checked every claim against its source. <a href={withBase('/method/')}>How this was made</a>{SITE_CONFIG.githubRepo && <> · <a href={`${getRepoUrl()}/blob/${SITE_CONFIG.githubBranch}/content/claims/${topicId}.json`}>What each sentence was checked against</a></>}</p>
+  <p>To cite this page: {SITE_CONFIG.name}. “{title}” Updated {longDate(updated)}. <span class="gap-url">{url}</span></p>
+  <p>For a specific finding, cite the original source. Our text is free to reuse with credit under <a href={CONTENT_LICENCE}>CC BY 4.0</a>.</p>
+</section>

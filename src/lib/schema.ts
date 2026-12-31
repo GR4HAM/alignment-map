@@ -423,6 +423,8 @@ export const gapTopicSchema = z.object({
     id: z.string().regex(/^[a-z-]+$/),
     name: z.string(),
     plain: z.string(),
+    // Heading of the condition's own page and its search title. A yes must mean the condition holds, because the short answer comes from the rating.
+    question: z.string({ required_error: 'Add a yes-or-no "question" where yes means the condition holds' }).endsWith('?').max(80),
     if_false: z.string(),
     rating: gapRating,
     known: z.string(),

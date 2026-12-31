@@ -1,4 +1,4 @@
-// Preview images for shared links: the site, each topic and each condition.
+// Preview images for shared links: the site, each topic, condition and project.
 // Text is drawn from the same content as the pages, so cards never go out of step with them.
 import { readFileSync } from 'node:fs';
 import type { APIRoute } from 'astro';
@@ -17,6 +17,7 @@ export async function getStaticPaths() {
     ...topics.flatMap(({ id, data: t }): [string, Card][] => [
       [id, { kicker: t.who, main: t.claim, detail: `This depends on at least ${t.conditions.length} things. See what the evidence says about each, and research that could close the gaps.` }],
       ...t.conditions.map((c): [string, Card] => [`${id}/${c.id}`, { kicker: 'For AI to be safe, this has to be true:', main: c.plain, rating: c.rating, label: 'The critical gap', detail: gapForSharing(c.gap) }]),
+      ...t.projects.map((p): [string, Card] => [`projects/${id}/${p.id}`, { kicker: 'Proposed AI safety research', main: p.title, label: 'Would find out', detail: p.short }]),
     ]),
   ];
   return cards.map(([card, props]) => ({ params: { card }, props }));
