@@ -1,4 +1,5 @@
 import assessmentFirst from './src/lib/assessment-first.mjs';
+import { isArchived } from './src/lib/archived.mjs';
 import linkRecordIds from './src/lib/link-record-ids.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
@@ -18,6 +19,7 @@ export default defineConfig({
   base,
   output: 'static',
   integrations: [react(), sitemap({
+    filter: (url) => !isArchived(new URL(url).pathname, base),
     serialize(item) {
       const lastmod = updated[item.url.match(/\/(?:gaps|projects)\/([a-z-]+)\//)?.[1]];
       return lastmod ? { ...item, lastmod } : item;

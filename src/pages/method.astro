@@ -6,6 +6,8 @@ import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
   <div class="container-narrow page prose">
     <h1>How this was made</h1>
     <p>AI did the research and writing for the critical gaps and their projects. <strong>No person has yet checked every claim against its source,</strong> so open the sources before relying on something. The earlier research map follows a separate <a href={withBase('/about/')}>review policy</a>.</p>
+    <h2 id="who">Who runs this</h2>
+    <p>Alignment Map is an independent project started and run by <a href={SITE_CONFIG.maintainer.url}>{SITE_CONFIG.maintainer.name}</a>, who decides what is published here.{SITE_CONFIG.githubRepo && <> To get in touch, <a href={getRepoUrl() + '/issues/new/choose'}>open an issue on GitHub</a>. Issues are public.</>}</p>
     <h2>From one claim to its gaps</h2>
     <ol>
       <li>We start from one safety claim that people may rely on.</li>
@@ -26,6 +28,9 @@ import { SITE_CONFIG, getRepoUrl, withBase } from '../site.config';
       <li><strong>A little:</strong> one or two direct findings, or ones that leave the main question open.</li>
       <li><strong>No direct evidence:</strong> we found no direct test or documented case, so we give no direction.</li>
     </ul>
+    <h2 id="no-holds">Why so few conditions hold</h2>
+    <p>Many conditions are strict: they say a safeguard works in every important case, so a few solid counterexamples count heavily. A condition can be rated “Holds”. That would take direct evidence, such as tests by several outside groups, that mostly shows it is true.</p>
+    <p>“Fails” does not mean a safeguard is useless. It may still stop a lot of harm. It means the evidence does not support relying on the claim as written. The mix of ratings also depends on which claims we chose and how we worded the conditions, so do not read it as a score for AI safety as a whole.</p>
     <h2>How ratings change</h2>
     <p>We record every change to a condition's ratings, sources, name or definition, with the date and the reason. New evidence is kept apart from corrections of our own mistakes. Tracking started on 23 December 2026, and the changes are listed under each condition.</p>
     <h2>How projects are chosen</h2>

@@ -50,6 +50,18 @@ export function edgeLabel(edge: GraphEdgePayload) {
 
 export const ratingLabel = ({ direction, amount }: GapRating) =>
   direction ? `${direction[0].toUpperCase()}${direction.slice(1)}, ${amount === 'little' ? 'a little' : amount} evidence`.replace('a lot evidence', 'a lot of evidence') : 'No direct evidence';
+// What a set of ratings adds up to, for the front page and topic pages.
+export function ratingSummary(ratings: GapRating[]) {
+  const count = (d: GapRating['direction']) => ratings.filter((r) => r.direction === d).length;
+  const [holds, mixed, fails] = [count('holds'), count('mixed'), count('fails')];
+  const none = ratings.length - holds - mixed - fails;
+  return [
+    holds ? `The evidence mostly supports ${holds} of them.` : 'The evidence does not yet show that any of them holds.',
+    fails && `It mostly points against ${fails}.`,
+    mixed && `It is mixed for ${mixed}.`,
+    none && `We found no direct evidence for ${none}.`,
+  ].filter(Boolean).join(' ');
+}
 // The rating in words, as an answer to the condition's question. Wording follows the definitions on the method page.
 export function shortAnswer({ direction, amount }: GapRating) {
   if (!direction) return 'Unknown. We found no direct test or documented case.';

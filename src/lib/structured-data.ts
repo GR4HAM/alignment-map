@@ -28,5 +28,5 @@ export const articleData = ({ url, title, description, updated, card, about, sou
   author: { '@type': 'Organization', name: SITE_CONFIG.name, url: absolute(withBase('/')) },
   isPartOf: site(),
   license: CONTENT_LICENCE,
-  citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+  ...(sources.length > 0 && { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) }),
 });

@@ -29,7 +29,7 @@ const [before, after] = [t.conditions[n - 1], t.conditions[n + 1]];
     <p><a href={withBase('/')}>Critical gaps</a> / <a href={withBase(`/gaps/${topicId}/`)}>{t.title}</a></p>
     <p>{t.who} <strong>{t.claim}</strong> For that to hold, this has to be true:</p>
     <Share url={url} lead={lead} card={card} />
-    <Condition topic={t} topicId={topicId} condition={c} alone />
+    <Condition topic={t} topicId={topicId} condition={c} />
     <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     <Cite title={c.question} url={url} updated={t.updated} topicId={topicId!} />
     <nav aria-label="Other things that must be true">

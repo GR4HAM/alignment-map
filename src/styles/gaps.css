@@ -403,3 +403,21 @@
 .gap-url {
   overflow-wrap: anywhere;
 }
+.gap-condition h2 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #7f86b5;
+  text-underline-offset: 4px;
+}
+.gap-more {
+  display: inline-block;
+  margin-top: var(--sm);
+  font-weight: 600;
+}
+.gap-facts dd > ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.gap-band header a {
+  text-decoration: underline;
+}
