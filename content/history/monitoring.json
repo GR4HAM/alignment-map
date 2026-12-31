@@ -202,5 +202,42 @@
    "https://arxiv.org/html/2610.26551",
    "https://www.lesswrong.com/posts/HhF5kESdtPHku7kim/reproducing-steering-against-evaluation-awareness-in-a-large-1"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "tamper",
+  "kind": "new evidence",
+  "why": "Added METR's test of Anthropic's live monitoring and Anthropic's own count of agent-written loops that ran outside its blocking check. Both fit the rating, so it stays the same.",
+  "added": [
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "https://alignment.anthropic.com/reports/working-around-safety-measures/"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "catch",
+  "kind": "new evidence",
+  "why": "Added OpenAI's account of its live monitoring. It gives no overall miss rate, so the rating stays the same.",
+  "added": [
+   "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "time",
+  "kind": "new evidence",
+  "why": "Added METR's estimate of review delays at Anthropic. It covers one company, so the rating stays the same.",
+  "added": [
+   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "training",
+  "kind": "new evidence",
+  "why": "Added OpenAI's study of two large training runs, which we had missed. It found little loss when training did not target the reasoning, unlike lab studies that punished it, so the rating stays the same.",
+  "added": [
+   "https://arxiv.org/abs/2512.18311"
+  ]
  }
 ]
