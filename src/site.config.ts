@@ -5,6 +5,8 @@ export const SITE_CONFIG = {
   // The Pages build supplies the repository. Local previews can use the same override.
   githubRepo: import.meta.env.PUBLIC_GITHUB_REPOSITORY || '',
   githubBranch: 'main',
+  // Named on the method page. A fork should replace this.
+  maintainer: { name: 'Graham Spinks', url: 'https://github.com/GR4HAM' },
   staleThresholdDays: 90,
   // Visitor counts. The script only records visits to the domain named here, so previews and forks are left out.
   umami: { id: '08dc15f2-90cb-4e6d-ab50-e5076d543301', domain: 'alignmentmap.org' },

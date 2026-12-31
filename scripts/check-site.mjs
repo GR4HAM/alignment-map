@@ -4,6 +4,7 @@ import { join, sep } from 'node:path';
 import assert from 'node:assert/strict';
 import yaml from 'js-yaml';
 import sharp from 'sharp';
+import { isArchived } from '../src/lib/archived.mjs';
 
 const base = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const paths = readdirSync('dist', { recursive: true }).filter((name) => name.endsWith('.html'));
@@ -94,7 +95,7 @@ for (const file of readdirSync('content/gaps').filter((n) => n.endsWith('.json')
   for (const { id } of topic.conditions) {
     const own = path + id + '/';
     assert(pages.get(own)?.includes('/cards' + path.slice(5, -1) + '/' + id + '.png"'), 'Missing own page or card for ' + own);
-    assert(html.includes('href="' + base + own + '"'), 'No share link to ' + own);
+    assert(html.includes('href="' + base + own + '"'), 'No link to ' + own);
   }
   for (const { id } of topic.projects) {
     const own = '/projects' + path.slice(5) + id + '/';
@@ -119,7 +120,9 @@ const titles = new Map();
 for (const [path, html] of pages) {
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical && new URL(canonical).pathname === base + path, 'Wrong canonical address on ' + path);
-  assert(listed.has(canonical), 'Not in the sitemap: ' + path);
+  const archived = isArchived(path);
+  assert.equal(listed.has(canonical), !archived, 'Wrongly in or out of the sitemap: ' + path);
+  assert.equal(/<meta name="robots" content="noindex/.test(html), archived, 'Wrong search setting on ' + path);
   assert.equal(html.match(/<h1[ >]/g).length, 1, 'More than one main heading on ' + path);
   assert.match(html, /<meta name="description" content="[^"]{20,}"/, 'Missing description on ' + path);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -128,7 +131,7 @@ for (const [path, html] of pages) {
   const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json));
   if (/^\/(gaps|projects)\/./.test(path)) assert.deepEqual(data.map((d) => d['@type']), ['BreadcrumbList', 'Article'], 'Missing structured data on ' + path);
 }
-assert.equal(listed.size, pages.size, 'The sitemap lists pages that do not exist');
+assert.equal(listed.size, [...pages.keys()].filter((path) => !isArchived(path)).length, 'The sitemap lists pages that do not exist');
 const origin = new URL([...listed][0]).origin;
 assert(readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: ' + origin + base + '/sitemap-index.xml'), 'robots.txt does not name the sitemap');
 for (const [, url] of readFileSync('dist/llms.txt', 'utf8').matchAll(/\]\(([^)]+)\)/g))

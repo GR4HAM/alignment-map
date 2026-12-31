@@ -1,7 +1,9 @@
 ---
+// A short overview of one topic. Sources, history and forms are on each condition's own page, full designs on each project's.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Condition from '../../components/gaps/Condition.astro';
+import Rating from '../../components/gaps/Rating.astro';
+import { countLabel, ratingSummary } from '../../lib/presentation';
 import { articleData, breadcrumbData } from '../../lib/structured-data';
 import { withBase } from '../../site.config';
 export async function getStaticPaths() {
@@ -12,12 +14,12 @@ const topicId = Astro.params.topic;
 const title = `${t.title}: evidence and open problems`;
 const description = `${t.claim} What the public evidence says about ${t.conditions.length} things this depends on, and ${t.projects.length} research projects that could help.`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const sources = [...new Map(t.conditions.flatMap((c) => c.sources).map((s) => [s.url, s])).values()];
 const data = [
   breadcrumbData([['Critical gaps', '/'], [t.title, Astro.url.pathname]]),
-  articleData({ url, title, description, updated: t.updated, card: topicId, sources, about: t.title }),
+  articleData({ url, title, description, updated: t.updated, card: topicId, sources: [], about: t.title }),
 ];
 const total = t.conditions.length;
+const projectUrl = (id: string) => withBase(`/projects/${topicId}/${id}/`);
 ---
 <BaseLayout title={title} description={description} data={data} activeNav="home" card={topicId}>
   <div class="container page gap-page">
@@ -26,6 +28,7 @@ const total = t.conditions.length;
       <h1>{t.title}</h1>
       <p>{t.who} <strong>{t.claim}</strong></p>
       {t.scope && <p>{t.scope}</p>}
+      <p>It depends on at least {total} things. {ratingSummary(t.conditions.map((c) => c.rating))}</p>
       <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
     </header>
     <div class="gap-layout">
@@ -36,7 +39,27 @@ const total = t.conditions.length;
         </details>
       </nav>
       <div>
-        {t.conditions.map((c) => <Condition topic={t} topicId={topicId} condition={c} />)}
+        {t.conditions.map((c, i) => {
+          const own = withBase(`/gaps/${topicId}/${c.id}/`);
+          const projects = t.projects.filter((p) => p.conditions[0] === c.id);
+          const related = t.projects.filter((p) => p.conditions.slice(1).includes(c.id));
+          return <section class="gap-condition" id={c.id} aria-labelledby={`${c.id}-title`}>
+            <header>
+              <div class="spread"><span class="gap-kicker">Must be true · {i + 1} of {total}</span><span class="gap-evidence">What the evidence says: <Rating rating={c.rating} full /></span></div>
+              <h2 id={`${c.id}-title`}><a href={own}>{c.name}</a></h2>
+              <p class="gap-lead">{c.plain}</p>
+            </header>
+            <dl class="gap-facts">
+              <div><dt>What we know</dt><dd>{c.known}<br /><a class="gap-more" href={own} aria-label={`Evidence and ${countLabel(c.sources.length, 'source')}: ${c.name}`}>Evidence and {countLabel(c.sources.length, 'source')}</a></dd></div>
+              <div class="gap-box"><dt>The critical gap</dt><dd>{c.gap}</dd></div>
+              <div><dt>Research that could help</dt><dd>
+                {projects.length > 0 && <ul>{projects.map((p) => <li id={p.id}><a href={projectUrl(p.id)}>{p.title}</a></li>)}</ul>}
+                {projects.length === 0 && related.length === 0 && 'No project proposed yet.'}
+                {projects.length === 0 && related.length > 0 && <>No project aimed mainly at this gap. Related:<ul>{related.map((p) => <li><a href={projectUrl(p.id)}>{p.title}</a></li>)}</ul></>}
+              </dd></div>
+            </dl>
+          </section>;
+        })}
       </div>
     </div>
   </div>
