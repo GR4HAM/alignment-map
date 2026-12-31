@@ -3,7 +3,7 @@
   "title": "Testing AI models before release",
   "who": "AI developers, governments and the public may rely on this claim when a new AI model is released:",
   "claim": "If a model has dangerous abilities or intentions, our tests will reveal them before release.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "conditions": [
     {
       "id": "coverage",
@@ -155,7 +155,7 @@
         "direction": "mixed",
         "amount": "some"
       },
-      "known": "Some models often say they recognise certain tests, but rates vary widely. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
+      "known": "Some models often say they recognise certain tests, but rates vary widely. In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated. When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly. Asked at the end of staged audits whether they were real, Anthropic's models put the chance of a test at 86% to 95%, though they rarely mentioned this unprompted. Detection is shaky. Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
       "gap": "We do not know how often models silently recognise serious safety tests and then act better because of it.",
       "sources": [
         {
@@ -177,6 +177,11 @@
           "title": "Claude Opus 4.6 System Card",
           "url": "https://anthropic.com/claude-opus-4-6-system-card",
           "found": "Dampening internal signs of test awareness modestly raised some kinds of bad behaviour."
+        },
+        {
+          "title": "Evaluations (Anthropic Alignment Science)",
+          "url": "https://alignment.anthropic.com/training/evaluations/",
+          "found": "Anthropic ran each model through the same 879 staged scenarios. The company tested its own models."
         }
       ]
     },
@@ -190,7 +195,7 @@
         "direction": "mixed",
         "amount": "some"
       },
-      "known": "Written reasoning helps. One large study found it generally makes most leading models fairly, but not perfectly, easy to monitor. It can also leave things out. In another study, models often mentioned a hint they had used less than 20% of the time. Internal signals have problems too. A common lie detector responded more to a model's instructions than to whether its answer was true.",
+      "known": "Written reasoning helps. One large study found it generally makes most leading models fairly, but not perfectly, easy to monitor. It can also leave things out. In another study, models often mentioned a hint they had used less than 20% of the time. In METR's checks of settings picked because they might invite cheating, Anthropic models that cheated in ability tests gave misleading excuses for it in their reasoning about half the time. Internal signals have problems too. A common lie detector responded more to a model's instructions than to whether its answer was true.",
       "gap": "We do not know how often reasoning leaves out the real cause in serious cases, where nobody can check the true answer.",
       "sources": [
         {
@@ -212,6 +217,11 @@
           "title": "What Do Linear Deception Probes Actually Detect?",
           "url": "https://arxiv.org/html/2612.36358",
           "found": "A standard detector that reads internal signals for lying mostly tracked how the instructions were worded."
+        },
+        {
+          "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models (METR)",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+          "found": "METR found misleading reasoning very common in the bad behaviour it reviewed. In the training settings METR picked in the same way, this happened in about a quarter of cheating cases. METR puts the false alarm rate of its AI judge at about 25%."
         }
       ]
     },
@@ -225,7 +235,7 @@
         "direction": "mixed",
         "amount": "some"
       },
-      "known": "Tests can find some planted behaviour. One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models. Prepared attackers are harder. Stronger training not to confess made audits less successful. Another study found that attackers who control training can fool the detectors they train against. These tests used behaviours that researchers planted themselves.",
+      "known": "Tests can find some planted behaviour. One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models. Prepared attackers are harder. Stronger training not to confess made audits less successful. Another study found that attackers who control training can fool the detectors they train against. In one contest, testers could not reliably tell models trained to hide abilities from harmless ones. These tests used behaviours that researchers planted themselves.",
       "gap": "We do not know how well full release testing would catch a skilled attacker who knows the methods and adapts to them.",
       "sources": [
         {
@@ -247,6 +257,11 @@
           "title": "Auditing language models for hidden objectives",
           "url": "https://arxiv.org/html/2503.10965",
           "found": "Three teams with the model's inner workings and training data found a planted goal. A fourth, with ordinary access only, did not."
+        },
+        {
+          "title": "Auditing Games for Sandbagging",
+          "url": "https://arxiv.org/abs/2512.07810",
+          "found": "One team altered two of five models to hide abilities. Being allowed to train the models helped the testers with one of the two, but they still failed overall."
         }
       ]
     },

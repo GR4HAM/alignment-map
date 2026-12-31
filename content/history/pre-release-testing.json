@@ -223,5 +223,32 @@
    "https://arxiv.org/html/2510.20927v1",
    "https://fortune.com/2025/08/29/british-lawmakers-accuse-google-deepmind-of-breach-of-trust-over-delayed-gemini-2-5-pro-safety-report/"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "reasoning",
+  "kind": "new evidence",
+  "why": "Added METR's review of cheating by Anthropic models. It covers one company and hand-picked settings, so the rating stays the same.",
+  "added": [
+   "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "faking",
+  "kind": "new evidence",
+  "why": "Added Anthropic's audits of its own models. They show suspicion of tests, not how much it changes behaviour, so the rating stays the same.",
+  "added": [
+   "https://alignment.anthropic.com/training/evaluations/"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "planted",
+  "kind": "new evidence",
+  "why": "Added a small contest between testers and people hiding abilities in models. It fits the mixed evidence, so the rating stays the same.",
+  "added": [
+   "https://arxiv.org/abs/2512.07810"
+  ]
  }
 ]
