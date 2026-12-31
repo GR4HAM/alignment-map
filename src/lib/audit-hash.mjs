@@ -1,5 +1,5 @@
-// Mirror pipeline.guardrail.audit_content_hash at build time. The cross-language
-// fixture tests exercise all four record kinds, including deleted evidence.
+// The same digest the audit tool records in ai_audit.content_hash, recomputed at build time.
+// The tool lives in a separate repository, with tests that keep the two in step.
 import { createHash } from 'node:crypto';
 
 function canonical(value) {

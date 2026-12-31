@@ -2,7 +2,7 @@
 
 The map is an AI-assisted research pilot. You can help by checking a finding against its source, pointing to missed work, or clarifying what an experiment would establish.
 
-You don't need to understand the repository, YAML or the maintenance pipeline, and helping once creates no ongoing obligation.
+You don't need to understand the repository, YAML or the maintenance tools, and helping once creates no ongoing obligation.
 
 | Contribution | Typical time |
 | --- | ---: |

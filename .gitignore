@@ -23,16 +23,8 @@ venv/
 # Local databases
 *.sqlite*
 
-# Local agent intake cache (keep README, inbox.txt, framing_inbox.txt, and rejected.yaml tracked)
-staging/intake/cache/
-staging/intake/proposed_hypotheses.jsonl
-staging/proposals/*
-!staging/proposals/.gitkeep
-staging/digests/*
-!staging/digests/.gitkeep
-
-# Local full texts, version history, work queue and search index
-staging/library/
-
-# Private planning notes
+# Private work belongs in the separate private repository
 notes/
+staging/
+pipeline/
+topic-builder/
