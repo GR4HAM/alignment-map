@@ -26,8 +26,7 @@ npm run preview   # preview the production static build
 
 See [DESIGN.md](./DESIGN.md) for UI conventions, review flags and regression checks.
 
-The hypothesis map is paused while the project focuses on critical gaps. For its literature intake, see the [maintenance guide](./pipeline/README.md).
-Run `python3 -m pipeline.maintenance weekly --offline` to check the local index without model calls.
+The hypothesis map is paused while the project focuses on critical gaps. The tools that search the literature and draft records are kept in a separate private repository. This one holds the published records, the site and the checks every change must pass.
 
 ## Repository structure
 
@@ -40,11 +39,11 @@ Run `python3 -m pipeline.maintenance weekly --offline` to check the local index 
   - `content/experiments/X-xxx.md`
   - `content/questions/Q-xxx.md`
   - `content/contributors.yaml` — Vetted reviewers (`can_lock: true`) and contributor attribution
-- `staging/` — Agent-writable zone (excluded from static site builds)
 - `src/lib/schema.ts` — Zod schemas for all entity types and epistemic trust tiers (`0–3`)
 - `src/lib/graph.ts` — Build-time relational graph builder and strict referential + governance validator (`human_locked`, `can_lock`, and author COI enforcement)
 - `src/site.config.ts` — Site title and GitHub `owner/repo`
-- `content/STYLE_GUIDE.md` — Shared writing rules for human contributors and the literature pipeline's drafting and auditing models
+- `content/STYLE_GUIDE.md` — Shared writing rules for human contributors and the drafting and auditing models
+- `content/search-terms.yaml` — Related terms per record, used by the site search
 - `content/glossary.yaml` — Plain-English definitions for research and site terms
 
 ## Deployment and self-hosting

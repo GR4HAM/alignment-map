@@ -24,13 +24,13 @@ The site helps someone choose a research question, inspect what the sources esta
 
 Use [the style guide](./content/STYLE_GUIDE.md) and [contribution guide](./CONTRIBUTING.md). Questions link to claims with `related_hypotheses` and use `reviewed_sources` for explicitly assessed question coverage. Evidence links carry a stable finding ID, direction, applicability and review status. Experiments name the questions they test directly. Derive counts and links in `src/lib/graph.ts`. The Markdown transforms place Current assessment first and link known record IDs in prose.
 
-Homepage and directory search use the same local index. It includes technical phrases from `pipeline/searches.yaml`, optional record aliases and source identifiers. Keep search terms out of display copy when the lead reads better without them.
+Homepage and directory search use the same local index. It includes technical phrases from `content/search-terms.yaml`, optional record aliases and source identifiers. Keep search terms out of display copy when the lead reads better without them.
 
 Run `npm run review` for the working tree or `npm run review -- <base-commit>` for a branch. It lists claims, questions and experiments affected by added, updated, moved or removed evidence, including same-day changes. It flags experiments that test affected questions or hypotheses, distinguish affected hypotheses, replicate changed evidence or cite that evidence as prior work. Pull requests run this comparison automatically. Each audit records `ai_audit.content_hash`, a digest of the assessment and its supporting evidence. The maintenance audit command treats a missing or mismatched digest as a stale audit: a `no_change` refresh can preserve a valid audit but never create one. For human-locked assessments the date notice can flag later checks of linked evidence. The date comparison only covers current links.
 
 ### Reassessment after evidence changes
 
-Use the [maintenance guide](./pipeline/README.md) to draft and audit affected assessments. Review the proposals and apply accepted changes to the working tree. Changes to a research status and edits to locked records require a human reviewer. When new evidence affects a locked record, flag the issue and link its findings for the reviewer.
+Draft and audit the affected assessments, review the proposals, then apply accepted changes to the working tree. Changes to a research status and edits to locked records require a human reviewer. When new evidence affects a locked record, flag the issue and link its findings for the reviewer.
 
 ## Checks before publishing
 

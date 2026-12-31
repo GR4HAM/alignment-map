@@ -1,5 +1,5 @@
 import { load } from 'js-yaml';
-import phrasesYaml from '../../pipeline/searches.yaml?raw';
+import phrasesYaml from '../../content/search-terms.yaml?raw';
 import type { KnowledgeGraph } from './graph';
 import { topic } from './presentation';
 

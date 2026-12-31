@@ -6,4 +6,4 @@ You may share and adapt them for any purpose, including commercially, as long as
 
 **Quoted material is not covered.** Verbatim quotes, titles and other passages taken from cited papers and posts remain the work of their authors and are reproduced here for commentary and citation.
 
-The site and pipeline code outside this folder is licensed separately under the MIT licence; see [LICENSE](../LICENSE).
+The site code outside this folder is licensed separately under the MIT licence; see [LICENSE](../LICENSE).
