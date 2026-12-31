@@ -50,6 +50,16 @@ export function edgeLabel(edge: GraphEdgePayload) {
 
 export const ratingLabel = ({ direction, amount }: GapRating) =>
   direction ? `${direction[0].toUpperCase()}${direction.slice(1)}, ${amount === 'little' ? 'a little' : amount} evidence`.replace('a lot evidence', 'a lot of evidence') : 'No direct evidence';
+// The rating in words, as an answer to the condition's question. Wording follows the definitions on the method page.
+export function shortAnswer({ direction, amount }: GapRating) {
+  if (!direction) return 'Unknown. We found no direct test or documented case.';
+  const answer = amount === 'little'
+    ? { holds: 'Early evidence points to yes', mixed: 'Not clear yet', fails: 'Early evidence points to no' }
+    : { holds: 'Mostly yes', mixed: 'It depends', fails: 'Mostly no' };
+  const reason = { holds: 'Direct evidence mostly shows this is true.', mixed: 'Direct evidence disagrees, or the answer depends on the setting.', fails: 'Direct evidence mostly shows this is not true.' };
+  const much = { 'almost none': '', little: 'There is only a little of it.', some: 'There is some of it, but mostly artificial, from one group or from few companies.', 'a lot': 'There is a lot of it, including from real use.' };
+  return `${answer[direction]}. ${reason[direction]} ${much[amount]}`;
+}
 // Shared cards and previews are read without the sources, so leave out sentences that name a company.
 export const gapForSharing = (gap: string) =>
   gap.split(/(?<=[.?!]) (?=[A-Z])/).filter((s) => !/\b(Anthropic|OpenAI|Google|DeepMind|Meta|Microsoft|xAI|METR|Apollo)\b/.test(s)).join(' ') || gap;
@@ -68,6 +78,16 @@ export const matches = (text: string, query: string) => {
   const searchable = normalizeSearch(text);
   return normalizeSearch(query).split(/\s+/).every((word) => searchable.includes(word));
 };
+
+export const projectWho = { independent: 'Independent researchers', university: 'University', government: 'Government institute', lab: 'AI lab', company: 'Company' };
+export const projectAccess = { public: 'Public models or data', paid: 'Paid model access', company: 'Company records or systems', lab: 'Unreleased or saved lab models' };
+export const tagList = (keys: string[], names: Record<string, string>) =>
+  keys.map((k, i) => (i ? names[k][0].toLowerCase() + names[k].slice(1) : names[k])).join(', ').replaceAll('aI lab', 'AI lab');
+export const projectSections = (p: GapProject) => ({
+  short: [['Why it matters', p.why], ['What we know', p.known], ['How to test it', p.test], ['What could change', p.change], ['How it could mislead', p.watch], ['Who could run it', p.who]],
+  full: [['Question', p.full.question], ['Background', p.full.background], ['Design', p.full.design], ['What each result would mean', p.full.outcomes], ['Decision', p.full.decision], ['Main risk', p.full.risk]],
+});
+export const longDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const accessLevels = ['public', 'paid', 'company', 'lab'];
 // Can these people, with at most this access, do the full study or only the smaller version? Empty means no limit.

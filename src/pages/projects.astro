@@ -1,14 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { projectAccess as access, projectWho as who, tagList as list } from '../lib/presentation';
+import { breadcrumbData } from '../lib/structured-data';
 import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
 const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
 const projects = topics.flatMap(({ id, data: t }) => t.projects.map((p) => ({ p, t, topicId: id, gap: t.conditions.find((c) => c.id === p.conditions[0])! })));
-const who = { independent: 'Independent researchers', university: 'University', government: 'Government institute', lab: 'AI lab', company: 'Company' };
-const access = { public: 'Public models or data', paid: 'Paid model access', company: 'Company records or systems', lab: 'Unreleased or saved lab models' };
-const list = (keys: string[], names: Record<string, string>) => keys.map((k, i) => (i ? names[k][0].toLowerCase() + names[k].slice(1) : names[k])).join(', ').replaceAll('aI lab', 'AI lab');
 ---
-<BaseLayout title="Browse research projects" description="Research projects that could help close critical gaps in AI safety, by who could do them and the access they need." activeNav="projects">
+<BaseLayout title="AI safety research projects" description="Proposed AI safety research projects for independent researchers, universities, governments and AI labs, with the access each one needs." data={[breadcrumbData([['Critical gaps', '/'], ['Research projects', Astro.url.pathname]])]} activeNav="projects">
   <div class="container-narrow page projects">
     <header>
       <h1>Browse research projects</h1>
@@ -35,12 +34,12 @@ const list = (keys: string[], names: Record<string, string>) => keys.map((k, i) 
     <p role="status" class="note"></p>
     {projects.map(({ p, t, topicId, gap }) => <article class="result" data-topic={topicId} data-tags={JSON.stringify(p.tags)}>
       <p class="meta">{t.title}</p>
-      <h2><a href={withBase(`/gaps/${topicId}/#${p.id}`)}>{p.title}</a></h2>
+      <h2><a href={withBase(`/projects/${topicId}/${p.id}/`)}>{p.title}</a></h2>
       <p>{p.short}</p>
       <dl>
         <div><dt>Full study</dt><dd>{list(p.tags.lead, who)}<br /><span>Needs: {list(p.tags.access, access)}{p.tags.also_needs && `, ${p.tags.also_needs}`}</span></dd></div>
         {p.tags.smaller && <div><dt>Smaller version</dt><dd>{list(p.tags.smaller.who, who)}<br /><span>Needs: {list(p.tags.smaller.access, access)}</span></dd></div>}
-        <div><dt>Critical gap</dt><dd><a href={withBase(`/gaps/${topicId}/#${gap.id}`)}>{gap.name}</a></dd></div>
+        <div><dt>Critical gap</dt><dd><a href={withBase(`/gaps/${topicId}/${gap.id}/`)}>{gap.name}</a></dd></div>
       </dl>
       <p class="match" hidden>Only the smaller version matches your filters.</p>
     </article>)}

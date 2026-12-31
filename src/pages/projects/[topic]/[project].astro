@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Cite from '../../../components/gaps/Cite.astro';
+import Share from '../../../components/gaps/Share.astro';
+import { projectAccess, projectSections, projectWho, tagList } from '../../../lib/presentation';
+import { articleData, breadcrumbData } from '../../../lib/structured-data';
+import { SITE_CONFIG, getGapFormUrl, withBase } from '../../../site.config';
+export async function getStaticPaths() {
+  return (await getCollection('gaps')).flatMap(({ id, data }) =>
+    data.projects.map((p) => ({ params: { topic: id, project: p.id }, props: { t: data, p } })));
+}
+const { t, p } = Astro.props;
+const { topic: topicId } = Astro.params;
+const [gap, ...also] = p.conditions.map((id) => t.conditions.find((c) => c.id === id)!);
+const { short, full } = projectSections(p);
+const card = `projects/${topicId}/${p.id}`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const description = `Proposed AI safety research. Would find out: ${p.short}`;
+const item = { id: `${topicId}/${p.id}`, name: p.title };
+const conditionUrl = (id: string) => withBase(`/gaps/${topicId}/${id}/`);
+const data = [
+  breadcrumbData([['Critical gaps', '/'], ['Research projects', '/projects/'], [p.title, Astro.url.pathname]]),
+  articleData({ url, title: p.title, description, updated: t.updated, card, sources: p.sources, about: t.title }),
+];
+---
+<BaseLayout title={p.title} description={description} activeNav="projects" card={card} cardAlt={`${p.title} ${description}`} data={data}>
+  <div class="container page gap-page gap-alone">
+    <p><a href={withBase('/projects/')}>Research projects</a> / <a href={withBase(`/gaps/${topicId}/`)}>{t.title}</a></p>
+    <Share url={url} lead={p.title} card={card} />
+    <article class="gap-condition">
+      <header>
+        <span class="gap-kicker">Proposed research project · We have not run it</span>
+        <h1>{p.title}</h1>
+        <p class="gap-lead"><strong>Would find out:</strong> {p.short}</p>
+      </header>
+      <dl class="gap-facts">
+        <div class="gap-box"><dt>The critical gap</dt><dd><a href={conditionUrl(gap.id)}>{gap.question}</a><br />{gap.gap}</dd></div>
+        {short.map(([h, text]) => <div><dt>{h}</dt><dd>{text}</dd></div>)}
+        <div><dt>Access needed</dt><dd>Full study: {tagList(p.tags.access, projectAccess)}{p.tags.also_needs && `, ${p.tags.also_needs}`}.
+          {p.tags.smaller && <><br />Smaller version: {tagList(p.tags.smaller.access, projectAccess)}. Could be run by: {tagList(p.tags.smaller.who, projectWho)}.</>}</dd></div>
+        {also.length > 0 && <div><dt>Also bears on</dt><dd>{also.map((c) => <><a href={conditionUrl(c.id)}>{c.question}</a><br /></>)}</dd></div>}
+      </dl>
+      <div class="gap-design">
+        <h2>Full design</h2>
+        {full.map(([h, text]) => <><h3>{h}</h3>{text.split('\n\n').map((x) => <p>{x}</p>)}</>)}
+        <h2>Sources</h2>
+        <ul class="gap-sources">{p.sources.map((s) => <li><a href={s.url}>{s.title}</a><br />{s.found}</li>)}</ul>
+        {SITE_CONFIG.githubRepo && <p class="gap-actions">
+          <a class="btn btn-sm" href={getGapFormUrl('working-on-this', `[Working on this] ${p.title}`, item)}>I'm working on this</a>
+          <a class="btn btn-sm" href={getGapFormUrl('project-problem', `[Already done or flawed] ${p.title}`, item)}>Already done, or flawed</a>
+        </p>}
+      </div>
+    </article>
+    <Cite title={p.title} url={url} updated={t.updated} topicId={topicId!} />
+  </div>
+</BaseLayout>

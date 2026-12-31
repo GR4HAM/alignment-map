@@ -2,6 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Condition from '../../../components/gaps/Condition.astro';
+import Cite from '../../../components/gaps/Cite.astro';
+import Share from '../../../components/gaps/Share.astro';
+import { articleData, breadcrumbData } from '../../../lib/structured-data';
 import { gapForSharing, ratingLabel } from '../../../lib/presentation';
 import { withBase } from '../../../site.config';
 export async function getStaticPaths() {
@@ -13,21 +16,22 @@ const { topic: topicId } = Astro.params;
 const card = `${topicId}/${c.id}`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const lead = `For AI to be safe, this has to be true: “${c.plain}”`;
-const post = `https://x.com/intent/post?${new URLSearchParams({ text: lead, url })}`;
+const description = `${lead} The critical gap: ${gapForSharing(c.gap)}`;
+const data = [
+  breadcrumbData([['Critical gaps', '/'], [t.title, `/gaps/${topicId}/`], [c.question, Astro.url.pathname]]),
+  articleData({ url, title: c.question, description, updated: t.updated, card, sources: c.sources, about: t.title }),
+];
 const n = t.conditions.indexOf(c);
 const [before, after] = [t.conditions[n - 1], t.conditions[n + 1]];
 ---
-<BaseLayout title={c.name} description={`${lead} The critical gap: ${gapForSharing(c.gap)}`} activeNav="home" card={card} cardAlt={`${lead} What the evidence says, in AI's judgement: ${ratingLabel(c.rating)}. The critical gap: ${gapForSharing(c.gap)}`}>
+<BaseLayout title={c.question} description={description} data={data} activeNav="home" card={card} cardAlt={`${lead} What the evidence says, in AI's judgement: ${ratingLabel(c.rating)}. The critical gap: ${gapForSharing(c.gap)}`}>
   <div class="container page gap-page gap-alone">
     <p><a href={withBase('/')}>Critical gaps</a> / <a href={withBase(`/gaps/${topicId}/`)}>{t.title}</a></p>
     <p>{t.who} <strong>{t.claim}</strong> For that to hold, this has to be true:</p>
-    <p class="gap-actions gap-share">
-      <a class="btn btn-sm btn-primary" href={post}>Share on X</a>
-      <button class="btn btn-sm" type="button" data-copy={url}>Copy link</button>
-      <a class="btn btn-sm" href={withBase(`/cards/${card}.png`)} download={`${topicId}-${c.id}.png`}>Download card</a>
-    </p>
+    <Share url={url} lead={lead} card={card} />
     <Condition topic={t} topicId={topicId} condition={c} alone />
     <p class="note">Evidence ratings are AI judgements. “We found no” means our search found no public study. <a href={withBase('/method/')}>How this was made</a></p>
+    <Cite title={c.question} url={url} updated={t.updated} topicId={topicId!} />
     <nav aria-label="Other things that must be true">
       <p>{before && <>Previous: <a href={withBase(`/gaps/${topicId}/${before.id}/`)}>{before.name}</a><br /></>}
       {after && <>Next: <a href={withBase(`/gaps/${topicId}/${after.id}/`)}>{after.name}</a><br /></>}
@@ -35,14 +39,3 @@ const [before, after] = [t.conditions[n - 1], t.conditions[n + 1]];
     </nav>
   </div>
 </BaseLayout>
-<script>
-  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
-    const button = e.currentTarget as HTMLButtonElement;
-    try {
-      await navigator.clipboard.writeText(button.dataset.copy!);
-      button.textContent = 'Link copied';
-    } catch {
-      button.textContent = 'Copy the address bar instead';
-    }
-  });
-</script>

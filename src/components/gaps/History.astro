@@ -1,7 +1,7 @@
 ---
 // Dated reasons for each change to a condition. scripts/history.mjs checks the entries.
 import type { GapRating, GapTopic } from '../../lib/schema';
-import { countLabel, ratingLabel } from '../../lib/presentation';
+import { countLabel, longDate as day, ratingLabel } from '../../lib/presentation';
 interface Entry { date: string; condition: string; kind: string; from?: GapRating; to?: GapRating; why?: string; added?: string[]; removed?: string[]; updated?: string[] }
 interface Props { topicId: string; condition: GapTopic['conditions'][number] }
 const { topicId, condition } = Astro.props;
@@ -10,7 +10,6 @@ const entries = (files[`../../../content/history/${topicId}.json`] ?? []).filter
 const start = entries.find((e) => e.kind === 'start');
 const changes = entries.filter((e) => e.kind !== 'start').reverse();
 const KINDS: Record<string, string> = { 'new evidence': 'New evidence', correction: 'We corrected a mistake', 'new meaning': 'The condition changed', 'same meaning': 'Reworded, same meaning' };
-const day = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const title = (url: string) => condition.sources.find((s) => s.url === url)?.title ?? url;
 ---
 {start && <div class="gap-history">

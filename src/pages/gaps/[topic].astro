@@ -2,15 +2,24 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Condition from '../../components/gaps/Condition.astro';
+import { articleData, breadcrumbData } from '../../lib/structured-data';
 import { withBase } from '../../site.config';
 export async function getStaticPaths() {
   return (await getCollection('gaps')).map(({ id, data }) => ({ params: { topic: id }, props: { t: data } }));
 }
 const { t } = Astro.props;
 const topicId = Astro.params.topic;
+const title = `${t.title}: evidence and open problems`;
+const description = `${t.claim} What the public evidence says about ${t.conditions.length} things this depends on, and ${t.projects.length} research projects that could help.`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const sources = [...new Map(t.conditions.flatMap((c) => c.sources).map((s) => [s.url, s])).values()];
+const data = [
+  breadcrumbData([['Critical gaps', '/'], [t.title, Astro.url.pathname]]),
+  articleData({ url, title, description, updated: t.updated, card: topicId, sources, about: t.title }),
+];
 const total = t.conditions.length;
 ---
-<BaseLayout title={t.title} description={t.claim} activeNav="home" card={topicId}>
+<BaseLayout title={title} description={description} data={data} activeNav="home" card={topicId}>
   <div class="container page gap-page">
     <header>
       <p><a href={withBase('/')}>Critical gaps</a></p>

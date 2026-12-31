@@ -3,10 +3,11 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Rating from '../components/gaps/Rating.astro';
 import { countLabel } from '../lib/presentation';
+import { websiteData } from '../lib/structured-data';
 import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
 const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Critical gaps" activeNav="home">
+<BaseLayout title="Critical gaps" activeNav="home" data={[websiteData()]}>
   <div class="gap-band">
     <div class="container">
       <header>
@@ -24,7 +25,7 @@ const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.dat
         <ul>
           {t.conditions.map((c) => {
             const n = t.projects.filter((p) => p.conditions[0] === c.id).length;
-            return <li><a href={withBase(`/gaps/${id}/#${c.id}`)}>{c.name}</a><Rating rating={c.rating} /><span class="count">{n ? countLabel(n, 'project') : 'No projects'}</span></li>;
+            return <li><a href={withBase(`/gaps/${id}/${c.id}/`)}>{c.name}</a><Rating rating={c.rating} /><span class="count">{n ? countLabel(n, 'project') : 'No projects'}</span></li>;
           })}
         </ul>
       </section>)}

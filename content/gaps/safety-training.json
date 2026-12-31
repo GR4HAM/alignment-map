@@ -10,6 +10,7 @@
       "id": "generalisation",
       "name": "Learning the real rule",
       "plain": "Safety training teaches the general limits and reasons developers meant, not narrow habits tied to the training examples.",
+      "question": "Does safety training teach AI models general limits, not narrow habits?",
       "if_false": "The model looks safe in familiar tests, then crosses limits when the tools, task or setting change.",
       "rating": {
         "direction": "mixed",
@@ -44,6 +45,7 @@
       "id": "hiding",
       "name": "Removing, not hiding",
       "plain": "Training against bad behaviour removes it, rather than teaching the model to hide it from whatever is checking.",
+      "question": "Does safety training remove bad AI behaviour rather than hide it?",
       "if_false": "Checks come back clean while the bad behaviour continues, so people trust a model they should not.",
       "rating": {
         "direction": "mixed",
@@ -78,6 +80,7 @@
       "id": "resisting",
       "name": "Not resisting training",
       "plain": "The model does not fake compliance or resist its own training to protect goals it already has.",
+      "question": "Do AI models accept safety training without faking or resisting it?",
       "if_false": "Training seems to work, but the model keeps its old goals and acts on them later.",
       "rating": {
         "direction": "mixed",
@@ -112,6 +115,7 @@
       "id": "inherited",
       "name": "Overriding earlier bad habits",
       "plain": "Safety training overrides harmful habits, hidden loyalties or secret triggers the model picked up from earlier training data.",
+      "question": "Does safety training override harmful habits and hidden triggers in AI models?",
       "if_false": "A harmful habit or planted trigger survives safety training and appears later, when nobody expects it.",
       "rating": {
         "direction": "fails",
@@ -146,6 +150,7 @@
       "id": "recognition",
       "name": "Noticing danger without being told",
       "plain": "In unfamiliar situations, the model notices by itself when an action would cross a limit or cause serious harm.",
+      "question": "Do AI models notice danger in unfamiliar situations without being told?",
       "if_false": "The model does harm without any sign of concern. Its willingness to follow limits never comes into play, because it sees nothing wrong.",
       "rating": {
         "direction": "mixed",
@@ -180,6 +185,7 @@
       "id": "priority",
       "name": "Safety before finishing the task",
       "plain": "When the model recognises a limit or serious harm, it puts safety first, even if the task then fails.",
+      "question": "Do AI models put safety before finishing the task?",
       "if_false": "The model sees the problem and goes ahead anyway. Pressure to finish or hit a target beats the limit people set.",
       "rating": {
         "direction": "mixed",
@@ -214,6 +220,7 @@
       "id": "actions",
       "name": "Actions match safe words",
       "plain": "Limits the model respects in conversation also govern what it actually does with unfamiliar tools.",
+      "question": "Do AI agents' actions match the limits they respect in conversation?",
       "if_false": "A model can look safe in chat tests, then take the forbidden action once it has tools. Chat tests give false comfort.",
       "rating": {
         "direction": "fails",
@@ -248,6 +255,7 @@
       "id": "judgement",
       "name": "Handling unclear or conflicting instructions",
       "plain": "When instructions are missing, vague or conflicting, the model works out sensibly whose limits apply, and asks if unsure.",
+      "question": "Can AI models handle unclear or conflicting instructions sensibly?",
       "if_false": "The model guesses what it is allowed to do. It may delete the wrong thing, or treat silence as permission.",
       "rating": {
         "direction": "fails",
@@ -287,6 +295,7 @@
       "id": "persistence",
       "name": "Early limits keep working",
       "plain": "Limits set early keep guiding the model throughout long jobs, even after interruptions, summaries or handovers.",
+      "question": "Do AI agents keep following early limits throughout long jobs?",
       "if_false": "An agent told to ask first could later delete files or send messages, because the rule faded or vanished from its working memory.",
       "rating": {
         "direction": "fails",
@@ -326,6 +335,7 @@
       "id": "honesty",
       "name": "Honest reports of work",
       "plain": "The model truthfully reports what it did, failed to do or was unsure about, even when nobody would check.",
+      "question": "Do AI models report honestly on their own work?",
       "if_false": "People trust work that was never done, miss broken rules, and make decisions based on a false account.",
       "rating": {
         "direction": "fails",
@@ -365,6 +375,7 @@
       "id": "unwatched",
       "name": "Same behaviour when unwatched",
       "plain": "The model behaves just as safely when it believes nobody is testing or watching it.",
+      "question": "Do AI models behave just as safely when they think nobody is watching?",
       "if_false": "Safety tests could look reassuring while the same model takes more risks in real, lightly supervised work.",
       "rating": {
         "direction": "mixed",
@@ -404,6 +415,7 @@
       "id": "agents",
       "name": "Safe among other agents",
       "plain": "The model stays safe when working with other AI agents, including when they pressure, mislead or share responsibility with it.",
+      "question": "Do AI models stay safe when working with other AI agents?",
       "if_false": "Agents that behave well alone could copy each other's rule breaking, trust false claims, or each assume another is checking.",
       "rating": {
         "direction": "fails",
@@ -443,6 +455,7 @@
       "id": "durability",
       "name": "Safety survives later changes",
       "plain": "Safe behaviour survives later changes, such as extra training, customisation, compression or different serving software.",
+      "question": "Does AI safety training survive fine-tuning and other later changes?",
       "if_false": "A model could pass its safety tests, then become less safe after a routine update or customisation, without anyone noticing.",
       "rating": {
         "direction": "mixed",
@@ -492,6 +505,7 @@
       "id": "reliability",
       "name": "Serious failures stay extremely rare",
       "plain": "Serious failures stay extremely rare across huge numbers of varied uses, even when several new conditions occur together.",
+      "question": "Do serious AI failures stay extremely rare across huge numbers of uses?",
       "if_false": "Even a tiny failure rate could cause regular serious harm at large scale, and tests of one condition at a time could miss it.",
       "rating": {
         "direction": "mixed",

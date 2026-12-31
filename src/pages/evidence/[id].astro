@@ -23,7 +23,7 @@ const graph = await getKnowledgeGraph();
 const { Content } = await render(entry);
 const e = entry.data;
 ---
-<BaseLayout title={e.citation} description={e.summary ?? e.links[0].reported_result}>
+<BaseLayout title={`${e.title} (${e.citation})`} description={e.summary ?? e.links[0].reported_result}>
   <div class="container-narrow page">
     <RecordHeader record={e}>
       <p>{e.summary ?? e.links[0].reported_result}</p>

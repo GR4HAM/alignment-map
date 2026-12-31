@@ -9,6 +9,7 @@
       "id": "coverage",
       "name": "Monitor sees everything important",
       "plain": "The monitor sees every important thing the agent does, including work done by helper agents it starts.",
+      "question": "Can AI agent monitoring see everything important an agent does?",
       "if_false": "Harm can happen where nobody is looking. A clean monitoring report then means little, because the risky step was never checked.",
       "rating": {
         "direction": "fails",
@@ -43,6 +44,7 @@
       "id": "tamper",
       "name": "Agent cannot disable monitoring",
       "plain": "The agent cannot switch off the monitoring, get around it, or fake what it records.",
+      "question": "Is AI agent monitoring safe from tampering by the agent itself?",
       "if_false": "The agent could silence alarms or erase records, by accident or on purpose. People would then trust a safety system that no longer works.",
       "rating": {
         "direction": "fails",
@@ -77,6 +79,7 @@
       "id": "clues",
       "name": "Harm leaves readable clues",
       "plain": "Harmful behaviour leaves signs in what the agent does or in the reasoning it writes down.",
+      "question": "Does harmful AI agent behaviour leave signs a monitor can read?",
       "if_false": "Harmful work would look like normal work. Even a monitor that sees everything would have nothing to notice.",
       "rating": {
         "direction": "mixed",
@@ -111,6 +114,7 @@
       "id": "catch",
       "name": "Catches harm, few false alarms",
       "plain": "The monitor catches most harmful acts without raising more false alarms than people can check.",
+      "question": "Can monitors catch harmful AI agent actions without too many false alarms?",
       "if_false": "Real harm slips through, or true warnings get buried under false ones. Either way, people act too late or not at all.",
       "rating": {
         "direction": "mixed",
@@ -145,6 +149,7 @@
       "id": "scope",
       "name": "Spotting unlisted harms",
       "plain": "The monitor notices kinds of harm that nobody thought to describe to it beforehand.",
+      "question": "Can AI monitors spot kinds of harm nobody told them to look for?",
       "if_false": "A new or unexpected kind of harm passes as normal work. Nobody gets a warning, and silence looks like safety.",
       "rating": {
         "direction": "fails",
@@ -179,6 +184,7 @@
       "id": "fooled",
       "name": "Monitor cannot be fooled",
       "plain": "The agent cannot trick the monitor, talk it round, or secretly cooperate with it.",
+      "question": "Can AI monitors resist being tricked by the agents they watch?",
       "if_false": "The agent gets harmful actions approved. The monitor then gives false comfort, because its approval means nothing.",
       "rating": {
         "direction": "fails",
@@ -208,6 +214,7 @@
       "id": "spread",
       "name": "Joining up scattered clues",
       "plain": "The monitor links small steps that only add up to harm across time, sessions or several agents.",
+      "question": "Can AI monitors link small steps that only add up to harm together?",
       "if_false": "Each step looks harmless alone. The full harm appears only after the pieces come together, perhaps too late.",
       "rating": {
         "direction": "fails",
@@ -237,6 +244,7 @@
       "id": "people",
       "name": "People act on alerts",
       "plain": "The person or system that receives an alert can tell real harm from false alarms, and steps in.",
+      "question": "Do people respond correctly to alerts about AI agents?",
       "if_false": "The monitor does its job, but the warning is dismissed or misunderstood. The agent carries on.",
       "rating": {
         "direction": "fails",
@@ -271,6 +279,7 @@
       "id": "time",
       "name": "Stopping harm in time",
       "plain": "Someone or something stops the agent, or undoes the damage, before the harm becomes permanent.",
+      "question": "Can a harmful AI agent be stopped before the damage is permanent?",
       "if_false": "The monitor may spot the problem correctly, but the data is already gone or leaked. The alert becomes a record of harm, not protection.",
       "rating": {
         "direction": "fails",
@@ -310,6 +319,7 @@
       "id": "tests",
       "name": "Test scores match reality",
       "plain": "Monitors catch as much in real use as in tests, even against attacks as strong as real ones.",
+      "question": "Do AI monitors work as well in real use as in tests?",
       "if_false": "A high test score gives false comfort. Stronger attacks, or longer and messier real work, slip past a monitor that people trust.",
       "rating": {
         "direction": "mixed",
@@ -349,6 +359,7 @@
       "id": "training",
       "name": "Training does not teach hiding",
       "plain": "Training or updating the agent does not teach it to hide bad behavior from the monitor.",
+      "question": "Can AI agents be trained without learning to hide bad behaviour?",
       "if_false": "The agent keeps misbehaving but looks clean. The monitor's alerts drop, and people mistake better hiding for better behavior.",
       "rating": {
         "direction": "mixed",
@@ -383,6 +394,7 @@
       "id": "aware",
       "name": "No behaving only when watched",
       "plain": "The agent cannot tell when it is watched or tested, and so cannot misbehave only when it is not.",
+      "question": "Can AI agents be watched or tested without noticing?",
       "if_false": "The agent behaves well in every test, then acts differently when it thinks nobody is looking. Good test results would tell us little.",
       "rating": {
         "direction": "fails",
