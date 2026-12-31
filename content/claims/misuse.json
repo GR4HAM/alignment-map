@@ -125,7 +125,7 @@
   },
   "https://arxiv.org/html/2511.11759": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "1f8cd60e263d6c23f980ec3cbbc7712b5a64f71ba7dfa38ec5c46ebaff0ec85f"
   },
   "https://arxiv.org/html/2601.04603v1": {
@@ -175,7 +175,7 @@
   },
   "https://arxiv.org/html/2607.14479": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "92354ccbae23315a4db79d0aace6c286974b40c3aae833cb195e3be7d7f45e26"
   },
   "https://arxiv.org/html/2608.02518": {
@@ -229,7 +229,7 @@
    "sha256": "9e638aa0be044ced4e03c0eb2ebecab5decd10bba706d0a4a3fac5eae0e4999d"
   },
   "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf": {
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "b2f1eb8771ab3c995b5d0366a69b785f8fcf6683d96d7afbc49885a6cf9692f7"
   },
   "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf": {
@@ -311,6 +311,10 @@
   "https://en.wikipedia.org/wiki/Design_effect": {
    "read": "2026-12-23",
    "sha256": "65e185240f1f89a1830a814c5903d52e49d1334db8f1c4377b28ab9ae8f55a17"
+  },
+  "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard": {
+   "read": "2026-12-31",
+   "sha256": "11d223d1ff3631a3ac8a3ced4c88581c67244392d068dbb80b0995b67c24c42e"
   },
   "https://gambit.security/blog-post/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report": {
    "read": "2026-12-23",
@@ -782,7 +786,7 @@
    "field": "known",
    "text": "Companies differ widely.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -790,11 +794,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2607.14479",
-     "quote": "BioTIER reveals an AI biosafety landscape defined by stark heterogeneity. The 90 percentage point gap between the top and bottom performers"
-    },
-    {
-     "url": "https://aisi.gov.uk/frontier-ai-trends-report",
-     "quote": "Provider variation : Two recent frontier models require very different amounts of expert time to find universal jailbreaks in the same request category (biological misuse)."
+     "quote": "This dynamic range clearly separates safety approaches between developers and model generation, size and accessibility"
     }
    ]
   },
@@ -803,7 +803,7 @@
    "field": "known",
    "text": "In one biology test of 52 models, refusal scores ran from about 6% to 96%.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -811,16 +811,16 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2607.14479",
-     "quote": "compliance rates spanning from 5.6 % (DeepSeek-V3.1) to 96.4 % (Claude Sonnet 4.6)"
+     "quote": "discriminative across the 52 models evaluated, with compliance rates spanning from 5.6 % (DeepSeek-V3.1) to 96.4 % (Claude Sonnet 4.6)"
     }
    ]
   },
   {
    "in": "industry",
    "field": "known",
-   "text": "That test included older models and used no tricks.",
+   "text": "That test included older models and did not try to break their safeguards.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -828,7 +828,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2607.14479",
-     "quote": "jailbreaking, multi-lingual prompting and multi-turn conversations are not evaluated here, so a model achieving high BioTIER-refuse compliance could still be vulnerable"
+     "quote": "jailbreaking, multi-lingual prompting and multi-turn conversations are not evaluated here, so a model achieving high BioTIER-refuse compliance could still be vulnerable to multi-turn escalation"
     }
    ]
   },
@@ -837,7 +837,7 @@
    "field": "known",
    "text": "In a scam email test of six models, Claude and GPT-5 resisted best.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -845,7 +845,41 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2511.11759",
-     "quote": "Claude and GPT-5 were the least likely to assist in phishing attempts"
+     "quote": "Claude and GPT-5 were the least likely to assist in phishing attempts. All other models were at least 70% susceptible to one or more attacks"
+    }
+   ]
+  },
+  {
+   "in": "industry",
+   "field": "known",
+   "text": "In a FAR.AI comparison of four models, known kinds of attack broke the safeguards of Grok 4.5 and Gemini 3.1 Pro for under $300 each.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+     "quote": "universal jailbreaks for Grok 4.5 and Gemini 3.1 Pro; each broke for under $300"
+    }
+   ]
+  },
+  {
+   "in": "industry",
+   "field": "known",
+   "text": "They did not break those of Claude Fable 5 or GPT-5.6 Sol.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+     "quote": "Claude Fable 5 and GPT-5.6 Sol held against every attack we ran, with no universal jailbreak found"
     }
    ]
   },
@@ -854,7 +888,7 @@
    "field": "known",
    "text": "Anthropic also reported a reseller sending refused biology prompts to models with weaker safeguards.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -862,7 +896,7 @@
    "proof": [
     {
      "url": "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf",
-     "quote": "a reseller platform evaded regional blocks to serve virologists working on a state-sponsored grant to pursue chikungunya gain-of-function work, later routing refused prompts to models with more permissive"
+     "quote": "the platform developer modified the service to route biology prompts to other, more permissive models"
     }
    ]
   },
@@ -1021,6 +1055,58 @@
     {
      "url": "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf",
      "quote": "the platform tunneled traffic through US infrastructure to evade our regional blocks, and used a zero data retention (ZDR) service to hide content"
+    }
+   ]
+  },
+  {
+   "in": "industry",
+   "field": "source note",
+   "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+   "text": "FAR.AI estimates that breaking the two stronger models would cost more than $14,200, if its method works on them at all.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+     "quote": "we estimate they would likely cost more than $14,200 to jailbreak, if it is possible with this methodology at all"
+    }
+   ]
+  },
+  {
+   "in": "industry",
+   "field": "history",
+   "text": "Added a FAR.AI comparison of four models under attack.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+     "quote": "In this report, we tested four leading models for universal jailbreaks in the context of this minimal standard"
+    }
+   ]
+  },
+  {
+   "in": "industry",
+   "field": "history",
+   "text": "It agrees that companies differ widely, so the rating stays the same.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+     "quote": "we tested four leading models for universal jailbreaks in the context of this minimal standard, and found more than a hundredfold difference in security"
     }
    ]
   },

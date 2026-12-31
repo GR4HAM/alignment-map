@@ -239,5 +239,14 @@
    "https://deploymentsafety.openai.com/gpt-5-5/external-evaluations-for-cyber-capabilities---us-caisi",
    "https://safeguards.anthropic.com/2026/self-assessment/"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "condition": "industry",
+  "kind": "new evidence",
+  "why": "Added a FAR.AI comparison of four models under attack. It agrees that companies differ widely, so the rating stays the same.",
+  "added": [
+   "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard"
+  ]
  }
 ]

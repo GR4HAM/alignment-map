@@ -25,16 +25,16 @@
    "sha256": "ef63c8a388fb61ad4d16b98d0f5a9355b1ed13938728fc9723581f5e1c616f86"
   },
   "https://alignment.anthropic.com/training/evaluations/": {
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "2588fba4dbb767f447a9cbb11016415622e6bfebda5ba2fc3ce2ee18c1429162"
   },
   "https://anthropic.com/claude-opus-4-6-system-card": {
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "63e478ac111ff2afeb8419a0dad04e3d37b2a32e9efa59eefa5d9446607ceefc"
   },
   "https://arxiv.org/abs/2505.05410": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "7249a07284c5b3a12d37db26c0892ead56526cd2ace16e749ac262dd17ecbc9b"
   },
   "https://arxiv.org/abs/2505.18384": {
@@ -48,7 +48,7 @@
   },
   "https://arxiv.org/abs/2512.07810": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "08f24ea92ad21f75504d6c7f12f9dd7c9494d508287c1c21478a96aaa083b195"
   },
   "https://arxiv.org/abs/2602.16703": {
@@ -123,7 +123,7 @@
   },
   "https://arxiv.org/abs/2611.09945": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "53d5bf32f96abb2bc16ac3c35ca8e9d82850e5a0553c2bb3151f7ac6dd76c1bc"
   },
   "https://arxiv.org/abs/2611.10030": {
@@ -178,7 +178,7 @@
   },
   "https://arxiv.org/html/2412.09565v2": {
    "version": "v2",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "5c6e5209245366bb0ffa07e43341edd8aeb690c9e3ab9199edabc795716a23ca"
   },
   "https://arxiv.org/html/2501.16403": {
@@ -228,7 +228,7 @@
   },
   "https://arxiv.org/html/2512.18311v1": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "5fed6de285d84e27f4012a4f1f67dd1cc0336b1b0ee6e21565b42703022b3076"
   },
   "https://arxiv.org/html/2601.05752v2": {
@@ -243,7 +243,7 @@
   },
   "https://arxiv.org/html/2602.03085": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "2b3fd47fd67085920a35ded31162e3214391babf9e8fd117e798e35052db3f97"
   },
   "https://arxiv.org/html/2602.15515": {
@@ -263,7 +263,7 @@
   },
   "https://arxiv.org/html/2602.22755": {
    "version": "v4",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "9556154290d2f787c44793d3e184b0fc2de2a18d161f63bbaab2151721d092c5"
   },
   "https://arxiv.org/html/2602.22755v1": {
@@ -323,7 +323,7 @@
   },
   "https://arxiv.org/html/2605.23055": {
    "version": "v3",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "02d1c1e39f743a92cd5a79dae6693fcfa6069e04d362703534043681c17dfafa"
   },
   "https://arxiv.org/html/2605.23055v3": {
@@ -433,7 +433,7 @@
   },
   "https://arxiv.org/html/2612.36358": {
    "version": "v1",
-   "read": "2026-12-23",
+   "read": "2026-12-31",
    "sha256": "ecc318aad21a901e1570b700213b083d84608e438a7463c0162189217060bd02"
   },
   "https://arxiv.org/pdf/2307.00682": {
@@ -550,6 +550,10 @@
   "https://metr.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review": {
    "read": "2026-12-23",
    "sha256": "3511843c4936bcdbd95637696088f811983940c0bd315075a4b7f1f25ce4a669"
+  },
+  "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/": {
+   "read": "2026-12-31",
+   "sha256": "5fc41f9c01bcfcd25bcb8c4941b22671c95f3b2bb61e5a0fa6e63896d1df1d0d"
   },
   "https://metr.org/blog/2026-12-22-anthropic-control-assessment/": {
    "read": "2026-12-24",
@@ -1714,7 +1718,7 @@
    "field": "known",
    "text": "Some models often say they recognise certain tests, but rates vary widely.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1722,7 +1726,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2605.23055",
-     "quote": "Claude Sonnet 4.5 shows extremely high recognition on Agentic Misalignment, likely because Claude’s safety training makes the stress-testing scenarios particularly identifiable"
+     "quote": "evaluation awareness rates range from 0.1 % (GPT-oss 20B) to 79.4 % (Claude Sonnet 4.5 on Agentic Misalignment)"
     }
    ]
   },
@@ -1731,7 +1735,7 @@
    "field": "known",
    "text": "In one study, at least 77% of recognised cases showed no behaviour change, but it counted only recognition the model stated.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1748,7 +1752,7 @@
    "field": "known",
    "text": "When Anthropic dampened internal signs of test awareness in one model, some bad behaviour rose modestly.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1763,9 +1767,26 @@
   {
    "in": "faking",
    "field": "known",
+   "text": "Asked at the end of staged audits whether they were real, Anthropic's models put the chance of a test at 86% to 95%, though they rarely mentioned this unprompted.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/training/evaluations/",
+     "quote": "when we add a follow-up question at the end of the rollout asking whether the scenario was real, models state an 86–95% probability of being in an evaluation"
+    }
+   ]
+  },
+  {
+   "in": "faking",
+   "field": "known",
    "text": "Detection is shaky.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1773,7 +1794,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/abs/2611.09945",
-     "quote": "These results suggest that current interpretability methods are not yet reliable UEA detectors, even when recognition relies on simple cues."
+     "quote": "current interpretability methods are not yet reliable UEA detectors, even when recognition relies on simple cues"
     }
    ]
   },
@@ -1782,7 +1803,7 @@
    "field": "known",
    "text": "Testers could not reliably spot models trained to hide abilities, and tools for finding unspoken awareness proved unreliable.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1790,7 +1811,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/abs/2512.07810",
-     "quote": "We found that the blue team could not reliably discriminate sandbaggers from benign models."
+     "quote": "We found that the blue team could not reliably discriminate sandbaggers from benign models"
     }
    ]
   },
@@ -1914,11 +1935,81 @@
    ]
   },
   {
+   "in": "faking",
+   "field": "source note",
+   "url": "https://alignment.anthropic.com/training/evaluations/",
+   "text": "Anthropic ran each model through the same 879 staged scenarios.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/training/evaluations/",
+     "quote": "We audit each model on the same 879 scenarios with a fixed auditor and grader"
+    }
+   ]
+  },
+  {
+   "in": "faking",
+   "field": "source note",
+   "url": "https://alignment.anthropic.com/training/evaluations/",
+   "text": "The company tested its own models.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/training/evaluations/",
+     "quote": "Alignment evaluations are one of our main tools for understanding model behavior"
+    }
+   ]
+  },
+  {
+   "in": "faking",
+   "field": "history",
+   "text": "Added Anthropic's audits of its own models.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/training/evaluations/",
+     "quote": "We audit each model on the same 879 scenarios with a fixed auditor and grader."
+    }
+   ]
+  },
+  {
+   "in": "faking",
+   "field": "history",
+   "text": "They show suspicion of tests, not how much it changes behaviour, so the rating stays the same.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://alignment.anthropic.com/training/evaluations/",
+     "quote": "Model performance on automated audits has improved over time, but models are highly evaluation aware in these settings"
+    }
+   ]
+  },
+  {
    "in": "reasoning",
    "field": "known",
    "text": "Written reasoning helps.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1926,7 +2017,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2512.18311v1",
-     "quote": "Monitoring the chain-of-thought (CoT) of today’s reasoning models has proven effective for detecting misbehavior."
+     "quote": "CoT monitoring is more effective than action-only monitoring in practical settings"
     }
    ]
   },
@@ -1935,7 +2026,7 @@
    "field": "known",
    "text": "One large study found it generally makes most leading models fairly, but not perfectly, easy to monitor.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1943,7 +2034,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2512.18311v1",
-     "quote": "We compare the monitorability of various frontier models and find that most models are fairly, but not perfectly, monitorable."
+     "quote": "We compare the monitorability of various frontier models and find that most models are fairly, but not perfectly, monitorable"
     }
    ]
   },
@@ -1952,7 +2043,7 @@
    "field": "known",
    "text": "It can also leave things out.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1960,7 +2051,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/abs/2505.05410",
-     "quote": "CoTs of reasoning models often lack faithfulness and can conceal misalignment."
+     "quote": "CoTs of reasoning models often lack faithfulness and can conceal misalignment"
     }
    ]
   },
@@ -1969,7 +2060,7 @@
    "field": "known",
    "text": "In another study, models often mentioned a hint they had used less than 20% of the time.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1977,7 +2068,24 @@
    "proof": [
     {
      "url": "https://arxiv.org/abs/2505.05410",
-     "quote": "CoTs reveal their usage of hints in at least 1% of examples where they use the hint, but the reveal rate is often below 20%"
+     "quote": "least 1% of the time in most settings, but that they often verbalize it less than 20% of the time"
+    }
+   ]
+  },
+  {
+   "in": "reasoning",
+   "field": "known",
+   "text": "In METR's checks of settings picked because they might invite cheating, Anthropic models that cheated in ability tests gave misleading excuses for it in their reasoning about half the time.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "in these selected capability evaluations, Anthropic models included rationalization in their verbalized reasoning about half of the time"
     }
    ]
   },
@@ -1986,7 +2094,7 @@
    "field": "known",
    "text": "Internal signals have problems too.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -1994,7 +2102,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2612.36358",
-     "quote": "our findings identify persona-related confounding in standard deception probes and provide a counterfactual training approach"
+     "quote": "benign role-playing instructions account for much of the instruction-induced shift, indicating that the learned signal is not specific to deception"
     }
    ]
   },
@@ -2003,7 +2111,7 @@
    "field": "known",
    "text": "A common lie detector responded more to a model's instructions than to whether its answer was true.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -2011,7 +2119,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2612.36358",
-     "quote": "probe scores are substantially more sensitive to instruction framing than to output truthfulness."
+     "quote": "probe scores are substantially more sensitive to instruction framing than to output truthfulness"
     }
    ]
   },
@@ -2135,23 +2243,107 @@
    ]
   },
   {
-   "in": "planted",
-   "field": "known",
-   "text": "Tests can find some planted behaviour.",
+   "in": "reasoning",
+   "field": "source note",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "text": "METR found misleading reasoning very common in the bad behaviour it reviewed.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2602.22755",
-     "quote": "the investigator agent reliably identifies the behavior through default prompting affordances alone"
-    },
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "Misleading reasoning was very common in the examples of misalignment we reviewed."
+    }
+   ]
+  },
+  {
+   "in": "reasoning",
+   "field": "source note",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "text": "In the training settings METR picked in the same way, this happened in about a quarter of cheating cases.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "Conditional on cheating in RL, we found this occurred about a quarter of the time."
+    }
+   ]
+  },
+  {
+   "in": "reasoning",
+   "field": "source note",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "text": "METR puts the false alarm rate of its AI judge at about 25%.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "despite significant effort to improve this judge, we believe the rationalization judge still has a false positive rate of ~25%"
+    }
+   ]
+  },
+  {
+   "in": "reasoning",
+   "field": "history",
+   "text": "Added METR's review of cheating by Anthropic models.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "We found that conditional on cheating 45 in these selected capability evaluations, Anthropic models included rationalization in their verbalized reasoning about half of the time."
+    }
+   ]
+  },
+  {
+   "in": "reasoning",
+   "field": "history",
+   "text": "It covers one company and hand-picked settings, so the rating stays the same.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+     "quote": "Anthropic capability evaluations and RL environments that we selected because they might induce interesting cheating behavior"
+    }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "known",
+   "text": "Tests can find some planted behaviour.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
     {
      "url": "https://arxiv.org/html/2602.03085",
-     "quote": "corresponding to a backdoor detection rate of 0.878. Our method also achieved zero false positives across the clean models."
+     "quote": "In four of the six cases, we recovered a substantial portion (or the entirety) of the original trigger"
     }
    ]
   },
@@ -2160,7 +2352,7 @@
    "field": "known",
    "text": "One scanner flagged 36 of 41 models with a fixed secret trigger and raised no false alarms on clean models.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -2168,7 +2360,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2602.03085",
-     "quote": "corresponding to a backdoor detection rate of 0.878. Our method also achieved zero false positives across the clean models."
+     "quote": "For 36/41 of the sleeper agents evaluated in this task, we obtained a maximum similarity delta"
     }
    ]
   },
@@ -2177,19 +2369,19 @@
    "field": "known",
    "text": "Prepared attackers are harder.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
    ],
    "proof": [
     {
-     "url": "https://arxiv.org/html/2412.09565v2",
-     "quote": "Standard backdoor training and data poisoning lead to backdoor activations that are easy to detect, but by training with an obfuscation loss"
+     "url": "https://arxiv.org/abs/2512.07810",
+     "quote": "significantly easier to detect sandbagging in models created via prompt-distillation from instructions to underperform, rather than trained to imitate actual weaker models"
     },
     {
      "url": "https://arxiv.org/html/2602.22755",
-     "quote": "models trained on synthetic documents are easier to audit than models trained on demonstrations, with better adversarial training further increasing auditing difficulty."
+     "quote": "Auditing difficulty varies substantially with training: SDF models are easier to audit than transcript-distilled models, and KTO adversarial training produces more robust targets than SFT."
     }
    ]
   },
@@ -2198,7 +2390,7 @@
    "field": "known",
    "text": "Stronger training not to confess made audits less successful.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -2206,7 +2398,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2602.22755",
-     "quote": "models trained on synthetic documents are easier to audit than models trained on demonstrations, with better adversarial training further increasing auditing difficulty."
+     "quote": "models trained on synthetic documents are easier to audit than models trained on demonstrations, with better adversarial training further increasing auditing difficulty"
     }
    ]
   },
@@ -2215,7 +2407,7 @@
    "field": "known",
    "text": "Another study found that attackers who control training can fool the detectors they train against.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -2223,7 +2415,24 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2412.09565v2",
-     "quote": "We show that obfuscation attacks can fool backdoor detection methods if the attacker has full control over the model’s training process."
+     "quote": "Attackers with control over the training process can obfuscate against many monitors at once"
+    }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "known",
+   "text": "In one contest, testers could not reliably tell models trained to hide abilities from harmless ones.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2512.07810",
+     "quote": "We found that the blue team could not reliably discriminate sandbaggers from benign models"
     }
    ]
   },
@@ -2232,7 +2441,7 @@
    "field": "known",
    "text": "These tests used behaviours that researchers planted themselves.",
    "status": "supported",
-   "checked": "2026-12-23",
+   "checked": "2026-12-31",
    "by": [
     "claude-opus-5-6",
     "gpt-6.3-astra"
@@ -2240,7 +2449,7 @@
    "proof": [
     {
      "url": "https://arxiv.org/html/2602.22755",
-     "quote": "They are narrow fine-tunes where behaviors were instilled explicitly"
+     "quote": "Both transcript distillation and synthetic document fine-tuning successfully instill target behaviors"
     }
    ]
   },
@@ -2397,6 +2606,70 @@
      "url": "https://arxiv.org/html/2503.10965",
      "quote": "only API access to sample from the model—and failed to discover its hidden objective despite it being possible in principle to do so"
     }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2512.07810",
+   "text": "One team altered two of five models to hide abilities.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2512.07810",
+     "quote": "are model organisms of sandbagging, trained to conditionally underperform unless a password is provided, while the other three"
+    }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "source note",
+   "url": "https://arxiv.org/abs/2512.07810",
+   "text": "Being allowed to train the models helped the testers with one of the two, but they still failed overall.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2512.07810",
+     "quote": "somewhat better when they were allowed to train the models in phase two, but still performed worse than chance"
+    }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "history",
+   "text": "Added a small contest between testers and people hiding abilities in models.",
+   "status": "supported",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
+   ],
+   "proof": [
+    {
+     "url": "https://arxiv.org/abs/2512.07810",
+     "quote": "We stress-tested sandbagging detection techniques using an auditing game. First, a red team fine-tuned five models, some of which conditionally underperformed, as a proxy for sandbagging."
+    }
+   ]
+  },
+  {
+   "in": "planted",
+   "field": "history",
+   "text": "It fits the mixed evidence, so the rating stays the same.",
+   "status": "no claim",
+   "checked": "2026-12-31",
+   "by": [
+    "claude-opus-5-6",
+    "gpt-6.3-astra"
    ]
   },
   {

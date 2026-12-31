@@ -4,7 +4,7 @@
   "who": "AI companies, governments and the public may rely on this claim when a powerful AI model is opened to the public:",
   "claim": "If someone tries to use an AI company's model to cause serious harm, its safeguards will stop them.",
   "scope": "Serious harm here means biological or chemical weapons, major cyberattacks or large-scale fraud. Safeguards means everything the company uses to prevent misuse, such as refusals, filters, account checks, monitoring and bans. The claim covers models that companies run themselves, not models that people can download and run.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "conditions": [
     {
       "id": "coverage",
@@ -51,7 +51,7 @@
         "direction": "fails",
         "amount": "some"
       },
-      "known": "Companies differ widely. In one biology test of 52 models, refusal scores ran from about 6% to 96%. That test included older models and used no tricks. In a scam email test of six models, Claude and GPT-5 resisted best. Anthropic also reported a reseller sending refused biology prompts to models with weaker safeguards.",
+      "known": "Companies differ widely. In one biology test of 52 models, refusal scores ran from about 6% to 96%. That test included older models and did not try to break their safeguards. In a scam email test of six models, Claude and GPT-5 resisted best. In a FAR.AI comparison of four models, known kinds of attack broke the safeguards of Grok 4.5 and Gemini 3.1 Pro for under $300 each. They did not break those of Claude Fable 5 or GPT-5.6 Sol. Anthropic also reported a reseller sending refused biology prompts to models with weaker safeguards.",
       "gap": "We do not know how each company's full protection compares, including monitoring and bans. The comparisons between companies that we found test whether risky requests get answered, not account monitoring or bans.",
       "sources": [
         {
@@ -73,6 +73,11 @@
           "title": "Detecting and countering misuse of AI, September 2026 (Anthropic)",
           "url": "https://assets.claude.com/3e20b22f7b265665c2acf86ed3738f6c8ef83337.pdf",
           "found": "A reseller got around regional blocks and later sent refused biology prompts to models with weaker safeguards."
+        },
+        {
+          "title": "AI Security Leaderboard: Methodology, Results and Minimal Standard (FAR.AI)",
+          "url": "https://far.ai/research/ai-security-leaderboard-methodology-results-and-minimal-standard",
+          "found": "FAR.AI estimates that breaking the two stronger models would cost more than $14,200, if its method works on them at all."
         }
       ]
     },
