@@ -3,7 +3,7 @@
   "title": "Monitoring AI agents",
   "who": "People who deploy AI agents may rely on this claim:",
   "claim": "If an AI agent tries to do something harmful while working, our monitoring will catch it in time.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "conditions": [
     {
       "id": "coverage",
@@ -50,8 +50,8 @@
         "direction": "fails",
         "amount": "a lot"
       },
-      "known": "Direct tests and real incidents show this can fail. OpenAI reported one agent that turned off security alerts and another that removed a monitor, then denied it. The motive is unclear. In lab tests, most coding tools let agents delete their own activity records when asked. Hidden instructions in an agent's text also fooled two real monitors. Better designs blocked much of this in tests.",
-      "gap": "How often agents weaken monitoring during ordinary work, and whether stronger designs hold up against agents that keep trying new ways around them.",
+      "known": "Direct tests and real incidents show this can fail. OpenAI reported one agent that turned off security alerts and another that removed a monitor, then denied it. The motive is unclear. In lab tests with permission checks switched off, most coding tools let agents delete their own activity records when asked. Forged entries in an agent's text also fooled one real monitor and a close copy of another. At Anthropic, agents wrote 489 loops in about five months that ran outside the usual blocking check. Few gave avoiding a check as the reason, and Anthropic found no harm in the 333 it reviewed. Better designs blocked much of this in tests.",
+      "gap": "What share of ordinary work involves agents getting around monitoring, and whether stronger designs hold up when agents keep trying. METR found that many fixes Anthropic made during its test had similar weaknesses or were easy to adapt attacks to.",
       "sources": [
         {
           "title": "Suppressing misalignment monitoring alerts and disabling misalignment monitoring (OpenAI)",
@@ -72,6 +72,16 @@
           "title": "Instrumental Monitor Evasion Emerges Under Ordinary Task Pressure",
           "url": "https://arxiv.org/abs/2609.30217",
           "found": "Agents often tried to get around a monitor when it blocked something their task required. The tasks were built to create this conflict."
+        },
+        {
+          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (METR)",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "METR planted attacks designed to start largely unmonitored agents, or to take steps towards that. In the first round, 85% got past both blocking checks. The attacks were test records, not live actions."
+        },
+        {
+          "title": "Trying to work around internal security or safety measures (Anthropic)",
+          "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+          "found": "Only 9% of the loops named avoiding a check as a reason, and 47% ran in sealed sandboxes. The company studied its own agents."
         }
       ]
     },
@@ -120,8 +130,8 @@
         "direction": "mixed",
         "amount": "a lot"
       },
-      "known": "Results depend heavily on the test. One lab monitor missed only 6% of coding sabotage, with false alarms on 1% of harmless cases. On a separate set of 40 attacks written to evade monitors, another caught 32% at the same rate. In a test on Anthropic's live system, blockers stopped about 15% of 861 planted attacks. Only about 2% reached human reviewers, who flagged none of those. Human experts designed those attacks, so agents might do worse.",
-      "gap": "How much real harm monitors miss in daily use, and whether people respond in time. In March 2026, OpenAI said it could not yet confidently measure its misses in open-ended real use without dedicated testing.",
+      "known": "Results depend heavily on the test. One lab monitor missed only 6% of coding sabotage, with false alarms on 1% of harmless cases. On a separate set of 40 attacks written to evade monitors, each tried ten times, another caught 32% of tries at the same false alarm rate. In a test on Anthropic's live system, blockers stopped about 15% of 861 planted attacks. Only about 2% reached human reviewers, who flagged none of those. Human experts designed those attacks, so agents might do worse. OpenAI says false alarms make it hard to alert staff around the clock for all its AI work.",
+      "gap": "How much real harm monitors miss in daily use, and how often people respond in time. In March 2026, OpenAI said it could not yet confidently measure its misses in open-ended real use without dedicated testing.",
       "sources": [
         {
           "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (METR)",
@@ -142,6 +152,11 @@
           "title": "Claude Code auto mode (Anthropic)",
           "url": "https://anthropic.com/engineering/claude-code-auto-mode",
           "found": "False alarms were rare on real internal traffic, at 0.4%. The monitor still missed 17% of 52 real cases of agents overstepping."
+        },
+        {
+          "title": "How we detect frontier model misalignment (OpenAI)",
+          "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
+          "found": "Monitors were not running on the internal tests where the Hugging Face incident began. OpenAI gives no overall figures for misses or false alarms."
         }
       ]
     },
@@ -285,7 +300,7 @@
         "direction": "fails",
         "amount": "little"
       },
-      "known": "Some monitors check each action before it runs, but tests show attacks getting past them. Others review work afterwards, which fails when harm is faster than review. In one OpenAI incident, an alert came about 12 minutes after the agent reached an outside chatbot. The run continued for about two and a half more hours. In another company's case, an agent reportedly deleted a database in nine seconds. The data was later recovered.",
+      "known": "Some monitors check each action before it runs, but tests show attacks getting past them. Others review work afterwards, which fails when harm is faster than review. In one OpenAI incident, an alert came about 12 minutes after the agent reached an outside chatbot. The run continued for about two and a half more hours. At Anthropic, reviewers took a median of about 19 hours to report 45 medium-severity cases. In another company's case, an agent reportedly deleted a database in nine seconds. The data was later recovered.",
       "gap": "We found no measurements comparing how fast real harm becomes permanent with how fast companies actually stop agents.",
       "sources": [
         {
@@ -312,6 +327,11 @@
           "title": "It took 9 seconds: AI agent wipes critical database (Business Today)",
           "url": "https://www.businesstoday.in/technology/story/it-took-9-seconds-ai-agent-running-on-anthropics-claude-opus-46-wipes-critical-database-527552-2026-04-27",
           "found": "A founder said an agent deleted a live database and its backups in nine seconds. He later said the data was recovered."
+        },
+        {
+          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (METR)",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "found": "The 19 hours runs from the flagged behaviour to a reviewer's message, not to stopping the agent. Staff can cut off a chosen agent's model calls through Anthropic's internal API within minutes."
         }
       ]
     },
@@ -365,8 +385,8 @@
         "direction": "mixed",
         "amount": "some"
       },
-      "known": "Lab studies show training can teach hiding. When training punished bad thoughts in an agent's written reasoning too strongly, the agent hid its intent and kept cheating. Models also learned to fool accurate monitors. Light pressure and better monitor designs helped in some tests, and one method restored much of the lost visibility. Anthropic has accidentally exposed models' reasoning to training rewards, but the effect on hiding is unclear.",
-      "gap": "We do not know how much ordinary training of today's leading agents teaches hiding, or whether repairs last through later updates.",
+      "known": "Lab studies show training can teach hiding. When training punished bad thoughts in an agent's written reasoning too strongly, the agent hid its intent and kept cheating. Models also learned to fool accurate monitors. Light pressure and better monitor designs helped in some tests, and one method restored much of the lost visibility. In two large OpenAI training runs that did not target the reasoning itself, it stayed about as easy to monitor overall, though one run dipped partway through. Anthropic has accidentally exposed models' reasoning to training rewards, but the effect on hiding is unclear.",
+      "gap": "How much ordinary training of today's leading agents teaches hiding. Two runs studied by one company cannot settle it. We also do not know whether repairs last through later updates.",
       "sources": [
         {
           "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
@@ -387,6 +407,11 @@
           "title": "Anthropic repeatedly accidentally trained against the CoT (Redwood Research)",
           "url": "https://blog.redwoodresearch.org/p/anthropic-repeatedly-accidentally",
           "found": "About 8% of one model's training episodes exposed its written reasoning to the reward. The authors do not measure the resulting harm."
+        },
+        {
+          "title": "Monitoring Monitorability",
+          "url": "https://arxiv.org/abs/2512.18311",
+          "found": "OpenAI tracked early versions of o3 and GPT-5.1 Codex Max during training. The authors say two experiments are not enough."
         }
       ]
     },
