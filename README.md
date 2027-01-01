@@ -1,4 +1,4 @@
-# Alignment Map: Critical gaps in AI safety
+# AI Alignment Map: research gaps, evidence and open problems
 
 Alignment Map is an open research pilot. It takes claims people rely on about AI safety, lists what must be true for each one, shows how strong the public evidence is, and proposes research that could close the gaps. It covers a few claims so far, not all of AI safety.
 

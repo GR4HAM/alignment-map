@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: 'Alignment Map',
-  title: 'Alignment Map: Critical gaps in AI safety',
-  subtitle: 'An AI-assisted guide to what some AI safety claims depend on, how strong the evidence is, and research that could close the gaps',
+  title: 'AI Alignment Map: research gaps, evidence and open problems',
+  subtitle: 'An AI-assisted guide to open problems in AI alignment and safety: what safety claims depend on, how strong the evidence is, and research that could close the gaps',
   // The Pages build supplies the repository. Local previews can use the same override.
   githubRepo: import.meta.env.PUBLIC_GITHUB_REPOSITORY || '',
   githubBranch: 'main',

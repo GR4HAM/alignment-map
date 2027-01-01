@@ -10,7 +10,9 @@ import sitemap from '@astrojs/sitemap';
 const site = process.env.SITE_URL || 'https://example.github.io';
 const base = process.env.BASE_PATH || '/';
 
-// Pages about a gap topic say in the sitemap when that topic was last updated.
+// Pages about a gap topic say in the sitemap when that topic was last updated. The front page, the project list and the
+// topic overviews cannot be older than their last redesign: change this date when their layout or text changes a lot.
+const REDESIGNED = '2027-01-02';
 const updated = Object.fromEntries(readdirSync('content/gaps').filter((n) => n.endsWith('.json'))
   .map((n) => [n.slice(0, -5), JSON.parse(readFileSync('content/gaps/' + n, 'utf8')).updated]));
 
@@ -21,7 +23,10 @@ export default defineConfig({
   integrations: [react(), sitemap({
     filter: (url) => !isArchived(new URL(url).pathname, base),
     serialize(item) {
-      const lastmod = updated[item.url.match(/\/(?:gaps|projects)\/([a-z-]+)\//)?.[1]];
+      const path = new URL(item.url).pathname.slice(base.replace(/\/$/, '').length);
+      const topic = path.match(/^\/(?:gaps|projects)\/([a-z-]+)\//)?.[1];
+      const overview = /^\/(projects\/|gaps\/[a-z-]+\/)?$/.test(path);
+      const lastmod = overview ? [REDESIGNED, ...(topic ? [updated[topic]] : Object.values(updated))].sort().at(-1) : updated[topic];
       return lastmod ? { ...item, lastmod } : item;
     },
   })],

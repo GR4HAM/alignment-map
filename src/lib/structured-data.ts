@@ -4,7 +4,7 @@ import { CONTENT_LICENCE, SITE_CONFIG, withBase } from '../site.config';
 const absolute = (path: string) => new URL(path, import.meta.env.SITE).href;
 const site = () => ({ '@type': 'WebSite', name: SITE_CONFIG.name, url: absolute(withBase('/')) });
 
-export const websiteData = () => ({ ...site(), description: SITE_CONFIG.subtitle, inLanguage: 'en', license: CONTENT_LICENCE });
+export const websiteData = () => ({ ...site(), alternateName: 'AI Alignment Map', description: SITE_CONFIG.subtitle, inLanguage: 'en', license: CONTENT_LICENCE });
 
 /** Name and path of each step. The last is the page itself, whose path already includes the base. */
 export const breadcrumbData = (steps: [string, string][]) => ({
