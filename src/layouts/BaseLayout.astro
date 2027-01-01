@@ -14,7 +14,7 @@ interface Props {
   data?: object[];
 }
 const { title, description = SITE_CONFIG.subtitle, activeNav, card = 'home', cardAlt = title, data = [] } = Astro.props;
-const fullTitle = activeNav === 'home' && Astro.url.pathname === withBase('/') ? SITE_CONFIG.title : `${title} · ${SITE_CONFIG.name}`;
+const fullTitle = title === SITE_CONFIG.title ? title : `${title} · ${SITE_CONFIG.name}`;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname.replace(/\/?$/, '/')); // the same form as in the sitemap
 const pages = [

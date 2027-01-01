@@ -8,12 +8,12 @@ import { SITE_CONFIG, getGapFormUrl, withBase } from '../site.config';
 const topics = (await getCollection('gaps')).sort((a, b) => a.data.order - b.data.order);
 const ratings = topics.flatMap((t) => t.data.conditions.map((c) => c.rating));
 ---
-<BaseLayout title="Critical gaps" activeNav="home" data={[websiteData()]}>
+<BaseLayout title={SITE_CONFIG.title} activeNav="home" data={[websiteData()]}>
   <div class="gap-band">
     <div class="container">
       <header>
         <h1>What has to be true for AI to be safe?</h1>
-        <p>People rely on claims about AI safety, and each claim depends on other things being true. We show which way the public evidence points for each one, how much there is, and research that could close the gaps.</p>
+        <p>Alignment Map is a guide to open problems in AI alignment and safety. People rely on claims about AI safety, and each claim depends on other things being true. We show which way the public evidence points for each one, how much there is, and research that could close the gaps.</p>
         <p><strong>The picture so far:</strong> these claims depend on at least {ratings.length} things. {ratingSummary(ratings)} <a href={withBase('/method/#no-holds')}>How to read this</a></p>
         <p><strong>This is a partial list.</strong> It covers {topics.length === 2 ? 'two' : topics.length} claims so far. Many other questions matter too, and closing every gap here would not make AI safe on its own.</p>
         <p><strong>Reading the ratings:</strong> the word says whether the evidence shows that something holds, fails or is mixed. More filled squares mean more evidence.</p>

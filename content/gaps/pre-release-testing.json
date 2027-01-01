@@ -109,7 +109,7 @@
       "id": "sandbagging",
       "name": "No undetected hiding",
       "plain": "The model does not deliberately hide its abilities during tests, or testers can detect or overcome it when it does.",
-      "question": "Can safety tests rule out AI models hiding their abilities (sandbagging)?",
+      "question": "AI sandbagging: can safety tests rule out hidden abilities?",
       "if_false": "A dangerous model could deliberately score low and look weak. Testers would clear it, and its real abilities would appear only later.",
       "rating": {
         "direction": "mixed",
