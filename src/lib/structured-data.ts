@@ -1,4 +1,5 @@
 // schema.org descriptions of a page, for search engines. State only what the page itself shows.
+import { lastChanged } from './last-changed.mjs';
 import { CONTENT_LICENCE, SITE_CONFIG, withBase } from '../site.config';
 
 const absolute = (path: string) => new URL(path, import.meta.env.SITE).href;
@@ -22,7 +23,7 @@ export const articleData = ({ url, title, description, updated, card, about, sou
   url,
   mainEntityOfPage: url,
   image: absolute(withBase(`/cards/${card}.png`)),
-  dateModified: updated,
+  dateModified: lastChanged(new URL(url).pathname, import.meta.env.BASE_URL, [updated]),
   inLanguage: 'en',
   about,
   author: { '@type': 'Organization', name: SITE_CONFIG.name, url: absolute(withBase('/')) },

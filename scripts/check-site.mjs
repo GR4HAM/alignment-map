@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import yaml from 'js-yaml';
 import sharp from 'sharp';
 import { isArchived } from '../src/lib/archived.mjs';
+import { editedPages } from '../src/lib/last-changed.mjs';
 
 const base = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const paths = readdirSync('dist', { recursive: true }).filter((name) => name.endsWith('.html'));
@@ -115,6 +116,8 @@ for (const [path, html] of pages) {
 
 // Search engines: every page is in the sitemap, names itself as canonical, and has its own title, a description and valid structured data.
 const sitemap = readdirSync('dist').filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => readFileSync(join('dist', n), 'utf8')).join('');
+for (const path of editedPages) assert(pages.has(path), 'src/lib/last-changed.mjs names a page that does not exist: ' + path);
+const lastmods = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<T]+)/g)].map(([, url, date]) => [url, date]));
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url));
 const titles = new Map();
 for (const [path, html] of pages) {
@@ -130,6 +133,8 @@ for (const [path, html] of pages) {
   titles.set(title, path);
   const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json));
   if (/^\/(gaps|projects)\/./.test(path)) assert.deepEqual(data.map((d) => d['@type']), ['BreadcrumbList', 'Article'], 'Missing structured data on ' + path);
+  const modified = data.find((d) => d['@type'] === 'Article')?.dateModified;
+  if (modified) assert.equal(lastmods.get(canonical), modified, 'Sitemap and page disagree on the last change of ' + path);
 }
 assert.equal(listed.size, [...pages.keys()].filter((path) => !isArchived(path)).length, 'The sitemap lists pages that do not exist');
 const origin = new URL([...listed][0]).origin;
